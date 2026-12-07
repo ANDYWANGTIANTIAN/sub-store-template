@@ -8226,6 +8226,9 @@
             "interface_name": {
               "type": "string"
             },
+            "file_descriptor": {
+              "type": "integer"
+            },
             "netns": {
               "type": "string",
               "x-tag-reference": "network_namespace"
@@ -8314,18 +8317,6 @@
               ]
             },
             "auto_redirect_reset_mark": {
-              "anyOf": [
-                {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 4294967295
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "auto_redirect_tproxy_mark": {
               "anyOf": [
                 {
                   "type": "integer",
