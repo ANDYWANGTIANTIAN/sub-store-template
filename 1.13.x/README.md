@@ -12,6 +12,8 @@
 4. **域名优先分流**：广告直接拒绝；流媒体、AI、开发、支付等服务进入独立选择器；Steam 中国区优先直连；其后依次处理非中国域名和中国域名。域名命中后不必等待 DNS，既快又能避免仅凭 CDN IP 误判。
 5. **按需解析与 IP 兜底**：只有前述域名规则未命中时才执行 `resolve`，随后匹配 Telegram、Google、Netflix 和中国 IP。最后交给“漏网之鱼”，不使用不可见的隐式直连。
 
+> 软路由模板 `router.json` 在上述 `sniff` 步骤之前额外插入了 `port: 53` 的 `hijack-dns` 以及 `ip_is_private`、`icmp`、`Direct` 模式、`Rule` 模式下 `cn_ip` 的内核态 `bypass` 预匹配，让直连流量绕过用户态转发；同时在 DNS 层将 `bilibili_domain` 置于 `cn_domain` 之前返回 FakeIP，避免独立策略组被 `cn_ip` 预匹配旁路。
+
 没有继续沿用“禁用全部 QUIC/UDP 443”的规则：现代代理可以承载 UDP，强制回退 TCP 会损失 HTTP/3 能力。也移除了 TUN 层的中国 IP 排除；否则数据包会在进入 sing-box 路由器之前被内核旁路，使服务选择器和 Global 模式无法接管。TUN 接口使用标准主机地址（`172.19.0.1/30`、`fdfe:dcba:9876::1/126`）并启用 `strict_route`（防止 Windows 多宿主 DNS 泄漏并使 Linux 下的 ICMP 路由生效；若与 VirtualBox 等虚拟网卡冲突，可按需关闭）。
 
 ## DNS 设计
@@ -36,6 +38,6 @@
 
 模板不以裸 JSON 的占位状态冒充验证结果。维护时使用 Sub-Store 注入脚本把测试节点（含易误匹配地区名与机场信息节点）渲染成最终配置，再交给对应版本的 `sing-box check` 校验：
 
-1. 校验 `sing-box.js` 与 `iphone.js` 正确过滤机场信息节点、按精确边界匹配各地区分组，并在缺少某地区节点时自动裁剪空地区组（不静默回退为 `direct`）。
-2. 使用 sing-box `1.13.21` 对全量地区与部分地区两套渲染产物执行 `sing-box check`，确认零错误、零警告。
+1. 校验 `sing-box.js`、`router.js` 与 `iphone.js` 正确过滤机场信息节点、按精确边界匹配各地区分组，并在缺少某地区节点时自动裁剪空地区组（不静默回退为 `direct`）。
+2. 使用 sing-box `1.13.21` 对全量地区与部分地区两套渲染产物执行 `sing-box check`，确认零错误、零警告（可通过 `python3 ./scripts/check-templates.py` 本地复现，并由 `.github/workflows/check-templates.yml` 自动运行）。
 3. 此前实测确认 MetaCubeX 当前不发布 `geoip/apple.srs`，所有模板均不引用该规则集；Apple 流量按 `apple_tvplus_domain`（经代理 `1.1.1.1` DoH 解析 + 国内直连）、`apple-intelligence`（AI 分组）和普通 Apple 域名分层处理。

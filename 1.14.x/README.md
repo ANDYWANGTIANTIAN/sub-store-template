@@ -20,3 +20,7 @@
 * 其余通用优化（全协议 `sniff` 修复 BitTorrent 探测、FakeIP 域名 `HTTPS`/`SVCB` 返回空 `NOERROR`、`Global` 模式 DNS 隔离、`2001:2::/48` FakeIPv6、TUN `.1/30` 主机地址、`urltest` `3m`/`100ms` 调优，以及 JS 精确正则与空地区组裁剪）与 `1.13.x` 保持同步。
 
 旧版本目录继续保留各目标版本支持的字段。例如，1.13 及更早版本不支持 `$schema`、`dns.optimistic`、`dns.timeout`、`preferred_by`、`evaluate` / `match_response` / `respond`、`find_neighbor`、`cache_file.store_dns`、`http_clients`、`route.default_http_client` 和 `services` API，因此不向旧版本套用这些 1.14 专属选项。
+
+## 集成验证
+
+可执行 `python3 ./scripts/check-templates.py`（亦由 `.github/workflows/check-templates.yml` 在针对 `main` 的推送与 PR 上自动执行），校验根目录 6 个副本的逐字节一致性、三端策略约束、`sing-box.js` / `router.js` / `iphone.js` 节点过滤与裁剪断言，以及 `sing-box 1.14.10` 的 `sing-box check`。
