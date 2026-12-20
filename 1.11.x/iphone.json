@@ -3,12 +3,12 @@
     "fakeip": {
       "enabled": true,
       "inet4_range": "198.18.0.0/15",
-      "inet6_range": "fc00::/18"
+      "inet6_range": "2001:2::/48"
     },
     "servers": [
       {
         "tag": "local",
-        "address": "223.5.5.5",
+        "address": "https://223.5.5.5/dns-query",
         "detour": "🎯 全球直连"
       },
       {
@@ -18,8 +18,12 @@
       },
       {
         "tag": "cloudflare",
-        "address": "1.1.1.1",
-        "detour": "🎯 全球直连"
+        "address": "https://1.1.1.1/dns-query",
+        "detour": "🚀 默认代理"
+      },
+      {
+        "tag": "rcode_success",
+        "address": "rcode://success"
       },
       {
         "tag": "fakeip",
@@ -34,23 +38,50 @@
         "disable_cache": true
       },
       {
+        "clash_mode": "Global",
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "route",
+        "server": "rcode_success"
+      },
+      {
+        "clash_mode": "Global",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "clash_mode": "Global",
+        "action": "route",
+        "server": "foreign"
+      },
+      {
         "clash_mode": "Direct",
         "action": "route",
         "server": "local"
       },
       {
-        "clash_mode": "Global",
-        "action": "route",
-        "server": "fakeip"
-      },
-      {
-        "query_type": "HTTPS",
-        "action": "reject"
-      },
-      {
-        "domain_suffix": "tv.apple.com",
+        "rule_set": "geosite-apple-tvplus",
         "action": "route",
         "server": "cloudflare"
+      },
+      {
+        "rule_set": "geosite-cn",
+        "action": "route",
+        "server": "local"
+      },
+      {
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "route",
+        "server": "rcode_success"
       },
       {
         "query_type": [
@@ -58,30 +89,18 @@
           "AAAA"
         ],
         "action": "route",
-        "server": "fakeip",
-        "rewrite_ttl": 1
-      },
-      {
-        "rule_set": "geosite-cn",
-        "action": "route",
-        "server": "local"
+        "server": "fakeip"
       }
     ],
     "final": "foreign",
     "strategy": "prefer_ipv4",
+    "cache_capacity": 2048,
     "independent_cache": true
   },
   "route": {
     "rules": [
       {
-        "action": "sniff",
-        "sniffer": [
-          "http",
-          "tls",
-          "quic",
-          "dns"
-        ],
-        "timeout": "500ms"
+        "action": "sniff"
       },
       {
         "type": "logical",
@@ -102,29 +121,7 @@
         "outbound": "🎯 全球直连"
       },
       {
-        "type": "logical",
-        "mode": "and",
-        "rules": [
-          {
-            "port": 443
-          },
-          {
-            "network": "udp"
-          }
-        ],
-        "action": "reject"
-      },
-      {
-        "protocol": "quic",
-        "action": "reject"
-      },
-      {
         "protocol": "bittorrent",
-        "action": "route",
-        "outbound": "🎯 全球直连"
-      },
-      {
-        "network": "icmp",
         "action": "route",
         "outbound": "🎯 全球直连"
       },
@@ -139,14 +136,24 @@
         "outbound": "🎯 全球直连"
       },
       {
+        "clash_mode": "Global",
+        "action": "route",
+        "outbound": "GLOBAL"
+      },
+      {
         "clash_mode": "Direct",
         "action": "route",
         "outbound": "🎯 全球直连"
       },
       {
-        "clash_mode": "Global",
+        "rule_set": "geosite-apple-tvplus",
+        "action": "resolve",
+        "server": "cloudflare"
+      },
+      {
+        "rule_set": "geosite-apple-tvplus",
         "action": "route",
-        "outbound": "GLOBAL"
+        "outbound": "🎯 全球直连"
       },
       {
         "rule_set": "geosite-ai",
@@ -162,16 +169,6 @@
         "rule_set": "geosite-google",
         "action": "route",
         "outbound": "🍀 Google"
-      },
-      {
-        "rule_set": "geosite-github",
-        "action": "route",
-        "outbound": "👨‍💻 Github"
-      },
-      {
-        "rule_set": "geosite-onedrive",
-        "action": "route",
-        "outbound": "🐬 OneDrive"
       },
       {
         "rule_set": "geosite-microsoft",
@@ -199,21 +196,6 @@
         "outbound": "🎥 Netflix"
       },
       {
-        "rule_set": "geosite-paypal",
-        "action": "route",
-        "outbound": "💶 PayPal"
-      },
-      {
-        "rule_set": "geosite-steamcn",
-        "action": "route",
-        "outbound": "🎯 全球直连"
-      },
-      {
-        "rule_set": "geosite-steam",
-        "action": "route",
-        "outbound": "🎮 Steam"
-      },
-      {
         "rule_set": "geosite-!cn",
         "action": "route",
         "outbound": "🚀 默认代理"
@@ -227,19 +209,9 @@
         "action": "resolve"
       },
       {
-        "rule_set": "geoip-google",
-        "action": "route",
-        "outbound": "🍀 Google"
-      },
-      {
         "rule_set": "geoip-telegram",
         "action": "route",
         "outbound": "📲 Telegram"
-      },
-      {
-        "rule_set": "geoip-netflix",
-        "action": "route",
-        "outbound": "🎥 Netflix"
       },
       {
         "rule_set": "geoip-cn",
@@ -253,133 +225,104 @@
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/category-ai-!cn.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geosite-youtube",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geosite/youtube.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geosite-google",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geosite/google.srs",
-        "download_detour": "🎯 全球直连"
-      },
-      {
-        "tag": "geosite-github",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geosite/github.srs",
-        "download_detour": "🎯 全球直连"
-      },
-      {
-        "tag": "geosite-onedrive",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geosite/onedrive.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geosite-microsoft",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geosite/microsoft.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
+      },
+      {
+        "tag": "geosite-apple-tvplus",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/apple-tvplus.srs",
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geosite-apple",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geosite/apple.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geosite-telegram",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geosite/telegram.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geosite-tiktok",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geosite/tiktok.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geosite-netflix",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geosite/netflix.srs",
-        "download_detour": "🎯 全球直连"
-      },
-      {
-        "tag": "geosite-paypal",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/paypal.srs",
-        "download_detour": "🎯 全球直连"
-      },
-      {
-        "tag": "geosite-steamcn",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/steam@cn.srs",
-        "download_detour": "🎯 全球直连"
-      },
-      {
-        "tag": "geosite-steam",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/steam.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geosite-!cn",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/geolocation-!cn.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geosite-cn",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geosite/cn.srs",
-        "download_detour": "🎯 全球直连"
-      },
-      {
-        "tag": "geoip-google",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geoip/google.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geoip-telegram",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geoip/telegram.srs",
-        "download_detour": "🎯 全球直连"
-      },
-      {
-        "tag": "geoip-netflix",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo-lite/geoip/netflix.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       },
       {
         "tag": "geoip-cn",
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geoip/cn.srs",
-        "download_detour": "🎯 全球直连"
+        "download_detour": "🎯 全球直连",
+        "update_interval": "3d"
       }
     ],
     "final": "🐠 漏网之鱼",
@@ -429,17 +372,6 @@
       ]
     },
     {
-      "tag": "👨‍💻 Github",
-      "type": "selector",
-      "outbounds": [
-        "🇯🇵 日本手动",
-        "🇭🇰 香港手动",
-        "🇸🇬 狮城手动",
-        "🇺🇲 美国手动",
-        "🐸 手动选择"
-      ]
-    },
-    {
       "tag": "📲 Telegram",
       "type": "selector",
       "outbounds": [
@@ -472,39 +404,7 @@
       ]
     },
     {
-      "tag": "💶 PayPal",
-      "type": "selector",
-      "outbounds": [
-        "🇭🇰 香港手动",
-        "🇯🇵 日本手动",
-        "🇸🇬 狮城手动",
-        "🇺🇲 美国手动",
-        "🐸 手动选择"
-      ]
-    },
-    {
-      "tag": "🎮 Steam",
-      "type": "selector",
-      "outbounds": [
-        "🇭🇰 香港手动",
-        "🇯🇵 日本手动",
-        "🇸🇬 狮城手动",
-        "🇺🇲 美国手动",
-        "🐸 手动选择"
-      ]
-    },
-    {
       "tag": "🪟 Microsoft",
-      "type": "selector",
-      "outbounds": [
-        "🇯🇵 日本手动",
-        "🇸🇬 狮城手动",
-        "🇺🇲 美国手动",
-        "🐸 手动选择"
-      ]
-    },
-    {
-      "tag": "🐬 OneDrive",
       "type": "selector",
       "outbounds": [
         "🇯🇵 日本手动",
@@ -565,14 +465,10 @@
         "🧠 AI",
         "📹 YouTube",
         "🍀 Google",
-        "👨‍💻 Github",
         "📲 Telegram",
         "🎵 TikTok",
         "🎥 Netflix",
-        "💶 PayPal",
-        "🎮 Steam",
         "🪟 Microsoft",
-        "🐬 OneDrive",
         "🍏 Apple",
         "🐠 漏网之鱼",
         "🇭🇰 香港手动",
@@ -592,10 +488,10 @@
     {
       "type": "tun",
       "address": [
-        "172.19.0.0/30",
-        "fdfe:dcba:9876::0/126"
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
       ],
-      "stack": "mixed",
+      "stack": "system",
       "auto_route": true,
       "route_exclude_address": [
         "10.0.0.0/8",
@@ -620,9 +516,6 @@
     }
   ],
   "experimental": {
-    "clash_api": {
-      "external_controller": "127.0.0.1:9090"
-    },
     "cache_file": {
       "enabled": true,
       "store_fakeip": true
