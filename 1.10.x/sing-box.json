@@ -3,7 +3,7 @@
     "fakeip": {
       "enabled": true,
       "inet4_range": "198.18.0.0/15",
-      "inet6_range": "fc00::/18"
+      "inet6_range": "2001:2::/48"
     },
     "servers": [
       {
@@ -18,8 +18,8 @@
       },
       {
         "tag": "cloudflare",
-        "address": "1.1.1.1",
-        "detour": "direct"
+        "address": "https://1.1.1.1/dns-query",
+        "detour": "proxy"
       },
       {
         "tag": "fakeip",
@@ -33,28 +33,35 @@
         "disable_cache": true
       },
       {
+        "clash_mode": "Global",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "fakeip"
+      },
+      {
+        "clash_mode": "Global",
+        "server": "google"
+      },
+      {
         "clash_mode": "Direct",
         "server": "tx"
       },
       {
-        "clash_mode": "Global",
-        "server": "fakeip"
+        "rule_set": "geosite-apple-tvplus",
+        "server": "cloudflare"
       },
       {
-        "domain_suffix": "tv.apple.com",
-        "server": "cloudflare"
+        "rule_set": "geosite-cn",
+        "server": "tx"
       },
       {
         "query_type": [
           "A",
           "AAAA"
         ],
-        "server": "fakeip",
-        "rewrite_ttl": 1
-      },
-      {
-        "rule_set": "geosite-cn",
-        "server": "tx"
+        "server": "fakeip"
       }
     ],
     "final": "google",
@@ -71,12 +78,16 @@
         "outbound": "direct"
       },
       {
+        "clash_mode": "Global",
+        "outbound": "GLOBAL"
+      },
+      {
         "clash_mode": "Direct",
         "outbound": "direct"
       },
       {
-        "clash_mode": "Global",
-        "outbound": "GLOBAL"
+        "rule_set": "geosite-apple-tvplus",
+        "outbound": "direct"
       },
       {
         "rule_set": "bilibili",
@@ -132,6 +143,13 @@
       }
     ],
     "rule_set": [
+      {
+        "tag": "geosite-apple-tvplus",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/apple-tvplus.srs",
+        "download_detour": "direct"
+      },
       {
         "tag": "geosite-apple",
         "type": "remote",
@@ -500,55 +518,55 @@
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "tw-auto",
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "jp-auto",
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "sg-auto",
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "us-auto",
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "all-auto",
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "GLOBAL",
       "type": "selector",
       "outbounds": [
-        "direct",
         "proxy",
+        "direct",
         "hk",
         "hk-auto",
         "tw",
@@ -562,7 +580,7 @@
         "all",
         "all-auto"
       ],
-      "default": "direct"
+      "default": "proxy"
     },
     {
       "tag": "direct",
@@ -577,8 +595,8 @@
     {
       "type": "tun",
       "address": [
-        "172.19.0.0/30",
-        "fdfe:dcba:9876::0/126"
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
       ],
       "stack": "system",
       "auto_route": true,

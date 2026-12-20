@@ -1,4 +1,5 @@
 {
+  "$schema": "https://sing-box.sagernet.org/schema.json",
   "dns": {
     "servers": [
       {
@@ -7,50 +8,141 @@
         "server": "223.5.5.5"
       },
       {
+        "tag": "system",
+        "type": "local"
+      },
+      {
         "tag": "domestic",
         "type": "https",
-        "server": "dns.alidns.com",
-        "domain_resolver": "local"
+        "server": "223.5.5.5"
       },
       {
         "tag": "foreign",
         "type": "https",
-        "server": "dns.google",
-        "detour": "🚀 默认代理",
-        "domain_resolver": "local"
+        "server": "8.8.8.8",
+        "detour": "🚀 默认代理"
       },
       {
         "tag": "cloudflare",
-        "type": "udp",
-        "server": "1.1.1.1"
+        "type": "https",
+        "server": "1.1.1.1",
+        "detour": "🚀 默认代理"
       },
       {
         "tag": "fakeip",
         "type": "fakeip",
         "inet4_range": "198.18.0.0/15",
-        "inet6_range": "fc00::/18"
+        "inet6_range": "2001:2::/48"
       }
     ],
     "rules": [
-      {
-        "clash_mode": "Direct",
-        "action": "route",
-        "server": "domestic"
-      },
       {
         "rule_set": "ads_domain",
         "action": "reject",
         "method": "default"
       },
       {
-        "domain_suffix": "tv.apple.com",
+        "clash_mode": "Global",
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "clash_mode": "Global",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "clash_mode": "Global",
+        "action": "route",
+        "server": "foreign"
+      },
+      {
+        "clash_mode": "Direct",
+        "action": "route",
+        "server": "domestic"
+      },
+      {
+        "rule_set": "apple_tvplus_domain",
         "action": "route",
         "server": "cloudflare"
       },
       {
-        "rule_set": "cn_domain",
+        "preferred_by": "system",
+        "action": "route",
+        "server": "system"
+      },
+      {
+        "domain_suffix": [
+          ".local",
+          ".lan"
+        ],
+        "action": "route",
+        "server": "system"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
         "action": "route",
         "server": "domestic"
+      },
+      {
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "rule_set": [
+          "proxy_domain",
+          "ai_domain",
+          "apple_intelligence_domain",
+          "youtube_domain",
+          "google_domain",
+          "github_domain",
+          "tiktok_domain",
+          "paypal_domain",
+          "onedrive_domain",
+          "microsoft_domain",
+          "steam_domain",
+          "telegram_domain",
+          "netflix_domain",
+          "bahamut_domain"
+        ],
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "evaluate",
+        "server": "domestic"
+      },
+      {
+        "match_response": true,
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "rule_set": "cn_ip",
+        "action": "respond"
       },
       {
         "query_type": [
@@ -62,22 +154,19 @@
       }
     ],
     "final": "foreign",
-    "strategy": "prefer_ipv4"
+    "strategy": "prefer_ipv4",
+    "cache_capacity": 8192,
+    "optimistic": true,
+    "timeout": "5s"
   },
   "route": {
     "default_domain_resolver": {
-      "server": "local"
+      "server": "local",
+      "strategy": "prefer_ipv4"
     },
     "rules": [
       {
-        "action": "sniff",
-        "sniffer": [
-          "http",
-          "tls",
-          "quic",
-          "dns"
-        ],
-        "timeout": "500ms"
+        "action": "sniff"
       },
       {
         "type": "logical",
@@ -121,6 +210,16 @@
         "rule_set": "ads_domain",
         "action": "reject",
         "method": "default"
+      },
+      {
+        "rule_set": "apple_tvplus_domain",
+        "action": "resolve",
+        "server": "cloudflare"
+      },
+      {
+        "rule_set": "apple_tvplus_domain",
+        "action": "route",
+        "outbound": "🎯 全球直连"
       },
       {
         "rule_set": "bilibili_domain",
@@ -249,6 +348,13 @@
         "type": "remote",
         "format": "binary",
         "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/apple-intelligence.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "apple_tvplus_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/apple-tvplus.srs",
         "update_interval": "1d"
       },
       {
@@ -401,7 +507,8 @@
     ],
     "final": "🐠 漏网之鱼",
     "auto_detect_interface": true,
-    "default_http_client": "direct"
+    "default_http_client": "direct",
+    "find_process": true
   },
   "outbounds": [
     {
@@ -795,55 +902,55 @@
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "🇨🇳 台湾自动",
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "🇯🇵 日本自动",
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "🇸🇬 狮城自动",
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "🇺🇲 美国自动",
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "♻️ 自动选择",
       "type": "urltest",
       "outbounds": [],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "1m",
-      "tolerance": 50
+      "interval": "3m",
+      "tolerance": 100
     },
     {
       "tag": "GLOBAL",
       "type": "selector",
       "outbounds": [
-        "🎯 全球直连",
         "🚀 默认代理",
+        "🎯 全球直连",
         "🍀 Google",
         "🍏 Apple",
         "📲 Telegram",
@@ -871,7 +978,7 @@
         "🐸 手动选择",
         "♻️ 自动选择"
       ],
-      "default": "🎯 全球直连"
+      "default": "🚀 默认代理"
     },
     {
       "tag": "🎯 全球直连",
@@ -882,11 +989,12 @@
     {
       "type": "tun",
       "address": [
-        "172.19.0.0/30",
-        "fdfe:dcba:9876::0/126"
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
       ],
-      "stack": "mixed",
+      "stack": "system",
       "auto_route": true,
+      "strict_route": true,
       "route_exclude_address": [
         "10.0.0.0/8",
         "100.64.0.0/10",
@@ -918,7 +1026,8 @@
     },
     "cache_file": {
       "enabled": true,
-      "store_fakeip": true
+      "store_fakeip": true,
+      "store_dns": true
     }
   },
   "log": {
@@ -930,6 +1039,22 @@
     {
       "tag": "direct",
       "detour": "🎯 全球直连"
+    },
+    {
+      "tag": "proxy",
+      "detour": "🚀 默认代理"
+    }
+  ],
+  "services": [
+    {
+      "type": "api",
+      "tag": "api",
+      "listen": "127.0.0.1",
+      "listen_port": 9091,
+      "dashboard": {
+        "enabled": true,
+        "http_client": "proxy"
+      }
     }
   ]
 }

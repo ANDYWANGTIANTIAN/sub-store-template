@@ -6,16 +6,18 @@ sing-box 的配置文档。
 
 ## 使用方式
 
-- 文档入口：[`upstream/index.zh.md`](upstream/index.zh.md)
-- 配置文档：[`upstream/configuration/`](upstream/configuration/)
-- 迁移指南：[`upstream/migration.zh.md`](upstream/migration.zh.md)
-- 废弃功能：[`upstream/deprecated.zh.md`](upstream/deprecated.zh.md)
+- 文档入口（简体中文）：[`upstream/content/translations/index.zh-Hans.mdx`](upstream/content/translations/index.zh-Hans.mdx)（英文原版：[`upstream/content/docs/index.mdx`](upstream/content/docs/index.mdx)）
+- 配置文档：[`upstream/content/translations/configuration/`](upstream/content/translations/configuration/)
+- 迁移指南：[`upstream/content/translations/migration.zh-Hans.mdx`](upstream/content/translations/migration.zh-Hans.mdx)
+- 废弃功能：[`upstream/content/translations/deprecated.zh-Hans.mdx`](upstream/content/translations/deprecated.zh-Hans.mdx)
+- 变更日志：[`upstream/content/translations/changelog.zh-Hans.md`](upstream/content/translations/changelog.zh-Hans.md)
+- JSON Schema：[`upstream/schema.json`](upstream/schema.json)
 - 上游版本：[`SOURCE`](SOURCE)
 
 例如，可以使用以下命令快速检索配置项：
 
 ```sh
-rg 'domain_strategy' docs/sing-box/upstream
+rg 'auto_redirect' docs/sing-box/upstream/content/translations
 ```
 
 ## 更新方式

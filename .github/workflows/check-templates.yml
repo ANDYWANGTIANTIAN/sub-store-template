@@ -1,0 +1,36 @@
+name: Check sing-box templates
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-templates-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/sing-box-bins
+          key: sing-box-bins-${{ runner.os }}-${{ hashFiles('scripts/check-templates.py') }}
+          restore-keys: |
+            sing-box-bins-${{ runner.os }}-
+      - name: Run sing-box template checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ./scripts/check-templates.py
