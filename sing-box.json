@@ -1037,8 +1037,7 @@
   },
   "http_clients": [
     {
-      "tag": "direct",
-      "detour": "🎯 全球直连"
+      "tag": "direct"
     },
     {
       "tag": "proxy",

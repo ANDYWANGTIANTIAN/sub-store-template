@@ -232,14 +232,24 @@ def audit_template(rel: str, minor_ver: str, name: str, data: dict[str, Any]) ->
     for target in sorted(collect_rule_outbounds(data.get("route", {}).get("rules", []))):
         if target not in out_tags:
             errors.append(f"{rel}: route rule references missing outbound '{target}'")
+    empty_direct_tags = {
+        o["tag"]
+        for o in outbounds
+        if isinstance(o, dict) and o.get("type") == "direct" and set(o.keys()) == {"tag", "type"}
+    }
+    minor_tuple = tuple(map(int, minor_ver.split(".")))
     for srv in data.get("dns", {}).get("servers", []):
         detour = srv.get("detour") if isinstance(srv, dict) else None
         if detour and detour not in out_tags:
             errors.append(f"{rel}: dns server '{srv.get('tag')}' detour '{detour}' missing from outbounds")
+        elif detour and minor_tuple >= (1, 12) and detour in empty_direct_tags:
+            errors.append(f"{rel}: dns server '{srv.get('tag')}' detour '{detour}' points to an empty direct outbound")
     for client in data.get("http_clients", []):
         detour = client.get("detour") if isinstance(client, dict) else None
         if detour and detour not in out_tags:
             errors.append(f"{rel}: http_client '{client.get('tag')}' detour '{detour}' missing from outbounds")
+        elif detour and detour in empty_direct_tags:
+            errors.append(f"{rel}: http_client '{client.get('tag')}' detour '{detour}' points to an empty direct outbound")
 
     # Device-tier policy checks
     tuns = [i for i in data.get("inbounds", []) if i.get("type") == "tun"]
