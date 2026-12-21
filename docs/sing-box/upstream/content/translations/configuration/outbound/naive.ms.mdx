@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Perubahan dalam sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Struktur [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Medan Dail
+
+  // Tidak lagi disarankan
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Pengepala tambahan untuk dihantar dalam permintaan HTTP.
 
 #### stream_receive_window
 
-Tetingkap kawalan aliran.
+Tetingkap terima awal untuk setiap strim.
 
-Apabila `quic` didayakan, ia menetapkan tetingkap terima strim QUIC awal dan `6 MB` digunakan secara lalai.
+#### connection_receive_window
 
-Jika tidak, ia menetapkan tetingkap terima sesi HTTP/2, tetingkap terima strim ditetapkan kepada separuh daripadanya, dan `4 MB` digunakan secara lalai pada iOS serta `128 MB` pada platform lain.
+Tetingkap terima awal yang dikongsi oleh semua strim pada satu sambungan.
+
+Lihat [Migrasi](/migration/#migrate-naive-receive-windows) apabila menaik taraf kepada sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Selepas selang ini, permintaan baharu menggunakan sambungan HTTP/2 atau QUIC baharu.
+
+Lalai ialah `10m` pada Android dan `30m` pada platform lain.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algoritma kawalan kesesakan QUIC.
 
 `cubic` digunakan secara lalai (lalai Chromium yang menjadi asas NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Hanya digunakan apabila `quic` didayakan.
-
-</Callout>
-
-Tetingkap terima sesi QUIC awal.
-
-`15 MB` digunakan secara lalai.
-
 #### tls
 
 **Wajib**
@@ -136,3 +145,14 @@ Sijil yang ditandatangani sendiri mengubah tingkah laku trafik secara ketara, ya
 ### Medan Dail [#dial-fields]
 
 Lihat [Medan Dail](/configuration/shared/dial/) untuk butiran.
+
+### Medan Ditamatkan [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Lapuk dalam sing-box 1.15.0">
+
+Medan ini kekal disokong sehingga dialih keluar dalam sing-box 1.17.0.
+Gunakan [`connection_receive_window`](#connection_receive_window) sebagai ganti.
+
+</Callout>

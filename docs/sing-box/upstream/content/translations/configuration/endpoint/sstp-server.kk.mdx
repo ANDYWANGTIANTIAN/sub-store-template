@@ -1,0 +1,129 @@
+---
+title: SSTP сервері
+---
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+`sstp-server` соңғы нүктесі – [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) сервері.
+
+## Құрылым [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Listen өрістері
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT өрістері
+}
+```
+
+## Listen өрістері [#listen-fields]
+
+Толығырақ: [Listen өрістері](/configuration/shared/listen/).
+
+`listen_port` — SSTP үшін TCP порты. Әдепкі мәні — `443`.
+
+## Өрістер [#fields]
+
+### tls
+
+**Міндетті**
+
+TLS конфигурациясы, қараңыз: [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS және PEAP протоколдары SSTP қолданатын сервер сертификатын пайдаланады.
+
+### address
+
+**Міндетті**
+
+Префикс ұзындықтары көрсетілген туннель мекенжайлары. Сервер әр көрсетілген мекенжайды өзі пайдаланып, тиісті префикстегі қалған мекенжайларды клиенттерге тағайындайды.
+
+### users
+
+PPP аутентификациясына арналған пайдаланушы аттары мен құпиясөздер. [auth_user](/configuration/route/rule/#auth_user) маршруттау ережесінде аутентификациядан өткен пайдаланушының атын қолдануға болады.
+
+### users.address
+
+Пайдаланушыға сақталған, [address](#address) ішіндегі IP префикстерінің тізімі.
+
+### auth_methods
+
+Басымдық ретімен берілген [PPP аутентификация әдістері](/configuration/endpoint/sstp-client/#auth_methods).
+
+PPP аутентификациясын талап ету үшін [users](#users) немесе [eap_tls](#eap_tls) параметрін баптаңыз.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS арқылы клиентті аутентификациялауға арналған PEM пішіміндегі сенімді CA сертификаттары немесе PEM файлдарының жолдары.
+
+`eap_tls` берілсе, міндетті.
+
+### mppe
+
+PPP параметрлерін келісу кезінде Microsoft нүктеден нүктеге шифрлауын (MPPE) сұрау.
+
+### advertise_routes
+
+DHCPv4 класссыз статикалық маршруттары мен IPv6 маршрутизаторының хабарландырулары арқылы клиенттерге жарияланатын IP префикстерінің тізімі.
+
+### dns
+
+Клиенттерге жарияланатын DNS серверлерінің мекенжайлары.
+
+### search_domains
+
+Клиенттерге жарияланатын DNS іздеу домендері.
+
+### wins
+
+Клиенттерге жарияланатын Windows Internet Name Service (WINS) серверлерінің IPv4 мекенжайлары.
+
+### system
+
+Жүйелік интерфейсті пайдалану.
+
+Арнайы құқықтар қажет.
+
+### name
+
+Жүйелік интерфейстің теңшелетін атауы.
+
+### mtu
+
+PPP пайдалы жүктемесінің байтпен берілген ең үлкен өлшемі.
+
+## UDP NAT өрістері [#udp-nat-fields]
+
+Толығырақ: [UDP NAT өрістері](/configuration/shared/udp-nat/).

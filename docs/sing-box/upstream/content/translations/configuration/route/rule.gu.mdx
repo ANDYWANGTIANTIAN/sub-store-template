@@ -4,6 +4,7 @@ title: રૂટ નિયમ
 
 <Callout type="info" title="sing-box 1.15.0 માં ફેરફારો">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: રૂટ નિયમ
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Clash મોડ મૅચ કરો.
 
 ડિફૉલ્ટ ઇન્ટરફેસ ઍડ્રેસ મૅચ કરો.
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 થી" />
+
+ડિફૉલ્ટ ગેટવેનો MAC ઍડ્રેસ મૅચ કરો.
+
 #### wifi_ssid
 
 WiFi SSID મૅચ કરો.
@@ -513,7 +523,9 @@ WiFi BSSID મૅચ કરો.
 | `masque-client` | સર્વર દ્વારા જાહેર કરાયેલા રૂટ મૅચ કરો |
 | `masque-server` | ક્લાયન્ટને સોંપાયેલા ઍડ્રેસ અને ક્લાયન્ટ દ્વારા જાહેર કરાયેલા રૂટ મૅચ કરો |
 | `ikev2-client` | નેગોશિએટ થયેલા રૂટ અને split DNS ડોમેન મૅચ કરો |
+| `sstp-client`  | નેગોશિએટ થયેલા રૂટ, પીઅર અને DNS ઍડ્રેસ, અને સર્ચ ડોમેન મૅચ કરો |
 | `ikev2-server` | ક્લાયન્ટને સોંપાયેલા ઍડ્રેસ મૅચ કરો |
+| `sstp-server`  | ક્લાયન્ટને સોંપાયેલા ઍડ્રેસ મૅચ કરો |
 | `bridge`    | મશીનના લોકલ ઍડ્રેસ સિવાયના તમામ ઍડ્રેસ મૅચ કરો, ફક્ત [પ્રી-મૅચ](/configuration/shared/pre-match/)માં |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ WiFi BSSID મૅચ કરો.
 | `openvpn`     | VPN સર્વર દ્વારા પુશ કરાયેલા DNS સર્વર મૅચ કરો    |
 | `openconnect` | VPN સર્વર દ્વારા પુશ કરાયેલા DNS સર્વર મૅચ કરો    |
 | `ikev2`       | VPN સર્વર દ્વારા પુશ કરાયેલા DNS સર્વર મૅચ કરો    |
+| `sstp`        | SSTP પર નેગોશિએટ થયેલા DNS સર્વર મૅચ કરો |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ WiFi BSSID મૅચ કરો.
 | `openvpn`     | VPN સર્વર દ્વારા પુશ કરાયેલા સર્ચ ડોમેન મૅચ કરો    |
 | `openconnect` | VPN સર્વર દ્વારા પુશ કરાયેલા સર્ચ ડોમેન મૅચ કરો    |
 | `ikev2`       | VPN સર્વર દ્વારા પુશ કરાયેલા split DNS ડોમેન મૅચ કરો |
+| `sstp`        | VPN સર્વર દ્વારા જાહેર કરાયેલા સર્ચ ડોમેન મૅચ કરો |
 
 #### source_mac_address
 

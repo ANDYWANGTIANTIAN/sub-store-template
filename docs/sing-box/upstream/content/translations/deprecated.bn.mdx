@@ -22,6 +22,19 @@ TUN `stack` অপশনটি অপ্রচলিত এবং sing-box 1.17.
 
 পুরানো ফরম্যাটটি sing-box 1.17.0-এ সরানো হবে।
 
+#### পুরানো TLS খণ্ডীকরণ অপশন [#legacy-tls-fragmentation-options]
+
+`fragment` ও `tls_fragment`-এর বুলিয়ান মান, এবং `record_fragment` ও `tls_record_fragment`
+অপশন অপ্রচলিত, [মাইগ্রেশন](/migration/#migrate-tls-fragmentation-options) দেখুন।
+
+পুরানো ফরম্যাটগুলি sing-box 1.17.0-এ সরানো হবে।
+
+#### Naive `quic_session_receive_window` অপশন [#naive-quic_session_receive_window-option]
+
+[Naive আউটবাউন্ডের](/configuration/outbound/naive/#quic_session_receive_window) `quic_session_receive_window` অপশন
+অপ্রচলিত এবং sing-box 1.17.0-এ সরানো হবে।
+এর পরিবর্তে `connection_receive_window` ব্যবহার করুন। [মাইগ্রেশন](/migration/#migrate-naive-receive-windows) দেখুন।
+
 ## 1.14.10
 
 #### CCM এবং OCM সার্ভিস

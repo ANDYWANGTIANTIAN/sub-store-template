@@ -2,6 +2,14 @@
 title: Acțiune de regulă
 ---
 
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+- ➕ [resolve.route_only](#route_only)
+- ⚠️ [tls_fragment](#tls_fragment)
+- ⏳ [tls_record_fragment](#tls_record_fragment)
+
+</Callout>
+
 <Callout type="info" title="Modificări în sing-box 1.13.0">
 
 - ➕ [bypass](#bypass)
@@ -153,11 +161,13 @@ Nu este disponibil când `method` este setat la `drop`.
   "udp_disable_domain_unmapping": false,
   "udp_connect": false,
   "udp_timeout": "",
-  "tls_fragment": false,
+  "tls_fragment": "",
   "tls_fragment_fallback_delay": "",
-  "tls_record_fragment": false,
   "tls_spoof": "",
-  "tls_spoof_method": ""
+  "tls_spoof_method": "",
+
+  // Învechit
+  "tls_record_fragment": false
 }
 ```
 
@@ -220,27 +230,19 @@ Dacă nu este detectat niciun protocol, următoarele porturi vor fi recunoscute 
 
 Fragmentează handshake-urile TLS pentru a ocoli firewall-urile.
 
-Această funcționalitate este destinată ocolirii firewall-urilor simple bazate pe **potrivirea pachetelor necriptate**
-și nu trebuie utilizată pentru a ocoli cenzura reală.
-
-Din cauza performanței reduse, încercați mai întâi `tls_record_fragment` și aplicați-l doar numelor de server cunoscute ca fiind blocate.
-
-Pe Linux, platformele Apple și Windows (necesită privilegii de administrator),
-timpul de așteptare poate fi detectat automat. În caz contrar, se revine la
-așteptarea unei durate fixe specificate de `tls_fragment_fallback_delay`.
-
-În plus, dacă timpul real de așteptare este mai mic de 20ms, se va reveni de asemenea la așteptarea unei durate fixe,
-deoarece ținta este considerată locală sau în spatele unui proxy transparent.
+Consultați [`fragment`](/configuration/shared/tls/#fragment) din TLS pentru ieșiri pentru detalii.
 
 #### tls_fragment_fallback_delay
 
-Valoarea de rezervă utilizată atunci când segmentarea TLS nu poate determina automat timpul de așteptare.
-
-Implicit se folosește `500ms`.
+Consultați [`fragment_fallback_delay`](/configuration/shared/tls/#fragment_fallback_delay) din TLS pentru ieșiri pentru detalii.
 
 #### tls_record_fragment
 
-Fragmentează handshake-ul TLS în mai multe înregistrări TLS pentru a ocoli firewall-urile.
+<Callout type="error" title="Învechit în sing-box 1.15.0">
+
+`tls_record_fragment` este învechit și va fi eliminat în sing-box 1.17.0; consultați [Migrare](/migration/#migrate-tls-fragmentation-options).
+
+</Callout>
 
 #### tls_spoof
 
@@ -299,6 +301,7 @@ Implicit se folosește `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -307,7 +310,7 @@ Implicit se folosește `300ms`.
 }
 ```
 
-`resolve` rezolvă destinația cererii din domeniu în adrese IP.
+Rezolvă domeniul de destinație în adrese IP.
 
 #### server
 
@@ -318,6 +321,14 @@ Specifică eticheta serverului DNS de utilizat în locul selectării prin rutare
 Strategia de rezolvare DNS; valorile disponibile sunt: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Implicit se folosește `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Folosește adresele IP rezolvate pentru rutare și trimite domeniul de destinație către proxy-urile care acceptă acest lucru.
+
+Proxy-ul poate rezolva domeniul la o altă adresă IP.
 
 #### disable_cache
 

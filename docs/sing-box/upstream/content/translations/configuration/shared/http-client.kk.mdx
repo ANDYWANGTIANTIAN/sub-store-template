@@ -17,6 +17,7 @@ title: HTTP клиенті
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 өрістері
@@ -61,6 +62,7 @@ title: HTTP клиенті
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 өрістері
 * QUIC өрістері
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP клиенті
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP нұсқасы.
 #### disable_version_fallback
 
 Төменірек HTTP нұсқасына автоматты түрде оралуды өшіру.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Осы аралықтан кейін келесі HTTP/2 немесе HTTP/3 сұрауы жаңа қосылымды пайдаланады.
+
+Әдепкі бойынша өшірулі.
 
 #### headers
 

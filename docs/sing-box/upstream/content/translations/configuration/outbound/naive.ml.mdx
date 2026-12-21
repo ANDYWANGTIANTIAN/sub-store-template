@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0-ലെ മാറ്റങ്ങൾ">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### ഘടന [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // ഡയൽ ഫീൽഡുകൾ
+
+  // കാലഹരണപ്പെട്ടത്
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP അഭ്യർത്ഥനകളിൽ അയയ്ക്കേണ്ട �
 
 #### stream_receive_window
 
-ഫ്ലോ കൺട്രോൾ വിൻഡോ.
+ഓരോ സ്ട്രീമിനുമുള്ള പ്രാരംഭ റിസീവ് വിൻഡോ.
 
-`quic` പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ, ഇത് പ്രാരംഭ QUIC സ്ട്രീം റിസീവ് വിൻഡോ സജ്ജീകരിക്കുന്നു, കൂടാതെ ഡിഫോൾട്ടായി `6 MB` ഉപയോഗിക്കുന്നു.
+#### connection_receive_window
 
-അല്ലാത്തപക്ഷം, ഇത് HTTP/2 സെഷൻ റിസീവ് വിൻഡോ സജ്ജീകരിക്കുന്നു, സ്ട്രീം റിസീവ് വിൻഡോ അതിന്റെ പകുതിയായി സജ്ജീകരിക്കുന്നു, കൂടാതെ iOS-ൽ ഡിഫോൾട്ടായി `4 MB`-ഉം മറ്റ് പ്ലാറ്റ്‌ഫോമുകളിൽ `128 MB`-ഉം ഉപയോഗിക്കുന്നു.
+ഒരു കണക്ഷനിലെ എല്ലാ സ്ട്രീമുകളും പങ്കിടുന്ന പ്രാരംഭ റിസീവ് വിൻഡോ.
+
+sing-box 1.15.0-ലേക്ക് അപ്‌ഗ്രേഡ് ചെയ്യുമ്പോൾ [മൈഗ്രേഷൻ](/migration/#migrate-naive-receive-windows) കാണുക.
+
+#### connection_rotation_interval
+
+ഈ ഇടവേളയ്ക്ക് ശേഷം, പുതിയ അഭ്യർത്ഥനകൾ ഒരു പുതിയ HTTP/2 അല്ലെങ്കിൽ QUIC കണക്ഷൻ ഉപയോഗിക്കുന്നു.
+
+ഡിഫോൾട്ടായി Android-ൽ `10m`-ഉം മറ്റ് പ്ലാറ്റ്‌ഫോമുകളിൽ `30m`-ഉം.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC കൺജഷൻ കൺട്രോൾ അൽഗോരിതം.
 
 ഡിഫോൾട്ടായി `cubic` ഉപയോഗിക്കുന്നു (NaiveProxy അടിസ്ഥാനമാക്കിയുള്ള Chromium-ന്റെ ഡിഫോൾട്ട്).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-`quic` പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ മാത്രം ഉപയോഗിക്കുന്നു.
-
-</Callout>
-
-പ്രാരംഭ QUIC സെഷൻ റിസീവ് വിൻഡോ.
-
-ഡിഫോൾട്ടായി `15 MB` ഉപയോഗിക്കുന്നു.
-
 #### tls
 
 **ആവശ്യമാണ്**
@@ -136,3 +145,14 @@ TLS കോൺഫിഗറേഷൻ, [TLS](/configuration/shared/tls/#outbound) �
 ### ഡയൽ ഫീൽഡുകൾ [#dial-fields]
 
 വിശദാംശങ്ങൾക്ക് [ഡയൽ ഫീൽഡുകൾ](/configuration/shared/dial/) കാണുക.
+
+### ഒഴിവാക്കിയ ഫീൽഡുകൾ [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0-ൽ ഒഴിവാക്കി">
+
+sing-box 1.17.0-ൽ നീക്കം ചെയ്യുന്നതുവരെ ഈ ഫീൽഡ് പിന്തുണയ്ക്കുന്നത് തുടരും.
+പകരം [`connection_receive_window`](#connection_receive_window) ഉപയോഗിക്കുക.
+
+</Callout>

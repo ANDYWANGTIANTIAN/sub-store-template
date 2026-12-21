@@ -2,6 +2,12 @@
 title: Protokollavlyssning
 ---
 
+<Callout type="info" title="Ändringar i sing-box 1.15.0">
+
+- ➕ [WireGuard och Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Ändringar i sing-box 1.10.0">
 
 ➕ Stöd för identifiering av QUIC-klienttyp för QUIC  
@@ -18,11 +24,13 @@ Routningsregelåtgärden [`sniff`](/configuration/route/rule_action/#sniff) avly
 #### Protokoll som stöds [#supported-protocols]
 
 | Nätverk | Protokoll | Domännamn | Klient |
-|:-------:|:------------:|:-----------:|:----------------:|
+|:-------:|:-----------------:|:-----------:|:----------------:|
 | TCP | `http` | Host | / |
 | TCP | `tls` | Servernamn | / |
 | UDP | `quic` | Servernamn | QUIC-klienttyp |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

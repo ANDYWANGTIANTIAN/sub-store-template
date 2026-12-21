@@ -2,6 +2,14 @@
 title: നിയമ പ്രവർത്തനം
 ---
 
+<Callout type="info" title="sing-box 1.15.0-ലെ മാറ്റങ്ങൾ">
+
+- ➕ [resolve.route_only](#route_only)
+- ⚠️ [tls_fragment](#tls_fragment)
+- ⏳ [tls_record_fragment](#tls_record_fragment)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.13.0-ലെ മാറ്റങ്ങൾ">
 
 - ➕ [bypass](#bypass)
@@ -150,11 +158,13 @@ ICMP echo അഭ്യർത്ഥനകൾക്കായി:
   "udp_disable_domain_unmapping": false,
   "udp_connect": false,
   "udp_timeout": "",
-  "tls_fragment": false,
+  "tls_fragment": "",
   "tls_fragment_fallback_delay": "",
-  "tls_record_fragment": false,
   "tls_spoof": "",
-  "tls_spoof_method": ""
+  "tls_spoof_method": "",
+
+  // കാലഹരണപ്പെട്ടത്
+  "tls_record_fragment": false
 }
 ```
 
@@ -214,23 +224,19 @@ UDP കണക്ഷനുകൾക്കുള്ള ടൈംഔട്ട്.
 
 ഫയർവാളുകൾ മറികടക്കാൻ TLS ഹാൻഡ്‌ഷെയ്ക്കുകൾ ഫ്രാഗ്മെന്റ് ചെയ്യുക.
 
-ഈ സവിശേഷത **പ്ലെയിൻടെക്സ്റ്റ് പാക്കറ്റ് പൊരുത്തപ്പെടുത്തൽ** അടിസ്ഥാനമാക്കിയുള്ള ലളിതമായ ഫയർവാളുകൾ മറികടക്കാൻ ഉദ്ദേശിച്ചുള്ളതാണ്, യഥാർത്ഥ സെൻസർഷിപ്പ് മറികടക്കാൻ ഉപയോഗിക്കരുത്.
-
-മോശം പ്രകടനം കാരണം, ആദ്യം `tls_record_fragment` ശ്രമിക്കുക, ബ്ലോക്ക് ചെയ്യപ്പെട്ടതായി അറിയപ്പെടുന്ന സെർവർ നാമങ്ങൾക്ക് മാത്രം ബാധകമാക്കുക.
-
-Linux, Apple പ്ലാറ്റ്‌ഫോമുകൾ, (അഡ്മിനിസ്ട്രേറ്റർ അനുമതികൾ ആവശ്യമാണ്) Windows എന്നിവയിൽ കാത്തിരിപ്പ് സമയം സ്വയമേവ കണ്ടെത്താനാകും. അല്ലാത്തപക്ഷം, അത് `tls_fragment_fallback_delay` വ്യക്തമാക്കിയ നിശ്ചിത സമയം കാത്തിരിക്കുന്നതിലേക്ക് ഫോൾബാക്ക് ആകും.
-
-കൂടാതെ, യഥാർത്ഥ കാത്തിരിപ്പ് സമയം 20ms-ൽ കുറവാണെങ്കിൽ, ലക്ഷ്യം ലോക്കൽ ആണെന്നോ സുതാര്യ പ്രോക്സിക്ക് പിന്നിലാണെന്നോ കണക്കാക്കുന്നതിനാൽ അതും നിശ്ചിത സമയം കാത്തിരിക്കുന്നതിലേക്ക് ഫോൾബാക്ക് ആകും.
+വിശദാംശങ്ങൾക്ക് ഔട്ട്‌ബൗണ്ട് TLS [`fragment`](/configuration/shared/tls/#fragment) കാണുക.
 
 #### tls_fragment_fallback_delay
 
-TLS സെഗ്മെന്റേഷന് കാത്തിരിപ്പ് സമയം സ്വയമേവ നിർണ്ണയിക്കാൻ കഴിയാതെ വരുമ്പോൾ ഉപയോഗിക്കുന്ന ഫോൾബാക്ക് മൂല്യം.
-
-ഡിഫോൾട്ടായി `500ms` ഉപയോഗിക്കുന്നു.
+വിശദാംശങ്ങൾക്ക് ഔട്ട്‌ബൗണ്ട് TLS [`fragment_fallback_delay`](/configuration/shared/tls/#fragment_fallback_delay) കാണുക.
 
 #### tls_record_fragment
 
-ഫയർവാളുകൾ മറികടക്കാൻ TLS ഹാൻഡ്‌ഷെയ്ക്കിനെ ഒന്നിലധികം TLS റെക്കോർഡുകളായി ഫ്രാഗ്മെന്റ് ചെയ്യുക.
+<Callout type="error" title="sing-box 1.15.0-ൽ ഒഴിവാക്കി">
+
+`tls_record_fragment` ഒഴിവാക്കപ്പെട്ടിരിക്കുന്നു, sing-box 1.17.0-ൽ നീക്കം ചെയ്യപ്പെടും, [മൈഗ്രേഷൻ](/migration/#migrate-tls-fragmentation-options) കാണുക.
+
+</Callout>
 
 #### tls_spoof
 
@@ -285,6 +291,7 @@ Linux, macOS, Windows എന്നിവയിൽ മാത്രം പിന�
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -293,7 +300,7 @@ Linux, macOS, Windows എന്നിവയിൽ മാത്രം പിന�
 }
 ```
 
-`resolve` അഭ്യർത്ഥനയുടെ ലക്ഷ്യസ്ഥാനം ഡൊമെയ്നിൽ നിന്ന് IP വിലാസങ്ങളിലേക്ക് റിസോൾവ് ചെയ്യുന്നു.
+ലക്ഷ്യസ്ഥാന ഡൊമെയ്ൻ IP വിലാസങ്ങളിലേക്ക് റിസോൾവ് ചെയ്യുക.
 
 #### server
 
@@ -304,6 +311,14 @@ DNS റൂട്ടിംഗിലൂടെ തിരഞ്ഞെടുക്ക
 DNS റെസല്യൂഷൻ തന്ത്രം, ലഭ്യമായ മൂല്യങ്ങൾ: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 ഡിഫോൾട്ടായി `dns.strategy` ഉപയോഗിക്കുന്നു.
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+റൂട്ടിംഗിനായി റിസോൾവ് ചെയ്ത IP വിലാസങ്ങൾ ഉപയോഗിക്കുകയും, ഇത് പിന്തുണയ്ക്കുന്ന പ്രോക്സികളിലേക്ക് ലക്ഷ്യസ്ഥാന ഡൊമെയ്ൻ അയയ്ക്കുകയും ചെയ്യുക.
+
+പ്രോക്സി ഡൊമെയ്‌നിനെ മറ്റൊരു IP വിലാസത്തിലേക്ക് റിസോൾവ് ചെയ്തേക്കാം.
 
 #### disable_cache
 

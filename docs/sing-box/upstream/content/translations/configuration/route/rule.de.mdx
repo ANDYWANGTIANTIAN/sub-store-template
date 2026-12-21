@@ -4,6 +4,7 @@ title: Routing-Regel
 
 <Callout type="info" title="Änderungen in sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Routing-Regel
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Nur unter Linux, Windows und macOS unterstützt.
 
 Gleicht die Adresse der Standardschnittstelle ab.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Gleicht die MAC-Adresse des Standard-Gateways ab.
+
 #### wifi_ssid
 
 Gleicht die WLAN-SSID ab.
@@ -513,7 +523,9 @@ Gleicht die bevorzugten Routen der angegebenen Outbounds ab.
 | `masque-client` | Vom Server angekündigte Routen |
 | `masque-server` | Den Clients zugewiesene Adressen und von Clients angekündigte Routen |
 | `ikev2-client` | Ausgehandelte Routen und Split-DNS-Domains |
+| `sstp-client`  | Ausgehandelte Routen, Peer- und DNS-Adressen sowie Suchdomains |
 | `ikev2-server` | Den Clients zugewiesene Adressen |
+| `sstp-server`  | Den Clients zugewiesene Adressen |
 | `bridge`    | Alle Adressen außer den lokalen Adressen des Rechners, nur beim [Vorabgleich](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Gleicht die Serveradressen der angegebenen DNS-Server ab.
 | `openvpn`     | Vom VPN-Server übermittelte DNS-Server        |
 | `openconnect` | Vom VPN-Server übermittelte DNS-Server        |
 | `ikev2`       | Vom VPN-Server übermittelte DNS-Server        |
+| `sstp`        | Über SSTP ausgehandelte DNS-Server            |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Gleicht die Suchdomains der angegebenen DNS-Server ab.
 | `openvpn`     | Vom VPN-Server übermittelte Suchdomains          |
 | `openconnect` | Vom VPN-Server übermittelte Suchdomains          |
 | `ikev2`       | Vom VPN-Server übermittelte Split-DNS-Domains    |
+| `sstp`        | Vom VPN-Server angekündigte Suchdomains          |
 
 #### source_mac_address
 

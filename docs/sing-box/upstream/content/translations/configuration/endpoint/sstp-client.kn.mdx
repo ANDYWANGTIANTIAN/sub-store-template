@@ -1,0 +1,140 @@
+---
+title: SSTP ಕ್ಲೈಂಟ್
+---
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+`sstp-client` ಎಂಡ್‌ಪಾಯಿಂಟ್ ಒಂದು [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ಕ್ಲೈಂಟ್ ಆಗಿದೆ.
+
+## ರಚನೆ [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT ಕ್ಷೇತ್ರಗಳು
+  ... // ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು
+}
+```
+
+## ಕ್ಷೇತ್ರಗಳು [#fields]
+
+### server
+
+**ಅಗತ್ಯವಿದೆ**
+
+SSTP ಸರ್ವರ್ ವಿಳಾಸ.
+
+### server_port
+
+SSTP ಸರ್ವರ್ ಪೋರ್ಟ್.
+
+### host
+
+HTTP `Host` ಹೆಡರ್.
+
+### tls
+
+**ಅಗತ್ಯವಿದೆ**
+
+TLS ಕಾನ್ಫಿಗರೇಶನ್, [TLS](/configuration/shared/tls/#outbound) ನೋಡಿ.
+
+### username, password
+
+ಪಾಸ್‌ವರ್ಡ್ ಆಧಾರಿತ PPP ದೃಢೀಕರಣಕ್ಕಾಗಿ ರುಜುವಾತುಗಳು. ಬಳಕೆದಾರರ ಹೆಸರು Windows ಡೊಮೇನ್ ಅನ್ನು ಒಳಗೊಂಡಿರಬಹುದು.
+
+### identity
+
+ಹೊರಗಿನ EAP ಗುರುತು.
+
+### auth_methods
+
+ಆದ್ಯತೆಯ ಕ್ರಮದಲ್ಲಿ PPP ದೃಢೀಕರಣ ವಿಧಾನಗಳು.
+
+| ಮೌಲ್ಯ | ವಿಧಾನ |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | EAP-MSCHAPv2 ಅಥವಾ EAP-TLS ನೊಂದಿಗೆ PEAPv0 |
+
+### eap_tls
+
+EAP-TLS ಮತ್ತು PEAP ಗಾಗಿ TLS ಕಾನ್ಫಿಗರೇಶನ್.
+
+#### server_name, insecure
+
+ಆಂತರಿಕ TLS ಸಂಪರ್ಕಕ್ಕಾಗಿ ಸರ್ವರ್ ಹೆಸರು ಮತ್ತು ಪ್ರಮಾಣಪತ್ರ ಪರಿಶೀಲನೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು, [TLS](/configuration/shared/tls/#outbound) ನೋಡಿ.
+
+#### certificate, certificate_path
+
+PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ವಿಶ್ವಾಸಾರ್ಹ CA ಪ್ರಮಾಣಪತ್ರಗಳು ಅಥವಾ PEM ಫೈಲ್‌ಗಳ ಮಾರ್ಗಗಳು.
+
+#### client_certificate, client_certificate_path
+
+PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಕ್ಲೈಂಟ್ ಪ್ರಮಾಣಪತ್ರ ಸರಪಳಿ ಅಥವಾ ಸರಪಳಿಯ ಮಾರ್ಗ. EAP-TLS ಗೆ ಅಗತ್ಯವಿದೆ.
+
+#### client_key, client_key_path
+
+PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಕ್ಲೈಂಟ್ ಖಾಸಗಿ ಕೀ ಅಥವಾ ಕೀಯ ಮಾರ್ಗ. EAP-TLS ಗೆ ಅಗತ್ಯವಿದೆ.
+
+### mppe
+
+PPP ನೆಗೋಶಿಯೇಶನ್ ಸಮಯದಲ್ಲಿ Microsoft Point-to-Point Encryption (MPPE) ಅನ್ನು ವಿನಂತಿಸಿ.
+
+### system
+
+ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್ ಬಳಸಿ.
+
+ವಿಶೇಷಾಧಿಕಾರ ಅಗತ್ಯವಿದೆ.
+
+### name
+
+ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್‌ಗಾಗಿ ಕಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್ ಹೆಸರು.
+
+### mtu
+
+ಬೈಟ್‌ಗಳಲ್ಲಿ ಗರಿಷ್ಠ PPP ಪೇಲೋಡ್ ಗಾತ್ರ.
+
+### on_demand
+
+ಅಗತ್ಯವಿದ್ದಾಗ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅನ್ನು ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಲು ಅನುಮತಿಸಿ.
+
+## UDP NAT ಕ್ಷೇತ್ರಗಳು [#udp-nat-fields]
+
+ವಿವರಗಳಿಗಾಗಿ [UDP NAT ಕ್ಷೇತ್ರಗಳು](/configuration/shared/udp-nat/) ನೋಡಿ.
+
+## ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು [#dial-fields]
+
+ವಿವರಗಳಿಗಾಗಿ [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/) ನೋಡಿ.

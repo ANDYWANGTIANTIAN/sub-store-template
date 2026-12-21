@@ -19,6 +19,7 @@ Odchozí spojení `http` je klient proxy HTTP CONNECT.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Pole HTTP2 / Pole QUIC
@@ -75,6 +76,12 @@ Při `3` jsou [pole HTTP2](#http2-fields) nahrazena [poli QUIC](#quic-fields).
 <Callout type="info" title="Od sing-box 1.15.0" />
 
 Zakáže automatický návrat k nižší verzi HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Rotaci spojení HTTP/2 a HTTP/3 popisuje [Klient HTTP](/configuration/shared/http-client/#connection_rotation_interval).
 
 #### tls
 

@@ -4,6 +4,7 @@ title: रूट नियम
 
 <Callout type="info" title="sing-box 1.15.0 में बदलाव">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: रूट नियम
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Clash मोड से मैच करें।
 
 डिफ़ॉल्ट इंटरफ़ेस एड्रेस से मैच करें।
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+डिफ़ॉल्ट गेटवे के MAC एड्रेस से मैच करें।
+
 #### wifi_ssid
 
 WiFi SSID से मैच करें।
@@ -513,7 +523,9 @@ WiFi BSSID से मैच करें।
 | `masque-client` | सर्वर द्वारा घोषित रूट से मैच करें |
 | `masque-server` | क्लाइंट को दिए गए एड्रेस और क्लाइंट द्वारा घोषित रूट से मैच करें |
 | `ikev2-client` | नेगोशिएट किए गए रूट और split DNS डोमेन से मैच करें |
+| `sstp-client`  | नेगोशिएट किए गए रूट, पीयर और DNS एड्रेस, और सर्च डोमेन से मैच करें |
 | `ikev2-server` | क्लाइंट को दिए गए एड्रेस से मैच करें |
+| `sstp-server`  | क्लाइंट को दिए गए एड्रेस से मैच करें |
 | `bridge`    | मशीन के लोकल एड्रेस को छोड़कर सभी एड्रेस से मैच करें, केवल [प्री-मैच](/configuration/shared/pre-match/) में |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ WiFi BSSID से मैच करें।
 | `openvpn`     | VPN सर्वर द्वारा पुश किए गए DNS सर्वर से मैच करें    |
 | `openconnect` | VPN सर्वर द्वारा पुश किए गए DNS सर्वर से मैच करें    |
 | `ikev2`       | VPN सर्वर द्वारा पुश किए गए DNS सर्वर से मैच करें    |
+| `sstp`        | SSTP पर नेगोशिएट किए गए DNS सर्वर से मैच करें |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ WiFi BSSID से मैच करें।
 | `openvpn`     | VPN सर्वर द्वारा पुश किए गए सर्च डोमेन से मैच करें    |
 | `openconnect` | VPN सर्वर द्वारा पुश किए गए सर्च डोमेन से मैच करें    |
 | `ikev2`       | VPN सर्वर द्वारा पुश किए गए split DNS डोमेन से मैच करें |
+| `sstp`        | VPN सर्वर द्वारा विज्ञापित सर्च डोमेन से मैच करें |
 
 #### source_mac_address
 

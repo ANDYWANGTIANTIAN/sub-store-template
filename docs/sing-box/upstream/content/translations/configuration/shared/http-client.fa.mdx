@@ -17,6 +17,7 @@ title: کلاینت HTTP
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // فیلدهای HTTP2
@@ -61,6 +62,7 @@ title: کلاینت HTTP
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * فیلدهای HTTP2
 * فیلدهای QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ title: کلاینت HTTP
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ title: کلاینت HTTP
 #### disable_version_fallback
 
 غیرفعال کردن بازگشت خودکار به نسخهٔ پایین‌تر HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+پس از این بازه، درخواست HTTP/2 یا HTTP/3 بعدی از یک اتصال جدید استفاده می‌کند.
+
+به‌طور پیش‌فرض غیرفعال است.
 
 #### headers
 

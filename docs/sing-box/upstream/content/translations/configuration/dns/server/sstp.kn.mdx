@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+### ರಚನೆ [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ಕ್ಷೇತ್ರಗಳು [#fields]
+
+#### endpoint
+
+**ಅಗತ್ಯವಿದೆ**
+
+[SSTP ಕ್ಲೈಂಟ್ ಎಂಡ್‌ಪಾಯಿಂಟ್](/configuration/endpoint/sstp-client/) ನ ಟ್ಯಾಗ್.
+
+DNS ಪ್ರಶ್ನೆಗಳನ್ನು ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮೂಲಕ SSTP ಸರ್ವರ್ ಪ್ರಕಟಿಸಿದ DNS ಸರ್ವರ್‌ಗಳಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.
+
+#### accept_default_resolvers
+
+ಪ್ರಕಟಿಸಲಾದ ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳ ಹೊರಗಿನ ಪ್ರಶ್ನೆಗಳಿಗೆ VPN ನ DNS ಸರ್ವರ್‌ಗಳನ್ನು ಬಳಸಿ.
+
+#### accept_search_domain
+
+ಏಕ-ಲೇಬಲ್ ಹೆಸರನ್ನು ರೆಸಾಲ್ವ್ ಮಾಡುವಾಗ ಪ್ರಕಟಿಸಲಾದ ಪ್ರತಿಯೊಂದು ಹುಡುಕಾಟ ಡೊಮೇನ್ ಅನ್ನು ಕ್ರಮವಾಗಿ ಪ್ರಯತ್ನಿಸಿ.
+
+### ಉದಾಹರಣೆ [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

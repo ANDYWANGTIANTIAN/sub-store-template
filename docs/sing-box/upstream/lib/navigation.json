@@ -96,6 +96,7 @@
       "openconnect",
       "openvpn",
       "ikev2",
+      "sstp",
       "resolved"
     ]
   },
@@ -150,6 +151,8 @@
       "openvpn-server",
       "ikev2-client",
       "ikev2-server",
+      "sstp-client",
+      "sstp-server",
       "masque-client",
       "masque-server"
     ]

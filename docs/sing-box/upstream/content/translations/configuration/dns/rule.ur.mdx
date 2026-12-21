@@ -4,6 +4,7 @@ title: DNS اصول
 
 <Callout type="info" title="sing-box 1.15.0 میں تبدیلیاں">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS اصول
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -543,6 +547,12 @@ Clash موڈ سے میچ کریں۔
 
 ڈیفالٹ انٹرفیس ایڈریس سے میچ کریں۔
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 سے" />
+
+ڈیفالٹ گیٹ وے کے MAC پتے سے میچ کریں۔
+
 #### source_mac_address
 
 <Callout type="info" title="sing-box 1.14.0 سے" />
@@ -582,6 +592,7 @@ DHCP لیزز سے سورس ڈیوائس کے ہوسٹ نیم سے میچ کری
 | `openvpn`     | VPN سرور کی جانب سے پش کیے گئے split DNS اور سرچ ڈومینز سے میچ کریں |
 | `openconnect` | VPN سرور کی جانب سے پش کیے گئے split DNS اور سرچ ڈومینز سے میچ کریں |
 | `ikev2`       | VPN سرور کی جانب سے پش کیے گئے split DNS ڈومینز سے میچ کریں |
+| `sstp`        | VPN سرور کی جانب سے مشتہر کردہ سرچ ڈومینز سے میچ کریں |
 | `resolved`    | systemd-resolved لنکس کے split DNS اور سرچ ڈومینز سے میچ کریں |
 
 #### dns_server_address
@@ -599,6 +610,7 @@ DHCP لیزز سے سورس ڈیوائس کے ہوسٹ نیم سے میچ کری
 | `openvpn`     | VPN سرور کی جانب سے پش کیے گئے DNS سرورز سے میچ کریں |
 | `openconnect` | VPN سرور کی جانب سے پش کیے گئے DNS سرورز سے میچ کریں |
 | `ikev2`       | VPN سرور کی جانب سے پش کیے گئے DNS سرورز سے میچ کریں |
+| `sstp`        | SSTP پر طے شدہ DNS سرورز سے میچ کریں |
 
 #### dns_search_domain
 
@@ -615,6 +627,7 @@ DHCP لیزز سے سورس ڈیوائس کے ہوسٹ نیم سے میچ کری
 | `openvpn`     | VPN سرور کی جانب سے پش کیے گئے سرچ ڈومینز سے میچ کریں |
 | `openconnect` | VPN سرور کی جانب سے پش کیے گئے سرچ ڈومینز سے میچ کریں |
 | `ikev2`       | VPN سرور کی جانب سے پش کیے گئے split DNS ڈومینز سے میچ کریں |
+| `sstp`        | VPN سرور کی جانب سے مشتہر کردہ سرچ ڈومینز سے میچ کریں |
 
 #### wifi_ssid
 

@@ -1,0 +1,140 @@
+---
+title: SSTP ক্লায়েন্ট
+---
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+`sstp-client` এন্ডপয়েন্ট হলো একটি [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ক্লায়েন্ট।
+
+## গঠন [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT ফিল্ড
+  ... // ডায়াল ফিল্ড
+}
+```
+
+## ফিল্ড [#fields]
+
+### server
+
+**আবশ্যক**
+
+SSTP সার্ভারের অ্যাড্রেস।
+
+### server_port
+
+SSTP সার্ভারের পোর্ট।
+
+### host
+
+HTTP `Host` হেডার।
+
+### tls
+
+**আবশ্যক**
+
+TLS কনফিগারেশন, দেখুন [TLS](/configuration/shared/tls/#outbound)।
+
+### username, password
+
+পাসওয়ার্ড-ভিত্তিক PPP অথেনটিকেশনের ক্রেডেনশিয়াল। ইউজারনেমে একটি Windows ডোমেইন অন্তর্ভুক্ত থাকতে পারে।
+
+### identity
+
+বাইরের EAP আইডেন্টিটি।
+
+### auth_methods
+
+পছন্দের ক্রমানুসারে PPP অথেনটিকেশন পদ্ধতি।
+
+| মান | পদ্ধতি |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | EAP-MSCHAPv2 বা EAP-TLS সহ PEAPv0 |
+
+### eap_tls
+
+EAP-TLS ও PEAP-এর জন্য TLS কনফিগারেশন।
+
+#### server_name, insecure
+
+অভ্যন্তরীণ TLS সংযোগের জন্য সার্ভার নেম ও সার্টিফিকেট যাচাইয়ের সেটিংস, দেখুন [TLS](/configuration/shared/tls/#outbound)।
+
+#### certificate, certificate_path
+
+PEM ফরম্যাটে বিশ্বস্ত CA সার্টিফিকেট, অথবা PEM ফাইলগুলির পাথ।
+
+#### client_certificate, client_certificate_path
+
+PEM ফরম্যাটে ক্লায়েন্ট সার্টিফিকেট চেইন, অথবা চেইনের পাথ। EAP-TLS-এর জন্য আবশ্যক।
+
+#### client_key, client_key_path
+
+PEM ফরম্যাটে ক্লায়েন্ট প্রাইভেট কী, অথবা কী-এর পাথ। EAP-TLS-এর জন্য আবশ্যক।
+
+### mppe
+
+PPP নেগোশিয়েশনের সময় Microsoft Point-to-Point Encryption (MPPE) অনুরোধ করে।
+
+### system
+
+সিস্টেম ইন্টারফেস ব্যবহার করে।
+
+প্রিভিলেজ আবশ্যক।
+
+### name
+
+সিস্টেম ইন্টারফেসের জন্য কাস্টম ইন্টারফেসের নাম।
+
+### mtu
+
+বাইটে সর্বোচ্চ PPP পেলোডের আকার।
+
+### on_demand
+
+প্রয়োজনে এন্ডপয়েন্টটি সংযোগ বিচ্ছিন্ন করার অনুমতি দেয়।
+
+## UDP NAT ফিল্ড [#udp-nat-fields]
+
+বিস্তারিত জানতে [UDP NAT ফিল্ড](/configuration/shared/udp-nat/) দেখুন।
+
+## ডায়াল ফিল্ড [#dial-fields]
+
+বিস্তারিত জানতে [ডায়াল ফিল্ড](/configuration/shared/dial/) দেখুন।

@@ -4,6 +4,7 @@ title: DNS правило
 
 <Callout type="info" title="Промени в sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS правило
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 
 Съвпадение с адреса на интерфейса по подразбиране.
 
+#### gateway_mac_address
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+Съпоставя MAC адреса на шлюза по подразбиране.
+
 #### source_mac_address
 
 <Callout type="info" title="От sing-box 1.14.0" />
@@ -588,6 +598,7 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 | `openvpn`     | Съвпада със split DNS и домейни за търсене, изпратени от VPN сървъра         |
 | `openconnect` | Съвпада със split DNS и домейни за търсене, изпратени от VPN сървъра         |
 | `ikev2`       | Съвпада със split DNS домейни, изпратени от VPN сървъра                      |
+| `sstp`        | Съвпада с домейни за търсене, обявени от VPN сървъра                         |
 | `resolved`    | Съвпада със split DNS и домейни за търсене от връзките на systemd-resolved   |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 | `openvpn`     | Съвпада с DNS сървъри, изпратени от VPN сървъра |
 | `openconnect` | Съвпада с DNS сървъри, изпратени от VPN сървъра |
 | `ikev2`       | Съвпада с DNS сървъри, изпратени от VPN сървъра |
+| `sstp`        | Съвпада с DNS сървъри, договорени чрез SSTP     |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 | `openvpn`     | Съвпада с домейни за търсене, изпратени от VPN сървъра |
 | `openconnect` | Съвпада с домейни за търсене, изпратени от VPN сървъра |
 | `ikev2`       | Съвпада със split DNS домейни, изпратени от VPN сървъра |
+| `sstp`        | Съвпада с домейни за търсене, обявени от VPN сървъра |
 
 #### wifi_ssid
 

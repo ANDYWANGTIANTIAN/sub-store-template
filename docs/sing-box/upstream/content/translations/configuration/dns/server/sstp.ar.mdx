@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+### الهيكل [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### الحقول [#fields]
+
+#### endpoint
+
+**مطلوب**
+
+وسم [نقطة نهاية عميل SSTP](/configuration/endpoint/sstp-client/).
+
+تُرسَل استعلامات DNS عبر نقطة النهاية إلى خوادم DNS التي يعلن عنها خادم SSTP.
+
+#### accept_default_resolvers
+
+استخدام خوادم DNS الخاصة بـ VPN للاستعلامات خارج نطاقات البحث المُعلَن عنها.
+
+#### accept_search_domain
+
+تجربة كل نطاق بحث مُعلَن عنه بالترتيب عند حل اسم ذي تسمية واحدة.
+
+### مثال [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

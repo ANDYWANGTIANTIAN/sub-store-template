@@ -2,6 +2,88 @@
 title: Registro de Alterações
 ---
 
+#### 1.15.0-beta.4
+
+* [Rotação de conexões](/configuration/shared/http-client/#connection_rotation_interval) para clientes HTTP/2 e HTTP/3 **1**
+* Configurações unificadas de janela de recepção HTTP/2 e QUIC para a saída NaiveProxy **2**
+* Detecção dos protocolos WireGuard e Tailscale
+* Nova opção `route_only` na ação de regra `resolve` **3**
+* Correções e melhorias
+
+**1**:
+
+Na [saída NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval), `connection_rotation_interval` tem como padrão `10m` no Android e `30m` nas demais plataformas.
+
+**2**:
+
+No HTTP/2, `stream_receive_window` agora se aplica a cada stream individualmente. Use `connection_receive_window` para a janela da conexão.
+
+`quic_session_receive_window` está obsoleto e será removido no sing-box 1.17.0. Consulte [Migração](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) permite que o sing-box roteie por endereço IP enquanto encaminha o domínio de destino para proxies que oferecem suporte a isso.
+
+#### 1.15.0-beta.3
+
+* Correções e melhorias
+
+#### 1.15.0-beta.2
+
+* Apresentamos nosso novo cliente nativo para Windows **1**
+* Suporte a cliente e servidor SSTP **2**
+* Pools de endereços por usuário para servidores VPN **3**
+* Novo item de regra `gateway_mac_address` **4**
+* Novo método de fragmentação TLS `disorder` **5**
+* Suporte a prefixos CIDR em endereços de vinculação **6**
+* Correções e melhorias
+
+**1**:
+
+Nosso novo [cliente nativo para Windows](/clients/desktop/) é desenvolvido em um [repositório](https://github.com/SagerNet/sing-box-for-windows) próprio e distribuído junto com o sing-box no [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Consulte [Cliente SSTP](/configuration/endpoint/sstp-client/), [Servidor SSTP](/configuration/endpoint/sstp-server/) e [Servidor DNS SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` reserva prefixos IP dentro do pool de endereços do servidor para usuários individuais.
+
+Consulte [Servidor OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Servidor IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Servidor MASQUE](/configuration/endpoint/masque-server/#usersaddress) e [Servidor SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Consulte [Regra de roteamento](/configuration/route/rule/#gateway_mac_address) e [Regra de DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` fragmenta o handshake TLS em vários segmentos TCP entregues fora de ordem.
+
+[`fragment`](/configuration/shared/tls/#fragment) e [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) agora aceitam `segment`, `disorder` ou `record`.
+
+Valores booleanos para `fragment` e `tls_fragment`, assim como `record_fragment` e `tls_record_fragment`, estão obsoletos e serão removidos no sing-box 1.17.0. Consulte [Migração](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) e [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) agora aceitam prefixos CIDR para selecionar um endereço local correspondente.
+
+#### 1.14.10
+
+* Remoção dos serviços CCM e OCM **1**
+* Fim das compilações de 32 bits dos clientes de desktop **2**
+* Correções e melhorias
+
+**1**:
+
+Esse uso não tem valor; use o ADE em seu lugar. Ambos os serviços há muito tempo não conseguem funcionar corretamente e apresentam riscos.
+
+Consulte [Lista de recursos obsoletos](/deprecated/#serviços-ccm-e-ocm).
+
+**2**:
+
+As compilações do cliente de desktop para Windows x86 e Linux armv7l deixaram de ser fornecidas porque o Electron encerrou o suporte a ambas as plataformas.
+
 #### 1.15.0-beta.1
 
 * Suporte a cliente e servidor IKEv2 **1**
@@ -1055,9 +1137,9 @@ Os binários legados para macOS (com o sufixo `-legacy-macos-10.13`) agora são 
 
 Consulte [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Correções e melhorias
+* Adaptação de correções de versões mais recentes
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ O Project S mantém esta atualização do código do Chromium, que não é uma v
 
 * Correções e melhorias
 
-#### 1.12.14
+#### 1.12.24
 
 * Adaptação de correções de versões mais recentes
 

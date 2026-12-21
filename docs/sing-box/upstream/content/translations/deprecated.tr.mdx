@@ -19,6 +19,16 @@ Yönlendirme kuralı eylemlerinde sayısal `fallback_delay` kullanımdan kaldır
 
 Eski biçim sing-box 1.17.0 sürümünde kaldırılacak.
 
+#### Eski TLS parçalama seçenekleri [#legacy-tls-fragmentation-options]
+
+`fragment` ve `tls_fragment` için boolean değerler ile `record_fragment` ve `tls_record_fragment` seçenekleri kullanımdan kaldırıldı; [Geçiş](/migration/#migrate-tls-fragmentation-options) bölümüne bakın.
+
+Eski biçimler sing-box 1.17.0 sürümünde kaldırılacak.
+
+#### Naive `quic_session_receive_window` seçeneği [#naive-quic_session_receive_window-option]
+
+[Giden Naive bağlantısının](/configuration/outbound/naive/#quic_session_receive_window) `quic_session_receive_window` seçeneği kullanımdan kaldırıldı ve sing-box 1.17.0 sürümünde kaldırılacak. Bunun yerine `connection_receive_window` kullanın. [Geçiş](/migration/#migrate-naive-receive-windows) bölümüne bakın.
+
 ## 1.14.10
 
 #### CCM ve OCM hizmetleri

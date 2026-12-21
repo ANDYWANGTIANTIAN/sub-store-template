@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+### Struktūra [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Laukai [#fields]
+
+#### endpoint
+
+**Privaloma**
+
+[SSTP kliento endpoint](/configuration/endpoint/sstp-client/) žymė.
+
+DNS užklausos per endpoint siunčiamos SSTP serverio skelbiamiems DNS serveriams.
+
+#### accept_default_resolvers
+
+Naudoti VPN DNS serverius užklausoms už skelbiamų paieškos domenų ribų.
+
+#### accept_search_domain
+
+Sprendžiant vienos žymės vardą, iš eilės bandyti kiekvieną skelbiamą paieškos domeną.
+
+### Pavyzdys [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

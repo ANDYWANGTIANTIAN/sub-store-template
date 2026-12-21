@@ -4,6 +4,7 @@ title: Reguła routingu
 
 <Callout type="info" title="Zmiany w sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Reguła routingu
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Obsługiwane wyłącznie w systemach Linux, Windows i macOS.
 
 Dopasowuje adres domyślnego interfejsu.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Dopasowuje adres MAC domyślnej bramy.
+
 #### wifi_ssid
 
 Dopasowuje SSID sieci Wi‑Fi.
@@ -513,7 +523,9 @@ Dopasowuje preferowane trasy wskazanych połączeń wychodzących.
 | `masque-client` | Dopasowuje trasy ogłaszane przez serwer |
 | `masque-server` | Dopasowuje adresy przydzielone klientom oraz trasy ogłaszane przez klientów |
 | `ikev2-client` | Dopasowuje wynegocjowane trasy oraz domeny split DNS |
+| `sstp-client`  | Dopasowuje wynegocjowane trasy, adresy drugiej strony i serwerów DNS oraz domeny wyszukiwania |
 | `ikev2-server` | Dopasowuje adresy przydzielone klientom |
+| `sstp-server`  | Dopasowuje adresy przydzielone klientom |
 | `bridge` | Dopasowuje wszystkie adresy poza lokalnymi adresami maszyny, wyłącznie w [dopasowaniu wstępnym](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Dopasowuje adresy serwerów wskazanych serwerów DNS.
 | `openvpn` | Dopasowuje serwery DNS przekazane przez serwer VPN |
 | `openconnect` | Dopasowuje serwery DNS przekazane przez serwer VPN |
 | `ikev2` | Dopasowuje serwery DNS przekazane przez serwer VPN |
+| `sstp`  | Dopasowuje serwery DNS wynegocjowane przez SSTP |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Dopasowuje domeny wyszukiwania wskazanych serwerów DNS.
 | `openvpn` | Dopasowuje domeny wyszukiwania przekazane przez serwer VPN |
 | `openconnect` | Dopasowuje domeny wyszukiwania przekazane przez serwer VPN |
 | `ikev2` | Dopasowuje domeny split DNS przekazane przez serwer VPN |
+| `sstp`  | Dopasowuje domeny wyszukiwania ogłaszane przez serwer VPN |
 
 #### source_mac_address
 

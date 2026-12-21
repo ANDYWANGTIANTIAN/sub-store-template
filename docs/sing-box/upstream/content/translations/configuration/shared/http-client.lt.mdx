@@ -17,6 +17,7 @@ Kai objektas:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 laukai
@@ -61,6 +62,7 @@ Nepalaikomi laukai:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 laukai
 * QUIC laukai
 * `tls.engine`
@@ -69,7 +71,7 @@ Nepalaikomi laukai:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Kai `3`, [HTTP2 laukai](#http2-fields) pakeičiami [QUIC laukais](#quic-fields).
 #### disable_version_fallback
 
 Išjungti automatinį grįžimą prie žemesnės HTTP versijos.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Praėjus šiam intervalui, kita HTTP/2 arba HTTP/3 užklausa naudoja naują ryšį.
+
+Pagal numatytuosius nustatymus išjungta.
 
 #### headers
 

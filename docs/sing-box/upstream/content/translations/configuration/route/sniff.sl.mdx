@@ -2,6 +2,12 @@
 title: Zaznavanje protokola
 ---
 
+<Callout type="info" title="Spremembe v različici sing-box 1.15.0">
+
+- ➕ [WireGuard in Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Spremembe v različici sing-box 1.10.0">
 
 ➕ Podpora za zaznavanje vrste odjemalca QUIC za QUIC  
@@ -22,7 +28,9 @@ Dejanje pravila usmerjanja [`sniff`](/configuration/route/rule_action/#sniff) za
 | TCP | `http` | Host | / |
 | TCP | `tls` | Ime strežnika | / |
 | UDP | `quic` | Ime strežnika | Vrsta odjemalca QUIC |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

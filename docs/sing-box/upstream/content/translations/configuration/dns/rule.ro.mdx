@@ -4,6 +4,7 @@ title: Regulă DNS
 
 <Callout type="info" title="Modificări în sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Regulă DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Acceptat doar pe Linux, Windows și macOS.
 
 Potrivește adresa interfeței implicite.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Potrivește adresa MAC a gateway-ului implicit.
+
 #### source_mac_address
 
 <Callout type="info" title="Începând cu sing-box 1.14.0" />
@@ -588,6 +598,7 @@ Potrivește domeniile preferate ale serverelor DNS specificate.
 | `openvpn`     | Potrivește split DNS și domeniile de căutare trimise de serverul VPN         |
 | `openconnect` | Potrivește split DNS și domeniile de căutare trimise de serverul VPN         |
 | `ikev2`       | Potrivește domeniile split DNS trimise de serverul VPN                       |
+| `sstp`        | Potrivește domeniile de căutare anunțate de serverul VPN                     |
 | `resolved`    | Potrivește split DNS și domeniile de căutare din legăturile systemd-resolved |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Potrivește adresele serverelor DNS specificate.
 | `openvpn`     | Potrivește serverele DNS trimise de serverul VPN |
 | `openconnect` | Potrivește serverele DNS trimise de serverul VPN |
 | `ikev2`       | Potrivește serverele DNS trimise de serverul VPN |
+| `sstp`        | Potrivește serverele DNS negociate prin SSTP  |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Potrivește domeniile de căutare ale serverelor DNS specificate.
 | `openvpn`     | Potrivește domeniile de căutare trimise de serverul VPN |
 | `openconnect` | Potrivește domeniile de căutare trimise de serverul VPN |
 | `ikev2`       | Potrivește domeniile split DNS trimise de serverul VPN |
+| `sstp`        | Potrivește domeniile de căutare anunțate de serverul VPN |
 
 #### wifi_ssid
 

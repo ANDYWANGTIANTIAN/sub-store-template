@@ -4,6 +4,7 @@ title: DNS నియమం
 
 <Callout type="info" title="sing-box 1.15.0 లో మార్పులు">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS నియమం
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -530,6 +534,12 @@ Linux, Windows మరియు macOS లో మాత్రమే మద్ద�
 
 డిఫాల్ట్ ఇంటర్‌ఫేస్ అడ్రస్‌ను మ్యాచ్ చేయండి.
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+డిఫాల్ట్ గేట్‌వే MAC అడ్రస్‌ను మ్యాచ్ చేయండి.
+
 #### source_mac_address
 
 <Callout type="info" title="sing-box 1.14.0 నుండి" />
@@ -569,6 +579,7 @@ DHCP లీజుల నుండి సోర్స్ డివైజ్ హ�
 | `openvpn`     | VPN సర్వర్ పంపిన స్ప్లిట్ DNS మరియు సెర్చ్ డొమైన్‌లను మ్యాచ్ చేయండి                           |
 | `openconnect` | VPN సర్వర్ పంపిన స్ప్లిట్ DNS మరియు సెర్చ్ డొమైన్‌లను మ్యాచ్ చేయండి                           |
 | `ikev2`       | VPN సర్వర్ పంపిన స్ప్లిట్ DNS డొమైన్‌లను మ్యాచ్ చేయండి                                       |
+| `sstp`        | VPN సర్వర్ ప్రకటించిన search domain లను మ్యాచ్ చేయండి |
 | `resolved`    | systemd-resolved లింక్‌ల నుండి స్ప్లిట్ DNS మరియు సెర్చ్ డొమైన్‌లను మ్యాచ్ చేయండి            |
 
 #### dns_server_address
@@ -586,6 +597,7 @@ DHCP లీజుల నుండి సోర్స్ డివైజ్ హ�
 | `openvpn`     | VPN సర్వర్ పంపిన DNS సర్వర్‌లను మ్యాచ్ చేయండి           |
 | `openconnect` | VPN సర్వర్ పంపిన DNS సర్వర్‌లను మ్యాచ్ చేయండి           |
 | `ikev2`       | VPN సర్వర్ పంపిన DNS సర్వర్‌లను మ్యాచ్ చేయండి           |
+| `sstp`        | SSTP ద్వారా చర్చించిన DNS సర్వర్‌లను మ్యాచ్ చేయండి |
 
 #### dns_search_domain
 
@@ -602,6 +614,7 @@ DHCP లీజుల నుండి సోర్స్ డివైజ్ హ�
 | `openvpn`     | VPN సర్వర్ పంపిన సెర్చ్ డొమైన్‌లను మ్యాచ్ చేయండి            |
 | `openconnect` | VPN సర్వర్ పంపిన సెర్చ్ డొమైన్‌లను మ్యాచ్ చేయండి            |
 | `ikev2`       | VPN సర్వర్ పంపిన స్ప్లిట్ DNS డొమైన్‌లను మ్యాచ్ చేయండి      |
+| `sstp`        | VPN సర్వర్ ప్రకటించిన search domain లను మ్యాచ్ చేయండి |
 
 #### wifi_ssid
 

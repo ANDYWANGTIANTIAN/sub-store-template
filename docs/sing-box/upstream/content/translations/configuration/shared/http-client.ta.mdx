@@ -17,6 +17,7 @@ title: HTTP கிளையன்ட்
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 புலங்கள்
@@ -61,6 +62,7 @@ title: HTTP கிளையன்ட்
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 புலங்கள்
 * QUIC புலங்கள்
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP கிளையன்ட்
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP பதிப்பு.
 #### disable_version_fallback
 
 குறைந்த HTTP பதிப்பிற்கு தானாகத் திரும்புவதை முடக்கு.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+இந்த இடைவெளிக்குப் பிறகு, அடுத்த HTTP/2 அல்லது HTTP/3 கோரிக்கை புதிய இணைப்பைப் பயன்படுத்தும்.
+
+இயல்புநிலையாக முடக்கப்பட்டுள்ளது.
 
 #### headers
 

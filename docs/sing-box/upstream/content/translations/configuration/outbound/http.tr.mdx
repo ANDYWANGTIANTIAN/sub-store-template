@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2 alanları / QUIC alanları
@@ -75,6 +76,12 @@ Varsayılan olarak `2` kullanılır; `path` veya `Host` üstbilgisi ayarlanmış
 <Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
 
 Daha düşük HTTP sürümüne otomatik geri dönüşü devre dışı bırakır.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+HTTP/2 ve HTTP/3 bağlantı rotasyonu için [HTTP İstemcisi](/configuration/shared/http-client/#connection_rotation_interval) bölümüne bakın.
 
 #### tls
 

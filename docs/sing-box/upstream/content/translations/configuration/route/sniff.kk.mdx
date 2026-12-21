@@ -2,6 +2,12 @@
 title: Протоколды анықтау
 ---
 
+<Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
+
+- ➕ [WireGuard және Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0 нұсқасындағы өзгерістер">
 
 ➕ QUIC үшін QUIC клиент түрін анықтау қолдауы  
@@ -17,18 +23,20 @@ title: Протоколды анықтау
 
 #### Қолдау көрсетілетін протоколдар [#supported-protocols]
 
-| Желі    |   Протокол   | Домен атауы  |      Клиент       |
-|:-------:|:------------:|:------------:|:-----------------:|
-|   TCP   |    `http`    |     Host     |         /         |
-|   TCP   |    `tls`     | Сервер атауы |         /         |
-|   UDP   |    `quic`    | Сервер атауы | QUIC клиент түрі  |
-|   UDP   |    `stun`    |      /       |         /         |
-| TCP/UDP |    `dns`     |      /       |         /         |
-| TCP/UDP | `bittorrent` |      /       |         /         |
-|   UDP   |    `dtls`    |      /       |         /         |
-|   TCP   |    `ssh`     |      /       |  SSH клиент аты   |
-|   TCP   |    `rdp`     |      /       |         /         |
-|   UDP   |    `ntp`     |      /       |         /         |
+| Желі    |     Протокол      | Домен атауы  |      Клиент       |
+|:-------:|:-----------------:|:------------:|:-----------------:|
+|   TCP   |      `http`       |     Host     |         /         |
+|   TCP   |       `tls`       | Сервер атауы |         /         |
+|   UDP   |      `quic`       | Сервер атауы | QUIC клиент түрі  |
+|   UDP   |      `stun`       |      /       |    `tailscale`    |
+|   UDP   |    `wireguard`    |      /       |         /         |
+|   UDP   | `tailscale-disco` |      /       |    `tailscale`    |
+| TCP/UDP |       `dns`       |      /       |         /         |
+| TCP/UDP |   `bittorrent`    |      /       |         /         |
+|   UDP   |      `dtls`       |      /       |         /         |
+|   TCP   |       `ssh`       |      /       |  SSH клиент аты   |
+|   TCP   |       `rdp`       |      /       |         /         |
+|   UDP   |       `ntp`       |      /       |         /         |
 
 |       QUIC клиенті       |    Түрі    |
 |:------------------------:|:----------:|

@@ -1,0 +1,140 @@
+---
+title: SSTP klientas
+---
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+`sstp-client` galinis taškas yra [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) klientas.
+
+## Struktūra [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT laukai
+  ... // Dial laukai
+}
+```
+
+## Laukai [#fields]
+
+### server
+
+**Privaloma**
+
+SSTP serverio adresas.
+
+### server_port
+
+SSTP serverio prievadas.
+
+### host
+
+HTTP antraštė `Host`.
+
+### tls
+
+**Privaloma**
+
+TLS konfigūracija, žr. [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Prisijungimo duomenys PPP autentifikavimui slaptažodžiu. Naudotojo varde gali būti nurodytas Windows domenas.
+
+### identity
+
+Išorinė EAP tapatybė.
+
+### auth_methods
+
+PPP autentifikavimo metodai pirmenybės tvarka.
+
+| Reikšmė | Metodas |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 su EAP-MSCHAPv2 arba EAP-TLS |
+
+### eap_tls
+
+TLS konfigūracija EAP-TLS ir PEAP.
+
+#### server_name, insecure
+
+Vidinio TLS ryšio serverio vardo ir sertifikato tikrinimo nustatymai, žr. [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Patikimi CA sertifikatai PEM formatu arba keliai iki PEM failų.
+
+#### client_certificate, client_certificate_path
+
+Kliento sertifikatų grandinė PEM formatu arba kelias iki grandinės. Privaloma EAP-TLS.
+
+#### client_key, client_key_path
+
+Kliento privatusis raktas PEM formatu arba kelias iki rakto. Privaloma EAP-TLS.
+
+### mppe
+
+Prašyti Microsoft Point-to-Point Encryption (MPPE) per PPP derybas.
+
+### system
+
+Naudoti sistemos sąsają.
+
+Reikia privilegijų.
+
+### name
+
+Pasirinktinis sistemos sąsajos pavadinimas.
+
+### mtu
+
+Didžiausias PPP naudingosios apkrovos dydis baitais.
+
+### on_demand
+
+Leisti prireikus atjungti galinį tašką.
+
+## UDP NAT laukai [#udp-nat-fields]
+
+Išsamiau žr. [UDP NAT laukai](/configuration/shared/udp-nat/).
+
+## Dial laukai [#dial-fields]
+
+Išsamiau žr. [Dial laukai](/configuration/shared/dial/).

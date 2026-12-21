@@ -2,6 +2,88 @@
 title: পরিবর্তনের তালিকা
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 এবং HTTP/3 ক্লায়েন্টের জন্য [কানেকশন রোটেশন](/configuration/shared/http-client/#connection_rotation_interval) যুক্ত করা হয়েছে **1**
+* NaiveProxy আউটবাউন্ডের জন্য HTTP/2 এবং QUIC রিসিভ উইন্ডো সেটিংস একীভূত করা হয়েছে **2**
+* WireGuard এবং Tailscale প্রোটোকল স্নিফিং যুক্ত করা হয়েছে
+* `resolve` রুল অ্যাকশনে `route_only` যুক্ত করা হয়েছে **3**
+* ত্রুটি সংশোধন এবং উন্নতি
+
+**1**:
+
+[NaiveProxy আউটবাউন্ডের](/configuration/outbound/naive/#connection_rotation_interval) ক্ষেত্রে, `connection_rotation_interval`-এর ডিফল্ট মান Android-এ `10m` এবং অন্যান্য প্ল্যাটফর্মে `30m`।
+
+**2**:
+
+HTTP/2-এর ক্ষেত্রে, `stream_receive_window` এখন প্রতিটি স্ট্রিমে আলাদাভাবে প্রযোজ্য। কানেকশন উইন্ডোর জন্য `connection_receive_window` ব্যবহার করুন।
+
+`quic_session_receive_window` অপ্রচলিত এবং sing-box 1.17.0-এ সরানো হবে। [মাইগ্রেশন](/migration/#migrate-naive-receive-windows) দেখুন।
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) sing-box-কে IP অ্যাড্রেস অনুযায়ী রাউট করতে দেয়, এবং একই সাথে যেসব প্রক্সি এটি সমর্থন করে সেগুলোতে গন্তব্য ডোমেইন ফরোয়ার্ড করে।
+
+#### 1.15.0-beta.3
+
+* ত্রুটি সংশোধন এবং উন্নতি
+
+#### 1.15.0-beta.2
+
+* আমাদের নতুন নেটিভ Windows ক্লায়েন্ট চালু করা হয়েছে **1**
+* SSTP ক্লায়েন্ট এবং সার্ভার সমর্থন যুক্ত করা হয়েছে **2**
+* VPN সার্ভারের জন্য প্রতি-ব্যবহারকারী অ্যাড্রেস পুল যুক্ত করা হয়েছে **3**
+* `gateway_mac_address` রুল আইটেম যুক্ত করা হয়েছে **4**
+* `disorder` TLS ফ্র্যাগমেন্টেশন পদ্ধতি যুক্ত করা হয়েছে **5**
+* বাইন্ড অ্যাড্রেসে CIDR প্রিফিক্স সমর্থন যুক্ত করা হয়েছে **6**
+* ত্রুটি সংশোধন এবং উন্নতি
+
+**1**:
+
+আমাদের নতুন নেটিভ [Windows ক্লায়েন্ট](/clients/desktop/) নিজস্ব [রিপোজিটরিতে](https://github.com/SagerNet/sing-box-for-windows) ডেভেলপ করা হয় এবং sing-box-এর পাশাপাশি [GitHub Releases](https://github.com/SagerNet/sing-box/releases)-এ বিতরণ করা হয়।
+
+**2**:
+
+[SSTP ক্লায়েন্ট](/configuration/endpoint/sstp-client/), [SSTP সার্ভার](/configuration/endpoint/sstp-server/) এবং [SSTP DNS সার্ভার](/configuration/dns/server/sstp/) দেখুন।
+
+**3**:
+
+`users.address` সার্ভারের অ্যাড্রেস পুলের মধ্যে নির্দিষ্ট ব্যবহারকারীদের জন্য IP প্রিফিক্স সংরক্ষণ করে।
+
+[OpenVPN সার্ভার](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 সার্ভার](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE সার্ভার](/configuration/endpoint/masque-server/#usersaddress) এবং [SSTP সার্ভার](/configuration/endpoint/sstp-server/#usersaddress) দেখুন।
+
+**4**:
+
+[রাউট রুল](/configuration/route/rule/#gateway_mac_address) এবং [DNS রুল](/configuration/dns/rule/#gateway_mac_address) দেখুন।
+
+**5**:
+
+`disorder` TLS হ্যান্ডশেককে একাধিক TCP সেগমেন্টে খণ্ডিত করে এলোমেলো ক্রমে পাঠায়।
+
+[`fragment`](/configuration/shared/tls/#fragment) এবং [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) এখন `segment`, `disorder` বা `record` গ্রহণ করে।
+
+`fragment` এবং `tls_fragment`-এর বুলিয়ান মান, সেইসাথে `record_fragment` এবং `tls_record_fragment`, অপ্রচলিত এবং sing-box 1.17.0-এ সরানো হবে। [মাইগ্রেশন](/migration/#migrate-tls-fragmentation-options) দেখুন।
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) এবং [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) এখন CIDR প্রিফিক্স গ্রহণ করে, যাতে একটি মিলে যাওয়া লোকাল অ্যাড্রেস বেছে নেওয়া যায়।
+
+#### 1.14.10
+
+* CCM এবং OCM সার্ভিস সরানো হয়েছে **1**
+* ডেস্কটপ ক্লায়েন্টের 32-বিট বিল্ড বন্ধ করা হয়েছে **2**
+* ত্রুটি সংশোধন এবং উন্নতি
+
+**1**:
+
+এই ব্যবহারের কোনো মূল্য নেই; এর পরিবর্তে ADE ব্যবহার করুন। উভয় সার্ভিসই দীর্ঘদিন ধরে সঠিকভাবে কাজ করতে পারছে না এবং এতে ঝুঁকি রয়েছে।
+
+[অপ্রচলিত ফিচারের তালিকা](/deprecated/#ccm-এবং-ocm-সার্ভিস) দেখুন।
+
+**2**:
+
+Electron উভয় প্ল্যাটফর্মের সমর্থন বন্ধ করে দেওয়ায় Windows x86 এবং Linux armv7l-এর জন্য ডেস্কটপ ক্লায়েন্ট বিল্ড আর প্রদান করা হয় না।
+
 #### 1.15.0-beta.1
 
 * IKEv2 ক্লায়েন্ট এবং সার্ভার সমর্থন যুক্ত করা হয়েছে **1**
@@ -1055,9 +1137,9 @@ OpenWrt APK-তে ব্যবহৃত `openwrt` প্রিফিক্স �
 
 [OCM](/configuration/service/ocm) দেখুন।
 
-#### 1.12.24
+#### 1.12.25
 
-* ত্রুটি সংশোধন এবং উন্নতি
+* ত্রুটির সংশোধনগুলি ব্যাকপোর্ট করা হয়েছে
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ MAC অ্যাড্রেস অনুযায়ী TUN রাউটিং 
 
 * ত্রুটি সংশোধন এবং উন্নতি
 
-#### 1.12.14
+#### 1.12.24
 
 * ত্রুটির সংশোধনগুলি ব্যাকপোর্ট করা হয়েছে
 

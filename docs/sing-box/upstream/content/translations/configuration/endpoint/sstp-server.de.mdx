@@ -1,0 +1,129 @@
+---
+title: SSTP-Server
+---
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Der `sstp-server`-Endpunkt ist ein [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-Server.
+
+## Struktur [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Listen-Felder
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP-NAT-Felder
+}
+```
+
+## Listen-Felder [#listen-fields]
+
+Details findest du unter [Listen-Felder](/configuration/shared/listen/).
+
+`listen_port` ist der TCP-Port für SSTP. Der Standardwert ist `443`.
+
+## Felder [#fields]
+
+### tls
+
+**Erforderlich**
+
+TLS-Konfiguration, siehe [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS und PEAP verwenden dasselbe Serverzertifikat wie SSTP.
+
+### address
+
+**Erforderlich**
+
+Tunneladressen mit Präfixlängen. Der Server verwendet jede angegebene Adresse selbst und weist den Clients Adressen aus dem restlichen Bereich des jeweiligen Präfixes zu.
+
+### users
+
+Benutzernamen und Kennwörter für die PPP-Authentifizierung. Die Routingregel [auth_user](/configuration/route/rule/#auth_user) kann den authentifizierten Benutzernamen verwenden.
+
+### users.address
+
+Liste der IP-Präfixe innerhalb von [address](#address), die für den Benutzer reserviert sind.
+
+### auth_methods
+
+[PPP-Authentifizierungsmethoden](/configuration/endpoint/sstp-client/#auth_methods) in der Reihenfolge ihrer Priorität.
+
+Konfiguriere [users](#users) oder [eap_tls](#eap_tls), um eine PPP-Authentifizierung zu verlangen.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Vertrauenswürdige CA-Zertifikate für die EAP-TLS-Clientauthentifizierung im PEM-Format oder Pfade zu den PEM-Dateien.
+
+Erforderlich, wenn `eap_tls` gesetzt ist.
+
+### mppe
+
+Fordert bei der PPP-Aushandlung die Microsoft-Punkt-zu-Punkt-Verschlüsselung (MPPE) an.
+
+### advertise_routes
+
+Liste der IP-Präfixe, die den Clients über klassenlose statische DHCPv4-Routen und IPv6-Router-Advertisements mitgeteilt werden.
+
+### dns
+
+Adressen der DNS-Server, die den Clients mitgeteilt werden.
+
+### search_domains
+
+DNS-Suchdomänen, die den Clients mitgeteilt werden.
+
+### wins
+
+IPv4-Adressen der WINS-Server (Windows Internet Name Service), die den Clients mitgeteilt werden.
+
+### system
+
+Verwendet eine Systemschnittstelle.
+
+Erfordert erhöhte Rechte.
+
+### name
+
+Benutzerdefinierter Schnittstellenname für die Systemschnittstelle.
+
+### mtu
+
+Maximale Größe der PPP-Nutzdaten in Byte.
+
+## UDP-NAT-Felder [#udp-nat-fields]
+
+Details findest du unter [UDP-NAT-Felder](/configuration/shared/udp-nat/).

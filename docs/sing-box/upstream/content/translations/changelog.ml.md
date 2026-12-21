@@ -2,6 +2,88 @@
 title: മാറ്റങ്ങളുടെ ലിസ്റ്റ്
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2, HTTP/3 ക്ലയന്റുകൾക്ക് [കണക്ഷൻ റൊട്ടേഷൻ](/configuration/shared/http-client/#connection_rotation_interval) ചേർത്തു **1**
+* NaiveProxy ഔട്ട്‌ബൗണ്ടിനായി HTTP/2, QUIC റിസീവ് വിൻഡോ ക്രമീകരണങ്ങൾ ഏകീകരിച്ചു **2**
+* WireGuard, Tailscale പ്രോട്ടോക്കോൾ സ്നിഫിംഗ് ചേർത്തു
+* `resolve` നിയമ പ്രവർത്തനത്തിൽ `route_only` ചേർത്തു **3**
+* തിരുത്തലുകളും മെച്ചപ്പെടുത്തലുകളും
+
+**1**:
+
+[NaiveProxy ഔട്ട്‌ബൗണ്ടിൽ](/configuration/outbound/naive/#connection_rotation_interval), `connection_rotation_interval`-ന്റെ ഡിഫോൾട്ട് മൂല്യം Android-ൽ `10m`-ഉം മറ്റ് പ്ലാറ്റ്‌ഫോമുകളിൽ `30m`-ഉം ആണ്.
+
+**2**:
+
+HTTP/2-ൽ, `stream_receive_window` ഇപ്പോൾ ഓരോ സ്ട്രീമിനും പ്രത്യേകമായി ബാധകമാണ്. കണക്ഷൻ വിൻഡോയ്ക്കായി `connection_receive_window` ഉപയോഗിക്കുക.
+
+`quic_session_receive_window` ഒഴിവാക്കിയിരിക്കുന്നു. sing-box 1.17.0-ൽ ഇത് നീക്കം ചെയ്യും. [മൈഗ്രേഷൻ](/migration/#migrate-naive-receive-windows) കാണുക.
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) ഉപയോഗിച്ച് sing-box-ന് IP വിലാസം അനുസരിച്ച് റൂട്ട് ചെയ്യാനും, അതേസമയം ഇത് പിന്തുണയ്ക്കുന്ന പ്രോക്സികളിലേക്ക് ലക്ഷ്യസ്ഥാന ഡൊമെയ്ൻ ഫോർവേഡ് ചെയ്യാനും കഴിയും.
+
+#### 1.15.0-beta.3
+
+* തിരുത്തലുകളും മെച്ചപ്പെടുത്തലുകളും
+
+#### 1.15.0-beta.2
+
+* ഞങ്ങളുടെ പുതിയ നേറ്റീവ് Windows ക്ലയന്റ് അവതരിപ്പിക്കുന്നു **1**
+* SSTP ക്ലയന്റിനും സെർവറിനും പിന്തുണ ചേർത്തു **2**
+* VPN സെർവറുകൾക്കായി ഓരോ ഉപയോക്താവിനുമുള്ള വിലാസ പൂളുകൾക്ക് പിന്തുണ ചേർത്തു **3**
+* `gateway_mac_address` നിയമ ഇനം ചേർത്തു **4**
+* `disorder` TLS ഫ്രാഗ്മെന്റേഷൻ രീതി ചേർത്തു **5**
+* ബൈൻഡ് വിലാസങ്ങളിൽ CIDR പ്രിഫിക്സുകൾക്ക് പിന്തുണ **6**
+* തിരുത്തലുകളും മെച്ചപ്പെടുത്തലുകളും
+
+**1**:
+
+ഞങ്ങളുടെ പുതിയ നേറ്റീവ് [Windows ക്ലയന്റ്](/clients/desktop/) സ്വന്തം [റിപ്പോസിറ്ററിയിൽ](https://github.com/SagerNet/sing-box-for-windows) വികസിപ്പിക്കുകയും sing-box-നൊപ്പം [GitHub Releases](https://github.com/SagerNet/sing-box/releases) വഴി വിതരണം ചെയ്യുകയും ചെയ്യുന്നു.
+
+**2**:
+
+[SSTP ക്ലയന്റ്](/configuration/endpoint/sstp-client/), [SSTP സെർവർ](/configuration/endpoint/sstp-server/), [SSTP DNS സെർവർ](/configuration/dns/server/sstp/) എന്നിവ കാണുക.
+
+**3**:
+
+`users.address` സെർവറിന്റെ വിലാസ പൂളിനുള്ളിലെ IP പ്രിഫിക്സുകൾ ഓരോ ഉപയോക്താവിനുമായി നീക്കിവയ്ക്കുന്നു.
+
+[OpenVPN സെർവർ](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 സെർവർ](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE സെർവർ](/configuration/endpoint/masque-server/#usersaddress), [SSTP സെർവർ](/configuration/endpoint/sstp-server/#usersaddress) എന്നിവ കാണുക.
+
+**4**:
+
+[റൂട്ട് നിയമം](/configuration/route/rule/#gateway_mac_address), [DNS നിയമം](/configuration/dns/rule/#gateway_mac_address) എന്നിവ കാണുക.
+
+**5**:
+
+`disorder` TLS ഹാൻഡ്‌ഷേക്കിനെ ഒന്നിലധികം TCP സെഗ്‌മെന്റുകളായി വിഭജിച്ച് ക്രമം തെറ്റിച്ച് എത്തിക്കുന്നു.
+
+[`fragment`](/configuration/shared/tls/#fragment), [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) എന്നിവ ഇപ്പോൾ `segment`, `disorder` അല്ലെങ്കിൽ `record` സ്വീകരിക്കുന്നു.
+
+`fragment`, `tls_fragment` എന്നിവയുടെ ബൂളിയൻ മൂല്യങ്ങളും `record_fragment`, `tls_record_fragment` എന്നിവയും ഒഴിവാക്കിയിരിക്കുന്നു. sing-box 1.17.0-ൽ ഇവ നീക്കം ചെയ്യും. [മൈഗ്രേഷൻ](/migration/#migrate-tls-fragmentation-options) കാണുക.
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address), [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) എന്നിവ ഇപ്പോൾ CIDR പ്രിഫിക്സുകൾ സ്വീകരിക്കുകയും പൊരുത്തപ്പെടുന്ന ലോക്കൽ വിലാസം തിരഞ്ഞെടുക്കുകയും ചെയ്യുന്നു.
+
+#### 1.14.10
+
+* CCM, OCM സേവനങ്ങൾ നീക്കം ചെയ്തു **1**
+* ഡെസ്‌ക്‌ടോപ്പ് ക്ലയന്റുകളുടെ 32-ബിറ്റ് ബിൽഡുകൾ അവസാനിപ്പിച്ചു **2**
+* തിരുത്തലുകളും മെച്ചപ്പെടുത്തലുകളും
+
+**1**:
+
+ഈ ഉപയോഗത്തിന് യാതൊരു മൂല്യവുമില്ല; പകരം ADE ഉപയോഗിക്കുക. രണ്ട് സേവനങ്ങൾക്കും വളരെക്കാലമായി ശരിയായി പ്രവർത്തിക്കാൻ കഴിഞ്ഞിട്ടില്ല, കൂടാതെ ഇവയിൽ അപകടസാധ്യതകളുമുണ്ട്.
+
+[ഒഴിവാക്കിയ സവിശേഷതകളുടെ ലിസ്റ്റ്](/deprecated/#ccm-ocm-സേവനങ്ങൾ) കാണുക.
+
+**2**:
+
+Electron രണ്ട് പ്ലാറ്റ്‌ഫോമുകൾക്കുമുള്ള പിന്തുണ അവസാനിപ്പിച്ചതിനാൽ Windows x86, Linux armv7l എന്നിവയ്ക്കുള്ള ഡെസ്‌ക്‌ടോപ്പ് ക്ലയന്റ് ബിൽഡുകൾ ഇനി ലഭ്യമാക്കില്ല.
+
 #### 1.15.0-beta.1
 
 * IKEv2 ക്ലയന്റിനും സെർവറിനും പിന്തുണ ചേർത്തു **1**
@@ -1055,9 +1137,9 @@ DNS നിയമങ്ങളിലെ `ip_version`, `query_type` എന്നി
 
 [OCM](/configuration/service/ocm) കാണുക.
 
-#### 1.12.24
+#### 1.12.25
 
-* തിരുത്തലുകളും മെച്ചപ്പെടുത്തലുകളും
+* തിരുത്തലുകൾ ബാക്ക്പോർട്ട് ചെയ്തു
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ MAC വിലാസം അടിസ്ഥാനമാക്കി TUN റൂട�
 
 * തിരുത്തലുകളും മെച്ചപ്പെടുത്തലുകളും
 
-#### 1.12.14
+#### 1.12.24
 
 * തിരുത്തലുകൾ ബാക്ക്പോർട്ട് ചെയ്തു
 

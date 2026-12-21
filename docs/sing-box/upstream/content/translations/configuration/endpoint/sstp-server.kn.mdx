@@ -1,0 +1,129 @@
+---
+title: SSTP ಸರ್ವರ್
+---
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+`sstp-server` ಎಂಡ್‌ಪಾಯಿಂಟ್ ಒಂದು [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ಸರ್ವರ್ ಆಗಿದೆ.
+
+## ರಚನೆ [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // ಲಿಸನ್ ಕ್ಷೇತ್ರಗಳು
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT ಕ್ಷೇತ್ರಗಳು
+}
+```
+
+## ಲಿಸನ್ ಕ್ಷೇತ್ರಗಳು [#listen-fields]
+
+ವಿವರಗಳಿಗಾಗಿ [ಲಿಸನ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/listen/) ನೋಡಿ.
+
+`listen_port` SSTP ಗಾಗಿ TCP ಪೋರ್ಟ್ ಆಗಿದೆ, ಡೀಫಾಲ್ಟ್ ಆಗಿ `443`.
+
+## ಕ್ಷೇತ್ರಗಳು [#fields]
+
+### tls
+
+**ಅಗತ್ಯವಿದೆ**
+
+TLS ಕಾನ್ಫಿಗರೇಶನ್, [TLS](/configuration/shared/tls/#inbound) ನೋಡಿ.
+
+EAP-TLS ಮತ್ತು PEAP, SSTP ಬಳಸುವ ಅದೇ ಸರ್ವರ್ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಬಳಸುತ್ತವೆ.
+
+### address
+
+**ಅಗತ್ಯವಿದೆ**
+
+ಪೂರ್ವಪ್ರತ್ಯಯ ಉದ್ದಗಳೊಂದಿಗೆ ಸುರಂಗ ವಿಳಾಸಗಳು. ಸರ್ವರ್ ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ ಪ್ರತಿಯೊಂದು ವಿಳಾಸವನ್ನು ಬಳಸುತ್ತದೆ ಮತ್ತು ಪೂರ್ವಪ್ರತ್ಯಯದ ಉಳಿದ ಭಾಗದಿಂದ ಕ್ಲೈಂಟ್ ವಿಳಾಸಗಳನ್ನು ನಿಯೋಜಿಸುತ್ತದೆ.
+
+### users
+
+PPP ದೃಢೀಕರಣಕ್ಕಾಗಿ ಬಳಕೆದಾರರ ಹೆಸರುಗಳು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ಗಳು. ದೃಢೀಕರಿಸಿದ ಬಳಕೆದಾರರ ಹೆಸರು [auth_user](/configuration/route/rule/#auth_user) ರೂಟ್ ನಿಯಮಕ್ಕೆ ಲಭ್ಯವಿರುತ್ತದೆ.
+
+### users.address
+
+ಬಳಕೆದಾರರಿಗಾಗಿ ಕಾಯ್ದಿರಿಸಲಾದ, [address](#address) ಒಳಗಿನ IP ಪ್ರಿಫಿಕ್ಸ್‌ಗಳ ಪಟ್ಟಿ.
+
+### auth_methods
+
+ಆದ್ಯತೆಯ ಕ್ರಮದಲ್ಲಿ [PPP ದೃಢೀಕರಣ ವಿಧಾನಗಳು](/configuration/endpoint/sstp-client/#auth_methods).
+
+PPP ದೃಢೀಕರಣವನ್ನು ಕಡ್ಡಾಯಗೊಳಿಸಲು [users](#users) ಅಥವಾ [eap_tls](#eap_tls) ಅನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS ಕ್ಲೈಂಟ್ ದೃಢೀಕರಣಕ್ಕಾಗಿ ವಿಶ್ವಾಸಾರ್ಹ CA ಪ್ರಮಾಣಪತ್ರಗಳು, PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಅಥವಾ PEM ಫೈಲ್‌ಗಳ ಮಾರ್ಗಗಳು.
+
+`eap_tls` ಹೊಂದಿಸಿದಾಗ ಅಗತ್ಯವಿದೆ.
+
+### mppe
+
+PPP ನೆಗೋಶಿಯೇಶನ್ ಸಮಯದಲ್ಲಿ Microsoft Point-to-Point Encryption (MPPE) ಅನ್ನು ವಿನಂತಿಸಿ.
+
+### advertise_routes
+
+DHCPv4 ಕ್ಲಾಸ್‌ಲೆಸ್ ಸ್ಟ್ಯಾಟಿಕ್ ರೂಟ್‌ಗಳು ಮತ್ತು IPv6 ರೂಟರ್ ಅಡ್ವರ್ಟೈಸ್‌ಮೆಂಟ್‌ಗಳ ಮೂಲಕ ಕ್ಲೈಂಟ್‌ಗಳಿಗೆ ಪ್ರಕಟಿಸಲು IP ಪೂರ್ವಪ್ರತ್ಯಯಗಳ ಪಟ್ಟಿ.
+
+### dns
+
+ಕ್ಲೈಂಟ್‌ಗಳಿಗೆ ಪ್ರಕಟಿಸಲು DNS ಸರ್ವರ್ ವಿಳಾಸಗಳು.
+
+### search_domains
+
+ಕ್ಲೈಂಟ್‌ಗಳಿಗೆ ಪ್ರಕಟಿಸಲು DNS ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳು.
+
+### wins
+
+ಕ್ಲೈಂಟ್‌ಗಳಿಗೆ ಪ್ರಕಟಿಸಲು Windows Internet Name Service (WINS) ಸರ್ವರ್‌ಗಳ IPv4 ವಿಳಾಸಗಳು.
+
+### system
+
+ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್ ಬಳಸಿ.
+
+ವಿಶೇಷಾಧಿಕಾರ ಅಗತ್ಯವಿದೆ.
+
+### name
+
+ಸಿಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್‌ಗಾಗಿ ಕಸ್ಟಮ್ ಇಂಟರ್‌ಫೇಸ್ ಹೆಸರು.
+
+### mtu
+
+ಬೈಟ್‌ಗಳಲ್ಲಿ ಗರಿಷ್ಠ PPP ಪೇಲೋಡ್ ಗಾತ್ರ.
+
+## UDP NAT ಕ್ಷೇತ್ರಗಳು [#udp-nat-fields]
+
+ವಿವರಗಳಿಗಾಗಿ [UDP NAT ಕ್ಷೇತ್ರಗಳು](/configuration/shared/udp-nat/) ನೋಡಿ.

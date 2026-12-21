@@ -4,6 +4,7 @@ title: Routningsregel
 
 <Callout type="info" title="Ändringar i sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Routningsregel
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Stöds endast på Linux, Windows och macOS.
 
 Matcha standardgränssnittets adress.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Matcha standardgatewayens MAC-adress.
+
 #### wifi_ssid
 
 Matcha Wi-Fi-SSID.
@@ -513,7 +523,9 @@ Matcha föredragna rutter för angivna outbounds.
 | `masque-client` | Matcha rutter som annonseras av servern |
 | `masque-server` | Matcha adresser som tilldelats klienter och rutter som annonseras av klienter |
 | `ikev2-client` | Matcha förhandlade rutter och split DNS-domäner |
+| `sstp-client`  | Matcha förhandlade rutter, adresser till motparten och DNS-servrarna samt sökdomäner |
 | `ikev2-server` | Matcha adresser som tilldelats klienter |
+| `sstp-server`  | Matcha adresser som tilldelats klienter |
 | `bridge` | Matcha alla adresser utom datorns lokala adresser, endast vid [förhandsmatchning](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Matcha serveradresser för angivna DNS-servrar.
 | `openvpn` | Matcha DNS-servrar som skickats ut av VPN-servern |
 | `openconnect` | Matcha DNS-servrar som skickats ut av VPN-servern |
 | `ikev2` | Matcha DNS-servrar som skickats ut av VPN-servern |
+| `sstp`  | Matcha DNS-servrar som förhandlats fram via SSTP |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Matcha sökdomäner för angivna DNS-servrar.
 | `openvpn` | Matcha sökdomäner som skickats ut av VPN-servern |
 | `openconnect` | Matcha sökdomäner som skickats ut av VPN-servern |
 | `ikev2` | Matcha split DNS-domäner som skickats ut av VPN-servern |
+| `sstp`  | Matcha sökdomäner som VPN-servern annonserar |
 
 #### source_mac_address
 

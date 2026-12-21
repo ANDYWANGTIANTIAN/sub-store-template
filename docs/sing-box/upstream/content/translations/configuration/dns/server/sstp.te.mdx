@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+### నిర్మాణం [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ఫీల్డ్‌లు [#fields]
+
+#### endpoint
+
+**అవసరం**
+
+[SSTP క్లయెంట్ ఎండ్‌పాయింట్](/configuration/endpoint/sstp-client/) యొక్క ట్యాగ్.
+
+DNS ప్రశ్నలు ఎండ్‌పాయింట్ ద్వారా SSTP సర్వర్ ప్రకటించిన DNS సర్వర్‌లకు పంపబడతాయి.
+
+#### accept_default_resolvers
+
+ప్రకటించిన search domain ల వెలుపల ఉన్న ప్రశ్నల కోసం VPN యొక్క DNS సర్వర్‌లను ఉపయోగించండి.
+
+#### accept_search_domain
+
+ఒకే-లేబుల్ పేరును పరిష్కరించేటప్పుడు, ప్రకటించిన ప్రతి search domain ను క్రమంలో ప్రయత్నించండి.
+
+### ఉదాహరణ [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

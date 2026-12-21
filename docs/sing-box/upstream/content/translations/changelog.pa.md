@@ -2,6 +2,108 @@
 title: ਤਬਦੀਲੀਆਂ ਦੀ ਸੂਚੀ
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 ਅਤੇ HTTP/3 ਕਲਾਇੰਟਾਂ ਲਈ [ਕਨੈਕਸ਼ਨ ਰੋਟੇਸ਼ਨ](/configuration/shared/http-client/#connection_rotation_interval) ਸ਼ਾਮਲ ਕੀਤੀ ਗਈ **1**
+* NaiveProxy ਆਊਟਬਾਊਂਡ ਲਈ HTTP/2 ਅਤੇ QUIC ਪ੍ਰਾਪਤੀ ਵਿੰਡੋ ਸੈਟਿੰਗਾਂ ਨੂੰ ਇਕਸਾਰ ਕੀਤਾ ਗਿਆ **2**
+* WireGuard ਅਤੇ Tailscale ਪ੍ਰੋਟੋਕੋਲ ਸਨਿਫ਼ਿੰਗ ਸ਼ਾਮਲ ਕੀਤੀ ਗਈ
+* `resolve` ਨਿਯਮ ਐਕਸ਼ਨ ਵਿੱਚ `route_only` ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ **3**
+* ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
+
+**1**:
+
+[NaiveProxy ਆਊਟਬਾਊਂਡ](/configuration/outbound/naive/#connection_rotation_interval) ਲਈ,
+`connection_rotation_interval` ਦਾ ਡਿਫ਼ੌਲਟ ਮੁੱਲ Android 'ਤੇ `10m` ਅਤੇ ਹੋਰ ਪਲੇਟਫਾਰਮਾਂ 'ਤੇ `30m` ਹੈ।
+
+**2**:
+
+HTTP/2 ਲਈ, `stream_receive_window` ਹੁਣ ਹਰੇਕ ਸਟ੍ਰੀਮ 'ਤੇ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।
+ਕਨੈਕਸ਼ਨ ਵਿੰਡੋ ਲਈ `connection_receive_window` ਵਰਤੋ।
+
+`quic_session_receive_window` ਬੰਦ ਕੀਤੇ ਜਾਣ ਲਈ ਚਿੰਨ੍ਹਿਤ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ sing-box 1.17.0 ਵਿੱਚ ਹਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ।
+[ਮਾਈਗ੍ਰੇਸ਼ਨ](/migration/#migrate-naive-receive-windows) ਦੇਖੋ।
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) sing-box ਨੂੰ IP ਪਤੇ ਦੇ ਆਧਾਰ 'ਤੇ ਰੂਟ ਕਰਨ ਦਿੰਦਾ ਹੈ,
+ਅਤੇ ਨਾਲ ਹੀ ਇਸਦਾ ਸਮਰਥਨ ਕਰਨ ਵਾਲੀਆਂ ਪ੍ਰੌਕਸੀਆਂ ਨੂੰ ਮੰਜ਼ਿਲ ਡੋਮੇਨ ਅੱਗੇ ਭੇਜਦਾ ਹੈ।
+
+#### 1.15.0-beta.3
+
+* ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
+
+#### 1.15.0-beta.2
+
+* ਸਾਡਾ ਨਵਾਂ ਨੇਟਿਵ Windows ਕਲਾਇੰਟ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ **1**
+* SSTP ਕਲਾਇੰਟ ਅਤੇ ਸਰਵਰ ਸਮਰਥਨ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ **2**
+* VPN ਸਰਵਰਾਂ ਲਈ ਪ੍ਰਤੀ-ਵਰਤੋਂਕਾਰ ਪਤਾ ਪੂਲ ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ **3**
+* `gateway_mac_address` ਨਿਯਮ ਆਈਟਮ ਸ਼ਾਮਲ ਕੀਤੀ ਗਈ **4**
+* `disorder` TLS ਫ੍ਰੈਗਮੈਂਟੇਸ਼ਨ ਵਿਧੀ ਸ਼ਾਮਲ ਕੀਤੀ ਗਈ **5**
+* ਬਾਈਂਡ ਪਤਿਆਂ ਵਿੱਚ CIDR ਪ੍ਰੀਫਿਕਸ ਸਮਰਥਨ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ **6**
+* ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
+
+**1**:
+
+ਸਾਡਾ ਨਵਾਂ ਨੇਟਿਵ [Windows ਕਲਾਇੰਟ](/clients/desktop/) ਆਪਣੀ ਵੱਖਰੀ
+[ਰਿਪੋਜ਼ਟਰੀ](https://github.com/SagerNet/sing-box-for-windows) ਵਿੱਚ ਵਿਕਸਿਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ sing-box ਦੇ ਨਾਲ
+[GitHub Releases](https://github.com/SagerNet/sing-box/releases) ਤੋਂ ਵੰਡਿਆ ਜਾਂਦਾ ਹੈ।
+
+**2**:
+
+[SSTP ਕਲਾਇੰਟ](/configuration/endpoint/sstp-client/),
+[SSTP ਸਰਵਰ](/configuration/endpoint/sstp-server/) ਅਤੇ
+[SSTP DNS ਸਰਵਰ](/configuration/dns/server/sstp/) ਦੇਖੋ।
+
+**3**:
+
+`users.address` ਸਰਵਰ ਦੇ ਪਤਾ ਪੂਲ ਵਿੱਚ ਵਿਅਕਤੀਗਤ ਵਰਤੋਂਕਾਰਾਂ ਲਈ IP ਪ੍ਰੀਫਿਕਸ ਰਾਖਵੇਂ ਰੱਖਦਾ ਹੈ।
+
+[OpenVPN ਸਰਵਰ](/configuration/endpoint/openvpn-server/#usersaddress),
+[IKEv2 ਸਰਵਰ](/configuration/endpoint/ikev2-server/#usersaddress),
+[MASQUE ਸਰਵਰ](/configuration/endpoint/masque-server/#usersaddress) ਅਤੇ
+[SSTP ਸਰਵਰ](/configuration/endpoint/sstp-server/#usersaddress) ਦੇਖੋ।
+
+**4**:
+
+[ਰੂਟ ਨਿਯਮ](/configuration/route/rule/#gateway_mac_address) ਅਤੇ
+[DNS ਨਿਯਮ](/configuration/dns/rule/#gateway_mac_address) ਦੇਖੋ।
+
+**5**:
+
+`disorder` TLS ਹੈਂਡਸ਼ੇਕ ਨੂੰ ਕਈ TCP ਸੈਗਮੈਂਟਾਂ ਵਿੱਚ ਵੰਡਦਾ ਹੈ
+ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਬੇਤਰਤੀਬ ਕ੍ਰਮ ਵਿੱਚ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।
+
+[`fragment`](/configuration/shared/tls/#fragment) ਅਤੇ
+[`tls_fragment`](/configuration/route/rule_action/#tls_fragment) ਹੁਣ
+`segment`, `disorder` ਜਾਂ `record` ਸਵੀਕਾਰ ਕਰਦੇ ਹਨ।
+
+`fragment` ਅਤੇ `tls_fragment` ਲਈ ਬੂਲੀਅਨ ਮੁੱਲ, ਅਤੇ ਨਾਲ ਹੀ `record_fragment` ਅਤੇ `tls_record_fragment`,
+ਬੰਦ ਕੀਤੇ ਜਾਣ ਲਈ ਚਿੰਨ੍ਹਿਤ ਕੀਤੇ ਗਏ ਹਨ ਅਤੇ sing-box 1.17.0 ਵਿੱਚ ਹਟਾ ਦਿੱਤੇ ਜਾਣਗੇ।
+[ਮਾਈਗ੍ਰੇਸ਼ਨ](/migration/#migrate-tls-fragmentation-options) ਦੇਖੋ।
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) ਅਤੇ
+[`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address)
+ਹੁਣ CIDR ਪ੍ਰੀਫਿਕਸ ਸਵੀਕਾਰ ਕਰਦੇ ਹਨ ਅਤੇ ਮੇਲ ਖਾਂਦਾ ਸਥਾਨਕ ਪਤਾ ਚੁਣਦੇ ਹਨ।
+
+#### 1.14.10
+
+* CCM ਅਤੇ OCM ਸੇਵਾਵਾਂ ਹਟਾਈਆਂ ਗਈਆਂ **1**
+* ਡੈਸਕਟਾਪ ਕਲਾਇੰਟਾਂ ਦੇ 32-ਬਿੱਟ ਬਿਲਡ ਬੰਦ ਕੀਤੇ ਗਏ **2**
+* ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
+
+**1**:
+
+ਇਸ ਵਰਤੋਂ ਦਾ ਕੋਈ ਮੁੱਲ ਨਹੀਂ ਹੈ; ਇਸ ਦੀ ਬਜਾਏ ADE ਵਰਤੋ। ਦੋਵੇਂ ਸੇਵਾਵਾਂ ਲੰਬੇ ਸਮੇਂ ਤੋਂ ਸਹੀ ਢੰਗ ਨਾਲ ਕੰਮ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ ਰਹੀਆਂ ਹਨ ਅਤੇ ਇਹਨਾਂ ਵਿੱਚ ਜੋਖ਼ਮ ਹਨ।
+
+[ਪੁਰਾਣੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦੀ ਸੂਚੀ](/deprecated/#ccm-ਅਤੇ-ocm-ਸੇਵਾਵਾਂ) ਦੇਖੋ।
+
+**2**:
+
+Windows x86 ਅਤੇ Linux armv7l ਲਈ ਡੈਸਕਟਾਪ ਕਲਾਇੰਟ ਬਿਲਡ ਹੁਣ ਪ੍ਰਦਾਨ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ
+ਕਿਉਂਕਿ Electron ਨੇ ਦੋਵਾਂ ਪਲੇਟਫਾਰਮਾਂ ਲਈ ਸਮਰਥਨ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ।
+
 #### 1.15.0-beta.1
 
 * IKEv2 ਕਲਾਇੰਟ ਅਤੇ ਸਰਵਰ ਸਮਰਥਨ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ **1**
@@ -1441,9 +1543,9 @@ Alpine APK ਫ਼ਾਈਲਾਂ OpenWrt APKs (ਜੋ `openwrt` ਅਗੇਤਰ 
 
 [OCM](/configuration/service/ocm) ਦੇਖੋ।
 
-#### 1.12.24
+#### 1.12.25
 
-* ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
+* ਬੈਕਪੋਰਟ ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ
 
 #### 1.14.0-alpha.2
 
@@ -1501,7 +1603,7 @@ MAC ਪਤੇ ਦੁਆਰਾ TUN ਰੂਟਿੰਗ ਤੋਂ ਡਿਵਾਈ�
 
 * ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ ਅਤੇ ਸੁਧਾਰ
 
-#### 1.12.14
+#### 1.12.24
 
 * ਬੈਕਪੋਰਟ ਬੱਗ ਠੀਕ ਕੀਤੇ ਗਏ
 

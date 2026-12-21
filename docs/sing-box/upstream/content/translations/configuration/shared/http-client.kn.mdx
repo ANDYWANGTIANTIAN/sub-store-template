@@ -17,6 +17,7 @@ title: HTTP ಕ್ಲೈಂಟ್
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 ಕ್ಷೇತ್ರಗಳು
@@ -61,6 +62,7 @@ title: HTTP ಕ್ಲೈಂಟ್
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 ಕ್ಷೇತ್ರಗಳು
 * QUIC ಕ್ಷೇತ್ರಗಳು
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP ಕ್ಲೈಂಟ್
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP ಆವೃತ್ತಿ.
 #### disable_version_fallback
 
 ಕೆಳಗಿನ HTTP ಆವೃತ್ತಿಗೆ ಸ್ವಯಂಚಾಲಿತ ಫಾಲ್‌ಬ್ಯಾಕ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+ಈ ಅವಧಿಯ ನಂತರ, ಮುಂದಿನ HTTP/2 ಅಥವಾ HTTP/3 ವಿನಂತಿಯು ಹೊಸ ಕನೆಕ್ಷನ್ ಅನ್ನು ಬಳಸುತ್ತದೆ.
+
+ಡೀಫಾಲ್ಟ್ ಆಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.
 
 #### headers
 

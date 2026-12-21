@@ -4,6 +4,7 @@ title: กฎการกำหนดเส้นทาง
 
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: กฎการกำหนดเส้นทาง
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 จับคู่ที่อยู่ของอินเทอร์เฟซเริ่มต้น
 
+#### gateway_mac_address
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+จับคู่ที่อยู่ MAC ของเกตเวย์เริ่มต้น
+
 #### wifi_ssid
 
 จับคู่ WiFi SSID
@@ -513,7 +523,9 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 | `masque-client` | จับคู่เส้นทางที่เซิร์ฟเวอร์ประกาศ |
 | `masque-server` | จับคู่ที่อยู่ที่กำหนดให้ไคลเอนต์และเส้นทางที่ไคลเอนต์ประกาศ |
 | `ikev2-client` | จับคู่เส้นทางที่เจรจาและโดเมน split DNS                                                                     |
+| `sstp-client`  | จับคู่เส้นทางที่เจรจา ที่อยู่ peer และที่อยู่ DNS และโดเมนค้นหา |
 | `ikev2-server` | จับคู่ที่อยู่ที่กำหนดให้ไคลเอนต์                                                                               |
+| `sstp-server`  | จับคู่ที่อยู่ที่กำหนดให้ไคลเอนต์ |
 | `bridge`       | จับคู่ที่อยู่ทั้งหมดยกเว้นที่อยู่ภายในเครื่อง เฉพาะใน[การจับคู่ล่วงหน้า](/configuration/shared/pre-match/)          |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 | `openvpn`     | จับคู่เซิร์ฟเวอร์ DNS ที่เซิร์ฟเวอร์ VPN ส่งมา          |
 | `openconnect` | จับคู่เซิร์ฟเวอร์ DNS ที่เซิร์ฟเวอร์ VPN ส่งมา          |
 | `ikev2`       | จับคู่เซิร์ฟเวอร์ DNS ที่เซิร์ฟเวอร์ VPN ส่งมา          |
+| `sstp`        | จับคู่เซิร์ฟเวอร์ DNS ที่เจรจาผ่าน SSTP          |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 | `openvpn`     | จับคู่โดเมนการค้นหาที่เซิร์ฟเวอร์ VPN ส่งมา             |
 | `openconnect` | จับคู่โดเมนการค้นหาที่เซิร์ฟเวอร์ VPN ส่งมา             |
 | `ikev2`       | จับคู่โดเมน split DNS ที่เซิร์ฟเวอร์ VPN ส่งมา          |
+| `sstp`        | จับคู่โดเมนค้นหาที่เซิร์ฟเวอร์ VPN ประกาศมา          |
 
 #### source_mac_address
 

@@ -4,6 +4,7 @@ title: Règle DNS
 
 <Callout type="info" title="Modifications dans sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Règle DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Pris en charge uniquement sous Linux, Windows et macOS.
 
 Correspond à l’adresse de l’interface par défaut.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Depuis sing-box 1.15.0" />
+
+Correspond à l’adresse MAC de la passerelle par défaut.
+
 #### source_mac_address
 
 <Callout type="info" title="Depuis sing-box 1.14.0" />
@@ -588,6 +598,7 @@ Correspond aux domaines préférés des serveurs DNS indiqués.
 | `openvpn`     | DNS fractionné et domaines de recherche envoyés par le serveur RPV           |
 | `openconnect` | DNS fractionné et domaines de recherche envoyés par le serveur RPV           |
 | `ikev2`       | Domaines DNS fractionné envoyés par le serveur RPV                           |
+| `sstp`        | Correspond aux domaines de recherche annoncés par le serveur VPN |
 | `resolved`    | DNS fractionné et domaines de recherche des liens systemd-resolved           |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Correspond aux adresses des serveurs DNS indiqués.
 | `openvpn`     | Serveurs DNS envoyés par le serveur RPV       |
 | `openconnect` | Serveurs DNS envoyés par le serveur RPV       |
 | `ikev2`       | Serveurs DNS envoyés par le serveur RPV       |
+| `sstp`        | Correspond aux serveurs DNS négociés via SSTP |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Correspond aux domaines de recherche des serveurs DNS indiqués.
 | `openvpn`     | Domaines de recherche envoyés par le serveur RPV |
 | `openconnect` | Domaines de recherche envoyés par le serveur RPV |
 | `ikev2`       | Domaines DNS fractionné envoyés par le serveur RPV |
+| `sstp`        | Correspond aux domaines de recherche annoncés par le serveur VPN |
 
 #### wifi_ssid
 

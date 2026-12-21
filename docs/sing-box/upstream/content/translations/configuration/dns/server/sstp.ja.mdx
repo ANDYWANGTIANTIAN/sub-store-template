@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+### 構造
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### フィールド
+
+#### endpoint
+
+**必須**
+
+[SSTPクライアントエンドポイント](/configuration/endpoint/sstp-client/)のタグ。
+
+DNSクエリは、エンドポイントを経由してSSTPサーバからアドバタイズされたDNSサーバに送信されます。
+
+#### accept_default_resolvers
+
+アドバタイズされた検索ドメイン以外のクエリにもVPNのDNSサーバを使用します。
+
+#### accept_search_domain
+
+単一ラベルの名前を解決する際に、アドバタイズされた各検索ドメインを順に試します。
+
+### 例
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

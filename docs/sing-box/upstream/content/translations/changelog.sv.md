@@ -2,6 +2,88 @@
 title: Ändringslogg
 ---
 
+#### 1.15.0-beta.4
+
+* Lägg till [anslutningsrotation](/configuration/shared/http-client/#connection_rotation_interval) för HTTP/2- och HTTP/3-klienter **1**
+* Förenhetliga inställningarna för mottagningsfönster för HTTP/2 och QUIC för utgående anslutningar via NaiveProxy **2**
+* Lägg till protokollidentifiering för WireGuard och Tailscale
+* Lägg till `route_only` i regelåtgärden `resolve` **3**
+* Buggfixar och förbättringar
+
+**1**:
+
+För [utgående anslutningar via NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval) är standardvärdet för `connection_rotation_interval` `10m` på Android och `30m` på andra plattformar.
+
+**2**:
+
+För HTTP/2 gäller `stream_receive_window` nu för varje enskild ström. Använd `connection_receive_window` för anslutningens fönster.
+
+`quic_session_receive_window` är föråldrat och tas bort i sing-box 1.17.0. Se [Migrering](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+Med [`route_only`](/configuration/route/rule_action/#route_only) kan sing-box routa efter IP-adress och samtidigt vidarebefordra måldomänen till proxyservrar som stöder det.
+
+#### 1.15.0-beta.3
+
+* Buggfixar och förbättringar
+
+#### 1.15.0-beta.2
+
+* Introduktion av vår nya inbyggda Windows-klient **1**
+* Lägg till stöd för SSTP-klient och -server **2**
+* Lägg till adresspooler per användare för VPN-servrar **3**
+* Lägg till regelvillkoret `gateway_mac_address` **4**
+* Lägg till TLS-fragmenteringsmetoden `disorder` **5**
+* Stöd för CIDR-prefix i bindningsadresser **6**
+* Buggfixar och förbättringar
+
+**1**:
+
+Vår nya inbyggda [Windows-klient](/clients/desktop/) utvecklas i ett eget [repository](https://github.com/SagerNet/sing-box-for-windows) och distribueras tillsammans med sing-box via [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Se [SSTP-klient](/configuration/endpoint/sstp-client/), [SSTP-server](/configuration/endpoint/sstp-server/) och [SSTP DNS-server](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` reserverar IP-prefix i serverns adresspool för enskilda användare.
+
+Se [OpenVPN-server](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2-server](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE-server](/configuration/endpoint/masque-server/#usersaddress) och [SSTP-server](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Se [Routningsregel](/configuration/route/rule/#gateway_mac_address) och [DNS-regel](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` fragmenterar TLS-handskakningen i flera TCP-segment som levereras i fel ordning.
+
+[`fragment`](/configuration/shared/tls/#fragment) och [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) accepterar nu `segment`, `disorder` eller `record`.
+
+Booleska värden för `fragment` och `tls_fragment`, liksom `record_fragment` och `tls_record_fragment`, är föråldrade och tas bort i sing-box 1.17.0. Se [Migrering](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) och [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) accepterar nu CIDR-prefix för att välja en matchande lokal adress.
+
+#### 1.14.10
+
+* Ta bort tjänsterna CCM och OCM **1**
+* Sluta tillhandahålla 32-bitarsversioner av skrivbordsklienterna **2**
+* Buggfixar och förbättringar
+
+**1**:
+
+Den här användningen har inget värde; använd ADE istället. Båda tjänsterna har länge inte kunnat fungera korrekt och medför risker.
+
+Se [Föråldrade funktioner](/deprecated/#ccm--och-ocm-tjänster).
+
+**2**:
+
+Skrivbordsklienten byggs inte längre för Windows x86 och Linux armv7l eftersom Electron har slutat stödja båda plattformarna.
+
 #### 1.15.0-beta.1
 
 * Lägg till stöd för IKEv2-klient och -server **1**
@@ -1055,9 +1137,9 @@ Binärfiler för äldre macOS-versioner (med suffixet `-legacy-macos-10.13`) st�
 
 Se [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Buggfixar och förbättringar
+* Överför rättningar till äldre versioner
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Det här är en uppdatering av Chromium-kodbasen som underhålls av Project S. D
 
 * Buggfixar och förbättringar
 
-#### 1.12.14
+#### 1.12.24
 
 * Överför rättningar till äldre versioner
 

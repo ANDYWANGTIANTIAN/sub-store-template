@@ -1,0 +1,129 @@
+---
+title: Server SSTP
+---
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Endpoint `sstp-server` adalah server [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Struktur [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Field Listen
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Field UDP NAT
+}
+```
+
+## Field Listen [#listen-fields]
+
+Lihat [Field Listen](/configuration/shared/listen/) untuk detailnya.
+
+`listen_port` adalah port TCP untuk SSTP, defaultnya `443`.
+
+## Field [#fields]
+
+### tls
+
+**Wajib**
+
+Konfigurasi TLS, lihat [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS dan PEAP menggunakan sertifikat server yang sama dengan SSTP.
+
+### address
+
+**Wajib**
+
+Alamat terowongan beserta panjang prefiksnya. Server menggunakan setiap alamat yang ditentukan dan menetapkan alamat klien dari sisa prefiks.
+
+### users
+
+Nama pengguna dan kata sandi untuk autentikasi PPP. Nama pengguna yang terautentikasi tersedia untuk aturan rute [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+Daftar prefiks IP dalam [address](#address) yang dicadangkan untuk pengguna.
+
+### auth_methods
+
+[Metode autentikasi PPP](/configuration/endpoint/sstp-client/#auth_methods), diurutkan berdasarkan preferensi.
+
+Konfigurasikan [users](#users) atau [eap_tls](#eap_tls) untuk mewajibkan autentikasi PPP.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Sertifikat CA tepercaya untuk autentikasi klien EAP-TLS, dalam format PEM atau jalur ke berkas PEM.
+
+Wajib jika `eap_tls` diatur.
+
+### mppe
+
+Meminta Microsoft Point-to-Point Encryption (MPPE) selama negosiasi PPP.
+
+### advertise_routes
+
+Daftar prefiks IP yang diiklankan ke klien melalui rute statis tanpa kelas DHCPv4 dan IPv6 Router Advertisement.
+
+### dns
+
+Alamat server DNS yang diiklankan ke klien.
+
+### search_domains
+
+Domain pencarian DNS yang diiklankan ke klien.
+
+### wins
+
+Alamat IPv4 server Windows Internet Name Service (WINS) yang diiklankan ke klien.
+
+### system
+
+Menggunakan antarmuka sistem.
+
+Memerlukan hak akses.
+
+### name
+
+Nama antarmuka kustom untuk antarmuka sistem.
+
+### mtu
+
+Ukuran maksimum payload PPP dalam byte.
+
+## Field UDP NAT [#udp-nat-fields]
+
+Lihat [Field UDP NAT](/configuration/shared/udp-nat/) untuk detailnya.

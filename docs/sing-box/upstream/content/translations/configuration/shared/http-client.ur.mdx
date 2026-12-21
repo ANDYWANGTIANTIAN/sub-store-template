@@ -17,6 +17,7 @@ title: HTTP کلائنٹ
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 فیلڈز
@@ -61,6 +62,7 @@ title: HTTP کلائنٹ
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 فیلڈز
 * QUIC فیلڈز
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP کلائنٹ
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP ورژن۔
 #### disable_version_fallback
 
 نچلے HTTP ورژن پر خودکار فال بیک غیر فعال کریں۔
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 سے" />
+
+اس وقفے کے بعد، اگلی HTTP/2 یا HTTP/3 درخواست نیا کنکشن استعمال کرتی ہے۔
+
+ڈیفالٹ طور پر غیر فعال۔
 
 #### headers
 

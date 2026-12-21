@@ -46,6 +46,84 @@ title: మైగ్రేషన్
 </Tab>
 </Tabs>
 
+### TLS ఫ్రాగ్మెంటేషన్ ఎంపికలను మైగ్రేట్ చేయండి [#migrate-tls-fragmentation-options]
+
+sing-box 1.15.0 నుండి, TLS ఫ్రాగ్మెంటేషన్ పద్ధతిని [`fragment`](/configuration/shared/tls/#fragment) మరియు [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) ద్వారా పేర్కొంటారు.
+
+<Tabs items={["నిలిపివేయబడింది", "మైగ్రేట్ చేయబడింది"]}>
+<Tab value="నిలిపివేయబడింది">
+
+```json
+{
+  "tls": {
+    "fragment": true
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "record_fragment": true
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": true
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_record_fragment": true
+}
+```
+
+</Tab>
+<Tab value="మైగ్రేట్ చేయబడింది">
+
+```json
+{
+  "tls": {
+    "fragment": "segment"
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "fragment": "record"
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "segment"
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "record"
+}
+```
+
+</Tab>
+</Tabs>
+
+### Naive రిసీవ్ విండోలను మైగ్రేట్ చేయండి [#migrate-naive-receive-windows]
+
+- HTTP/2 కోసం, `stream_receive_window` విలువను `connection_receive_window` కు కాపీ చేసి, ఆపై `stream_receive_window` ను సగానికి తగ్గించండి.
+- QUIC కోసం, `quic_session_receive_window` పేరును `connection_receive_window` గా మార్చండి.
+
 ## 1.14.0
 
 ### macOS స్టాండ్‌అలోన్ క్లయింట్ డేటాను మైగ్రేట్ చేయండి [#migrate-the-macos-standalone-client-data]

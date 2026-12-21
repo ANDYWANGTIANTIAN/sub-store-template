@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // ฟิลด์ HTTP2 / ฟิลด์ QUIC
@@ -75,6 +76,12 @@ title: HTTP
 <Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
 
 ปิดใช้งานการถอยกลับไปใช้ HTTP เวอร์ชันที่ต่ำกว่าโดยอัตโนมัติ
+
+#### connection_rotation_interval
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+ดูการหมุนเวียนการเชื่อมต่อ HTTP/2 และ HTTP/3 ได้ที่[ไคลเอนต์ HTTP](/configuration/shared/http-client/#connection_rotation_interval)
 
 #### tls
 

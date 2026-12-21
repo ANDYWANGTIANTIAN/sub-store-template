@@ -4,6 +4,7 @@ title: Aturan DNS
 
 <Callout type="info" title="Perubahan di sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Aturan DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -545,6 +549,12 @@ Hanya didukung di Linux, Windows, dan macOS.
 
 Mencocokkan alamat antarmuka default.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Mencocokkan alamat MAC gateway default.
+
 #### source_mac_address
 
 <Callout type="info" title="Sejak sing-box 1.14.0" />
@@ -584,6 +594,7 @@ Mencocokkan domain pilihan dari server DNS yang ditentukan.
 | `openvpn`      | Mencocokkan split DNS dan domain pencarian yang didorong oleh server VPN        |
 | `openconnect`  | Mencocokkan split DNS dan domain pencarian yang didorong oleh server VPN        |
 | `ikev2`        | Mencocokkan domain split DNS yang didorong oleh server VPN                      |
+| `sstp`         | Mencocokkan domain pencarian yang diiklankan oleh server VPN                    |
 | `resolved`     | Mencocokkan split DNS dan domain pencarian dari tautan systemd-resolved         |
 
 #### dns_server_address
@@ -601,6 +612,7 @@ Mencocokkan alamat server dari server DNS yang ditentukan.
 | `openvpn`      | Mencocokkan server DNS yang didorong oleh server VPN   |
 | `openconnect`  | Mencocokkan server DNS yang didorong oleh server VPN   |
 | `ikev2`        | Mencocokkan server DNS yang didorong oleh server VPN   |
+| `sstp`         | Mencocokkan server DNS yang dinegosiasikan melalui SSTP |
 
 #### dns_search_domain
 
@@ -617,6 +629,7 @@ Mencocokkan domain pencarian dari server DNS yang ditentukan.
 | `openvpn`      | Mencocokkan domain pencarian yang didorong oleh server VPN |
 | `openconnect`  | Mencocokkan domain pencarian yang didorong oleh server VPN |
 | `ikev2`        | Mencocokkan domain split DNS yang didorong oleh server VPN |
+| `sstp`         | Mencocokkan domain pencarian yang diiklankan oleh server VPN |
 
 #### wifi_ssid
 

@@ -2,6 +2,88 @@
 title: Popis promjena
 ---
 
+#### 1.15.0-beta.4
+
+* Dodana je [rotacija veza](/configuration/shared/http-client/#connection_rotation_interval) za HTTP/2 i HTTP/3 klijente **1**
+* Objedinjene su postavke prijemnih prozora za HTTP/2 i QUIC na izlazu NaiveProxy **2**
+* Dodano je prepoznavanje protokola WireGuard i Tailscale
+* Dodana je opcija `route_only` u radnju pravila `resolve` **3**
+* Ispravci i poboljšanja
+
+**1**:
+
+Za [izlaz NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval) zadana vrijednost opcije `connection_rotation_interval` je `10m` na Androidu i `30m` na ostalim platformama.
+
+**2**:
+
+Za HTTP/2 opcija `stream_receive_window` sada se primjenjuje na svaki tok zasebno. Za prozor veze koristite `connection_receive_window`.
+
+Opcija `quic_session_receive_window` zastarjela je i uklonit će se u verziji sing-box 1.17.0. Pogledajte odjeljak [Migracija](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+Opcija [`route_only`](/configuration/route/rule_action/#route_only) omogućuje sing-boxu usmjeravanje prema IP adresi uz prosljeđivanje odredišne domene proxyjima koji to podržavaju.
+
+#### 1.15.0-beta.3
+
+* Ispravci i poboljšanja
+
+#### 1.15.0-beta.2
+
+* Predstavljamo naš novi izvorni Windows klijent **1**
+* Dodana je podrška za SSTP klijent i poslužitelj **2**
+* Dodani su skupovi adresa po korisniku za VPN poslužitelje **3**
+* Dodana je stavka pravila `gateway_mac_address` **4**
+* Dodana je metoda fragmentacije TLS-a `disorder` **5**
+* Podržani su CIDR prefiksi u adresama za povezivanje **6**
+* Ispravci i poboljšanja
+
+**1**:
+
+Naš novi izvorni [Windows klijent](/clients/desktop/) razvija se u vlastitom [repozitoriju](https://github.com/SagerNet/sing-box-for-windows) i distribuira se zajedno sa sing-boxom putem [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Pogledajte odjeljke [SSTP klijent](/configuration/endpoint/sstp-client/), [SSTP poslužitelj](/configuration/endpoint/sstp-server/) i [SSTP DNS poslužitelj](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` rezervira IP prefikse unutar skupa adresa poslužitelja za pojedine korisnike.
+
+Pogledajte odjeljke [Poslužitelj OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 poslužitelj](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE poslužitelj](/configuration/endpoint/masque-server/#usersaddress) i [SSTP poslužitelj](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Pogledajte odjeljke [Pravilo usmjeravanja](/configuration/route/rule/#gateway_mac_address) i [DNS pravilo](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` dijeli TLS rukovanje na više TCP segmenata koji se isporučuju izvan redoslijeda.
+
+[`fragment`](/configuration/shared/tls/#fragment) i [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) sada prihvaćaju `segment`, `disorder` ili `record`.
+
+Booleove vrijednosti za `fragment` i `tls_fragment`, kao i opcije `record_fragment` i `tls_record_fragment`, zastarjele su i uklonit će se u verziji sing-box 1.17.0. Pogledajte odjeljak [Migracija](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) i [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) sada prihvaćaju CIDR prefikse za odabir odgovarajuće lokalne adrese.
+
+#### 1.14.10
+
+* Uklonjene su usluge CCM i OCM **1**
+* Ukinute su 32-bitne verzije klijenata za stolna računala **2**
+* Ispravci i poboljšanja
+
+**1**:
+
+Ova upotreba nema vrijednost; umjesto toga koristite ADE. Obje usluge već dugo ne mogu ispravno raditi i nose rizike.
+
+Pogledajte odjeljak [Popis zastarjelih značajki](/deprecated/#usluge-ccm-i-ocm).
+
+**2**:
+
+Verzije klijenta za stolna računala za Windows x86 i Linux armv7l više se ne isporučuju jer je Electron ukinuo podršku za obje platforme.
+
 #### 1.15.0-beta.1
 
 * Dodana je podrška za IKEv2 klijent i poslužitelj **1**
@@ -1055,9 +1137,9 @@ Izvršne datoteke za starije verzije macOS-a (sa sufiksom `-legacy-macos-10.13`)
 
 Pogledajte odjeljak [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Ispravci i poboljšanja
+* Ispravci su preneseni u stariju verziju
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Ovo ažuriranje izvornog koda Chromiuma održava Project S. Nije riječ o služb
 
 * Ispravci i poboljšanja
 
-#### 1.12.14
+#### 1.12.24
 
 * Ispravci su preneseni u stariju verziju
 

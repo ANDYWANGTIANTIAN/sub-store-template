@@ -2,6 +2,13 @@
 title: Dial-Felder
 ---
 
+<Callout type="info" title="Änderungen in sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Änderungen in sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Netzwerkschnittstelle, an die gebunden wird.
 
 #### inet4_bind_address
 
-IPv4-Adresse, an die gebunden wird.
+<Callout type="info" title="Änderungen in sing-box 1.15.0">
+
+Zur Auswahl einer passenden lokalen Adresse kann jetzt ein CIDR-Präfix angegeben werden.
+
+</Callout>
+
+IPv4-Adresse oder -Präfix für die Bindung.
 
 #### inet6_bind_address
 
-IPv6-Adresse, an die gebunden wird.
+<Callout type="info" title="Änderungen in sing-box 1.15.0">
+
+Zur Auswahl einer passenden lokalen Adresse kann jetzt ein CIDR-Präfix angegeben werden.
+
+</Callout>
+
+IPv6-Adresse oder -Präfix für die Bindung.
 
 #### bind_address_no_port
 

@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Полета за HTTP2 / Полета за QUIC
@@ -75,6 +76,12 @@ HTTP версия.
 <Callout type="info" title="От sing-box 1.15.0" />
 
 Деактивира автоматичното преминаване към по-ниска HTTP версия.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+Вижте [HTTP клиент](/configuration/shared/http-client/#connection_rotation_interval) за ротацията на HTTP/2 и HTTP/3 връзките.
 
 #### tls
 

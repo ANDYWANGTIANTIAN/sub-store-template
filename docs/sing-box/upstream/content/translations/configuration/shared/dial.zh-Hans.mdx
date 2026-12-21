@@ -2,6 +2,13 @@
 title: 拨号字段
 ---
 
+<Callout type="info" title="sing-box 1.15.0 中的更改">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.14.0 中的更改">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: 拨号字段
 
 #### inet4_bind_address
 
-要绑定的 IPv4 地址。
+<Callout type="info" title="sing-box 1.15.0 中的更改">
+
+现在可以指定 CIDR 前缀来选择匹配的本地地址。
+
+</Callout>
+
+要绑定的 IPv4 地址或前缀。
 
 #### inet6_bind_address
 
-要绑定的 IPv6 地址。
+<Callout type="info" title="sing-box 1.15.0 中的更改">
+
+现在可以指定 CIDR 前缀来选择匹配的本地地址。
+
+</Callout>
+
+要绑定的 IPv6 地址或前缀。
 
 #### bind_address_no_port
 

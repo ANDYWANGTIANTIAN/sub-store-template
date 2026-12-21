@@ -22,6 +22,7 @@ Slutpunkten `masque-client` är en klient för IP-proxy över HTTP ([RFC 9484](h
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
   "capsule_include_context_id": true,
   "tls": {},
@@ -95,6 +96,10 @@ När värdet är `2` ersätts [QUIC-fält](#quic-fields) av [HTTP2-fält](#http2
 ### disable_version_fallback
 
 Inaktivera automatisk återgång till en lägre HTTP-version.
+
+### connection_rotation_interval
+
+Se [HTTP-klient](/configuration/shared/http-client/#connection_rotation_interval) för anslutningsrotation för HTTP/2 och HTTP/3.
 
 ### http2_connect_mode
 

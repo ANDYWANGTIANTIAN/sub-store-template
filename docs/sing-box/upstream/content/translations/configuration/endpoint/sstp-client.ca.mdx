@@ -1,0 +1,140 @@
+---
+title: Client SSTP
+---
+
+<Callout type="info" title="Des de sing-box 1.15.0" />
+
+El punt final `sstp-client` és un client [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Estructura [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // Camps de NAT UDP
+  ... // Camps de connexió
+}
+```
+
+## Camps [#fields]
+
+### server
+
+**Obligatori**
+
+Adreça del servidor SSTP.
+
+### server_port
+
+Port del servidor SSTP.
+
+### host
+
+Capçalera HTTP `Host`.
+
+### tls
+
+**Obligatori**
+
+Configuració TLS; consulta [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Credencials per a l’autenticació PPP amb contrasenya. El nom d’usuari pot incloure un domini del Windows.
+
+### identity
+
+Identitat EAP externa.
+
+### auth_methods
+
+Mètodes d’autenticació PPP per ordre de preferència.
+
+| Valor | Mètode |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 amb EAP-MSCHAPv2 o EAP-TLS |
+
+### eap_tls
+
+Configuració TLS per a EAP-TLS i PEAP.
+
+#### server_name, insecure
+
+Nom del servidor i paràmetres de verificació del certificat per a la connexió TLS interna. Consulta [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Certificats de CA de confiança en format PEM o rutes als fitxers PEM.
+
+#### client_certificate, client_certificate_path
+
+Cadena de certificats del client en format PEM o ruta al fitxer de la cadena. Obligatòria per a EAP-TLS.
+
+#### client_key, client_key_path
+
+Clau privada del client en format PEM o ruta al fitxer de la clau. Obligatòria per a EAP-TLS.
+
+### mppe
+
+Sol·licita el xifratge punt a punt de Microsoft (MPPE) durant la negociació PPP.
+
+### system
+
+Utilitza una interfície del sistema.
+
+Requereix privilegis.
+
+### name
+
+Nom personalitzat de la interfície del sistema.
+
+### mtu
+
+Mida màxima de la càrrega útil PPP en bytes.
+
+### on_demand
+
+Permet desconnectar el punt final quan calgui.
+
+## Camps de NAT UDP [#udp-nat-fields]
+
+Consulta [Camps de NAT UDP](/configuration/shared/udp-nat/) per a més detalls.
+
+## Camps de connexió [#dial-fields]
+
+Consulta [Camps de connexió](/configuration/shared/dial/) per a més detalls.

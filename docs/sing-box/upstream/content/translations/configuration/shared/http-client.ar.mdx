@@ -17,6 +17,7 @@ title: عميل HTTP
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // حقول HTTP2
@@ -61,6 +62,7 @@ title: عميل HTTP
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * حقول HTTP2
 * حقول QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ title: عميل HTTP
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ title: عميل HTTP
 #### disable_version_fallback
 
 تعطيل التراجع التلقائي إلى إصدار HTTP أدنى.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+بعد انقضاء هذه المدة، يستخدم طلب HTTP/2 أو HTTP/3 التالي اتصالًا جديدًا.
+
+معطّل افتراضيًا.
 
 #### headers
 

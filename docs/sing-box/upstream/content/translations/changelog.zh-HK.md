@@ -2,6 +2,88 @@
 title: 更新日誌
 ---
 
+#### 1.15.0-beta.4
+
+* 為 HTTP/2 和 HTTP/3 用戶端新增[連線輪換](/configuration/shared/http-client/#connection_rotation_interval) **1**
+* 統一 NaiveProxy 出站的 HTTP/2 和 QUIC 接收視窗設定 **2**
+* 新增 WireGuard 和 Tailscale 協定探測
+* `resolve` 規則動作新增 `route_only` **3**
+* 修正與改進
+
+**1**:
+
+對於 [NaiveProxy 出站](/configuration/outbound/naive/#connection_rotation_interval)，`connection_rotation_interval` 在 Android 上預設為 `10m`，在其他平台上預設為 `30m`。
+
+**2**:
+
+對於 HTTP/2，`stream_receive_window` 現在分別作用於每個串流。連線視窗請使用 `connection_receive_window`。
+
+`quic_session_receive_window` 已棄用，將在 sing-box 1.17.0 中移除。參閱[遷移指南](/migration/#遷移-naive-接收視窗)。
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) 讓 sing-box 按 IP 地址路由，同時將目標域名轉發給支援此功能的代理。
+
+#### 1.15.0-beta.3
+
+* 修正與改進
+
+#### 1.15.0-beta.2
+
+* 推出全新的原生 Windows 用戶端 **1**
+* 新增 SSTP 用戶端及伺服器支援 **2**
+* VPN 伺服器新增按用戶分配的地址池 **3**
+* 新增 `gateway_mac_address` 規則項 **4**
+* 新增 `disorder` TLS 分段方式 **5**
+* 綁定地址支援 CIDR 前綴 **6**
+* 修正與改進
+
+**1**:
+
+全新的原生 [Windows 用戶端](/clients/desktop/)在獨立的[儲存庫](https://github.com/SagerNet/sing-box-for-windows)中開發，並與 sing-box 一同在 [GitHub Releases](https://github.com/SagerNet/sing-box/releases) 上發佈。
+
+**2**:
+
+參閱 [SSTP 用戶端](/configuration/endpoint/sstp-client/)、[SSTP 伺服器](/configuration/endpoint/sstp-server/)及 [SSTP DNS 伺服器](/configuration/dns/server/sstp/)。
+
+**3**:
+
+`users.address` 在伺服器地址池中為個別用戶預留 IP 前綴。
+
+參閱 [OpenVPN 伺服器](/configuration/endpoint/openvpn-server/#usersaddress)、[IKEv2 伺服器](/configuration/endpoint/ikev2-server/#usersaddress)、[MASQUE 伺服器](/configuration/endpoint/masque-server/#usersaddress)及 [SSTP 伺服器](/configuration/endpoint/sstp-server/#usersaddress)。
+
+**4**:
+
+參閱[路由規則](/configuration/route/rule/#gateway_mac_address)及 [DNS 規則](/configuration/dns/rule/#gateway_mac_address)。
+
+**5**:
+
+`disorder` 將 TLS 握手分割為多個 TCP 分段並以亂序傳送。
+
+[`fragment`](/configuration/shared/tls/#fragment) 及 [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) 現接受 `segment`、`disorder` 或 `record`。
+
+`fragment` 及 `tls_fragment` 的布林值，以及 `record_fragment` 和 `tls_record_fragment` 已棄用，將在 sing-box 1.17.0 中移除。參閱[遷移指南](/migration/#遷移-tls-分段選項)。
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) 及 [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) 現接受 CIDR 前綴，以選擇匹配的本機地址。
+
+#### 1.14.10
+
+* 移除 CCM 及 OCM 服務 **1**
+* 停止提供桌面用戶端的 32 位元版本 **2**
+* 修正與改進
+
+**1**:
+
+此類用法已無價值，請改用 ADE。兩項服務長期無法正常運作並存在風險。
+
+參閱[已棄用功能列表](/deprecated/#ccm-及-ocm-服務)。
+
+**2**:
+
+由於 Electron 已停止支援 Windows x86 及 Linux armv7l 平台，不再提供這兩個平台的桌面用戶端建置版本。
+
 #### 1.15.0-beta.1
 
 * 新增 IKEv2 用戶端及伺服器支援 **1**
@@ -1055,9 +1137,9 @@ Alpine APK 檔案名稱使用 `linux` 以區別於使用 `openwrt` 前綴的 Ope
 
 參閱 [OCM](/configuration/service/ocm)。
 
-#### 1.12.24
+#### 1.12.25
 
-* 修正與改進
+* 將修正移植至舊版分支
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Alpine APK 檔案名稱使用 `linux` 以區別於使用 `openwrt` 前綴的 Ope
 
 * 修正與改進
 
-#### 1.12.14
+#### 1.12.24
 
 * 將修正移植至舊版分支
 

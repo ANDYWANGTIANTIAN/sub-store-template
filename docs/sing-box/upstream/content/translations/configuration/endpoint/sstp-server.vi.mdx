@@ -1,0 +1,129 @@
+---
+title: Máy chủ SSTP
+---
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Điểm cuối `sstp-server` là máy chủ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Cấu trúc [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Trường Listen
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Trường UDP NAT
+}
+```
+
+## Trường Listen [#listen-fields]
+
+Xem [Trường Listen](/configuration/shared/listen/) để biết chi tiết.
+
+`listen_port` là cổng TCP cho SSTP, mặc định là `443`.
+
+## Các trường [#fields]
+
+### tls
+
+**Bắt buộc**
+
+Cấu hình TLS, xem [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS và PEAP sử dụng cùng chứng chỉ máy chủ với SSTP.
+
+### address
+
+**Bắt buộc**
+
+Các địa chỉ đường hầm kèm độ dài tiền tố. Máy chủ sử dụng từng địa chỉ được chỉ định và cấp địa chỉ cho ứng dụng khách từ phần còn lại của tiền tố.
+
+### users
+
+Tên người dùng và mật khẩu cho xác thực PPP. Tên người dùng đã xác thực có thể được dùng trong quy tắc định tuyến [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+Danh sách các tiền tố IP trong [address](#address) được dành riêng cho người dùng.
+
+### auth_methods
+
+[Các phương thức xác thực PPP](/configuration/endpoint/sstp-client/#auth_methods) theo thứ tự ưu tiên.
+
+Cấu hình [users](#users) hoặc [eap_tls](#eap_tls) để yêu cầu xác thực PPP.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Các chứng chỉ CA đáng tin cậy cho xác thực ứng dụng khách EAP-TLS, ở định dạng PEM hoặc đường dẫn đến các tệp PEM.
+
+Bắt buộc khi đặt `eap_tls`.
+
+### mppe
+
+Yêu cầu Microsoft Point-to-Point Encryption (MPPE) trong quá trình thương lượng PPP.
+
+### advertise_routes
+
+Danh sách các tiền tố IP để quảng bá tới ứng dụng khách thông qua tuyến tĩnh không phân lớp DHCPv4 và IPv6 Router Advertisement.
+
+### dns
+
+Các địa chỉ máy chủ DNS để quảng bá tới ứng dụng khách.
+
+### search_domains
+
+Các tên miền tìm kiếm DNS để quảng bá tới ứng dụng khách.
+
+### wins
+
+Các địa chỉ IPv4 của máy chủ Windows Internet Name Service (WINS) để quảng bá tới ứng dụng khách.
+
+### system
+
+Sử dụng giao diện hệ thống.
+
+Yêu cầu quyền nâng cao.
+
+### name
+
+Tên giao diện tùy chỉnh cho giao diện hệ thống.
+
+### mtu
+
+Kích thước payload PPP tối đa tính bằng byte.
+
+## Trường UDP NAT [#udp-nat-fields]
+
+Xem [Trường UDP NAT](/configuration/shared/udp-nat/) để biết chi tiết.

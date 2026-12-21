@@ -22,6 +22,19 @@ title: Список застарілих функцій
 
 Старий формат буде видалено в sing-box 1.17.0.
 
+#### Застарілі параметри фрагментації TLS [#legacy-tls-fragmentation-options]
+
+Логічні значення `fragment` і `tls_fragment`, а також параметри `record_fragment` і `tls_record_fragment`
+застаріли, див. [Міграція](/migration/#migrate-tls-fragmentation-options).
+
+Старі формати буде видалено в sing-box 1.17.0.
+
+#### Параметр Naive `quic_session_receive_window` [#naive-quic_session_receive_window-option]
+
+Параметр `quic_session_receive_window` [вихідного обробника Naive](/configuration/outbound/naive/#quic_session_receive_window)
+застарів і буде видалений у sing-box 1.17.0.
+Використовуйте натомість `connection_receive_window`, див. [Міграція](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### Служби CCM та OCM

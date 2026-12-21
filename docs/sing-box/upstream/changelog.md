@@ -2,6 +2,107 @@
 title: Change Log
 ---
 
+#### 1.15.0-beta.4
+
+* Add [connection rotation](/configuration/shared/http-client/#connection_rotation_interval) for HTTP/2 and HTTP/3 clients **1**
+* Unify HTTP/2 and QUIC receive window settings for the NaiveProxy outbound **2**
+* Add WireGuard and Tailscale protocol sniffing
+* Add `route_only` to the `resolve` rule action **3**
+* Fixes and improvements
+
+**1**:
+
+For the [NaiveProxy outbound](/configuration/outbound/naive/#connection_rotation_interval),
+`connection_rotation_interval` defaults to `10m` on Android and `30m` on other platforms.
+
+**2**:
+
+For HTTP/2, `stream_receive_window` now applies to each stream.
+Use `connection_receive_window` for the connection window.
+
+`quic_session_receive_window` is deprecated and will be removed in sing-box 1.17.0.
+See [Migration](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) lets sing-box route by IP address
+while forwarding the destination domain to proxies that support it.
+
+#### 1.15.0-beta.3
+
+* Fixes and improvements
+
+#### 1.15.0-beta.2
+
+* Introducing our new native Windows client **1**
+* Add SSTP client and server support **2**
+* Add per-user address pools for VPN servers **3**
+* Add `gateway_mac_address` rule item **4**
+* Add `disorder` TLS fragmentation method **5**
+* Support CIDR prefixes in bind addresses **6**
+* Fixes and improvements
+
+**1**:
+
+Our new native [Windows client](/clients/desktop/) is developed in its own
+[repository](https://github.com/SagerNet/sing-box-for-windows) and distributed
+alongside sing-box on [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+See [SSTP Client](/configuration/endpoint/sstp-client/),
+[SSTP Server](/configuration/endpoint/sstp-server/) and
+[SSTP DNS Server](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` reserves IP prefixes within the server's address pool for individual users.
+
+See [OpenVPN Server](/configuration/endpoint/openvpn-server/#usersaddress),
+[IKEv2 Server](/configuration/endpoint/ikev2-server/#usersaddress),
+[MASQUE Server](/configuration/endpoint/masque-server/#usersaddress) and
+[SSTP Server](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+See [Route Rule](/configuration/route/rule/#gateway_mac_address) and
+[DNS Rule](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` fragments the TLS handshake into multiple TCP segments with out-of-order delivery.
+
+[`fragment`](/configuration/shared/tls/#fragment) and
+[`tls_fragment`](/configuration/route/rule_action/#tls_fragment) now accept
+`segment`, `disorder` or `record`.
+
+Boolean values for `fragment` and `tls_fragment`, as well as `record_fragment` and
+`tls_record_fragment`, are deprecated and will be removed in sing-box 1.17.0.
+See [Migration](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) and
+[`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address)
+now accept CIDR prefixes to select a matching local address.
+
+#### 1.14.10
+
+* Remove CCM and OCM services **1**
+* Drop 32-bit builds of the desktop clients **2**
+* Fixes and improvements
+
+**1**:
+
+This usage has no value; use ADE instead. Both services have long been unable to work properly and carry risks.
+
+See [Deprecated](/deprecated/#ccm-and-ocm-services).
+
+**2**:
+
+Desktop client builds for Windows x86 and Linux armv7l are no longer provided
+because Electron has dropped support for both platforms.
+
 #### 1.15.0-beta.1
 
 * Add IKEv2 client and server support **1**
@@ -1515,7 +1616,7 @@ See [Cloudflared](/configuration/inbound/cloudflared/).
 
 #### 1.13.7
 
-* Fixes and improvement
+* Fixes and improvements
 
 #### 1.13.6
 
@@ -1585,9 +1686,9 @@ from [SagerNet/go](https://github.com/SagerNet/go).
 
 See [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Fixes and improvements
+* Backport fixes
 
 #### 1.14.0-alpha.2
 
@@ -1646,7 +1747,7 @@ This is not an official update from NaiveProxy. Instead, it's a Chromium codebas
 
 * Fixes and improvements
 
-#### 1.12.14
+#### 1.12.24
 
 * Backport fixes
 
@@ -4905,7 +5006,7 @@ Added new `h2mux` multiplex protocol and `padding` multiplex option, see [Multip
 * Update VLESS and XUDP protocol **1**
 * Fixes and improvements
 
-*1:
+*1*:
 
 This is an incompatible update for XUDP in VLESS if vision flow is enabled.
 

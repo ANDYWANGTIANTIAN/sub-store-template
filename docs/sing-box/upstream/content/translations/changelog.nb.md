@@ -2,6 +2,88 @@
 title: Endringslogg
 ---
 
+#### 1.15.0-beta.4
+
+* Lagt til [tilkoblingsrotasjon](/configuration/shared/http-client/#connection_rotation_interval) for HTTP/2- og HTTP/3-klienter **1**
+* Samlet innstillingene for mottaksvinduer for HTTP/2 og QUIC i NaiveProxy-outbound **2**
+* Lagt til gjenkjenning av protokollene WireGuard og Tailscale
+* Lagt til `route_only` i regelhandlingen `resolve` **3**
+* Rettelser og forbedringer
+
+**1**:
+
+For [NaiveProxy-outbound](/configuration/outbound/naive/#connection_rotation_interval) er standardverdien for `connection_rotation_interval` `10m` på Android og `30m` på andre plattformer.
+
+**2**:
+
+For HTTP/2 gjelder `stream_receive_window` nå for hver enkelt strøm. Bruk `connection_receive_window` for tilkoblingsvinduet.
+
+`quic_session_receive_window` er avviklet og fjernes i sing-box 1.17.0. Se [Migrering](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+Med [`route_only`](/configuration/route/rule_action/#route_only) kan sing-box rute etter IP-adresse og samtidig videresende måldomenet til proxyer som støtter det.
+
+#### 1.15.0-beta.3
+
+* Rettelser og forbedringer
+
+#### 1.15.0-beta.2
+
+* Vi lanserer vår nye native Windows-klient **1**
+* Lagt til støtte for SSTP-klienter og -servere **2**
+* Lagt til støtte for adressepooler per bruker for VPN-servere **3**
+* Lagt til regelelementet `gateway_mac_address` **4**
+* Lagt til TLS-fragmenteringsmetoden `disorder` **5**
+* Støtte for CIDR-prefikser i bindingsadresser **6**
+* Rettelser og forbedringer
+
+**1**:
+
+Vår nye native [Windows-klient](/clients/desktop/) utvikles i et eget [repository](https://github.com/SagerNet/sing-box-for-windows) og distribueres sammen med sing-box på [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Se [SSTP-klient](/configuration/endpoint/sstp-client/), [SSTP-server](/configuration/endpoint/sstp-server/) og [SSTP DNS-server](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` reserverer IP-prefikser i serverens adressepool for enkeltbrukere.
+
+Se [OpenVPN-server](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2-server](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE-server](/configuration/endpoint/masque-server/#usersaddress) og [SSTP-server](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Se [Rutingsregel](/configuration/route/rule/#gateway_mac_address) og [DNS-regel](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` deler TLS-håndtrykket opp i flere TCP-segmenter som leveres i feil rekkefølge.
+
+[`fragment`](/configuration/shared/tls/#fragment) og [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) godtar nå `segment`, `disorder` eller `record`.
+
+Boolske verdier for `fragment` og `tls_fragment`, samt `record_fragment` og `tls_record_fragment`, er avviklet og fjernes i sing-box 1.17.0. Se [Migrering](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) og [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) godtar nå CIDR-prefikser for å velge en samsvarende lokal adresse.
+
+#### 1.14.10
+
+* Fjernet CCM- og OCM-tjenestene **1**
+* Avviklet 32-biters versjoner av skrivebordsklientene **2**
+* Rettelser og forbedringer
+
+**1**:
+
+Denne bruken har ingen verdi; bruk ADE i stedet. Begge tjenestene har lenge ikke kunnet fungere skikkelig og medfører risiko.
+
+Se [Liste over avviklede funksjoner](/deprecated/#ccm--og-ocm-tjenester).
+
+**2**:
+
+Skrivebordsklienter for Windows x86 og Linux armv7l leveres ikke lenger fordi Electron har avviklet støtten for begge plattformene.
+
 #### 1.15.0-beta.1
 
 * Lagt til støtte for IKEv2-klienter og -servere **1**
@@ -1055,9 +1137,9 @@ Binærfiler for eldre macOS-versjoner (med suffikset `-legacy-macos-10.13`) stø
 
 Se [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Rettelser og forbedringer
+* Tilbakeført feilrettelser
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Dette er en oppdatering av Chromium-kodebasen som vedlikeholdes av Project S. De
 
 * Rettelser og forbedringer
 
-#### 1.12.14
+#### 1.12.24
 
 * Tilbakeført feilrettelser
 

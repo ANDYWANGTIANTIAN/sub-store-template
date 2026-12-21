@@ -19,6 +19,7 @@ El saliente `http` es un cliente proxy HTTP CONNECT.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Campos de HTTP2 / Campos de QUIC
@@ -75,6 +76,12 @@ Si es `3`, los [campos de HTTP2](#http2-fields) se sustituyen por los [campos de
 <Callout type="info" title="Desde sing-box 1.15.0" />
 
 Desactiva el retroceso automático a una versión inferior de HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Desde sing-box 1.15.0" />
+
+Consulta [Cliente HTTP](/configuration/shared/http-client/#connection_rotation_interval) para la rotación de conexiones HTTP/2 y HTTP/3.
 
 #### tls
 

@@ -1,0 +1,140 @@
+---
+title: SSTP ക്ലയന്റ്
+---
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+`sstp-client` എൻഡ്‌പോയിന്റ് ഒരു [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ക്ലയന്റാണ്.
+
+## ഘടന [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT ഫീൽഡുകൾ
+  ... // ഡയൽ ഫീൽഡുകൾ
+}
+```
+
+## ഫീൽഡുകൾ [#fields]
+
+### server
+
+**ആവശ്യമാണ്**
+
+SSTP സെർവർ വിലാസം.
+
+### server_port
+
+SSTP സെർവർ പോർട്ട്.
+
+### host
+
+HTTP `Host` ഹെഡർ.
+
+### tls
+
+**ആവശ്യമാണ്**
+
+TLS കോൺഫിഗറേഷൻ, [TLS](/configuration/shared/tls/#outbound) കാണുക.
+
+### username, password
+
+പാസ്‌വേഡ് അടിസ്ഥാനമാക്കിയുള്ള PPP പ്രാമാണീകരണത്തിനുള്ള ക്രെഡൻഷ്യലുകൾ. ഉപയോക്തൃനാമത്തിൽ ഒരു Windows ഡൊമെയ്ൻ ഉൾപ്പെടുത്താം.
+
+### identity
+
+ബാഹ്യ EAP ഐഡന്റിറ്റി.
+
+### auth_methods
+
+മുൻഗണനാക്രമത്തിലുള്ള PPP പ്രാമാണീകരണ രീതികൾ.
+
+| മൂല്യം | രീതി |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | EAP-MSCHAPv2 അല്ലെങ്കിൽ EAP-TLS സഹിതമുള്ള PEAPv0 |
+
+### eap_tls
+
+EAP-TLS, PEAP എന്നിവയ്ക്കുള്ള TLS കോൺഫിഗറേഷൻ.
+
+#### server_name, insecure
+
+ആന്തരിക TLS കണക്ഷനുള്ള സെർവർ നാമവും സർട്ടിഫിക്കറ്റ് പരിശോധനാ ക്രമീകരണങ്ങളും, [TLS](/configuration/shared/tls/#outbound) കാണുക.
+
+#### certificate, certificate_path
+
+PEM ഫോർമാറ്റിലുള്ള വിശ്വസനീയ CA സർട്ടിഫിക്കറ്റുകൾ, അല്ലെങ്കിൽ PEM ഫയലുകളിലേക്കുള്ള പാതകൾ.
+
+#### client_certificate, client_certificate_path
+
+PEM ഫോർമാറ്റിലുള്ള ക്ലയന്റ് സർട്ടിഫിക്കറ്റ് ചെയിൻ, അല്ലെങ്കിൽ ചെയിനിലേക്കുള്ള പാത. EAP-TLS-ന് ആവശ്യമാണ്.
+
+#### client_key, client_key_path
+
+PEM ഫോർമാറ്റിലുള്ള ക്ലയന്റ് സ്വകാര്യ കീ, അല്ലെങ്കിൽ കീയിലേക്കുള്ള പാത. EAP-TLS-ന് ആവശ്യമാണ്.
+
+### mppe
+
+PPP നെഗോഷിയേഷൻ സമയത്ത് Microsoft Point-to-Point Encryption (MPPE) അഭ്യർത്ഥിക്കുക.
+
+### system
+
+സിസ്റ്റം ഇന്റർഫേസ് ഉപയോഗിക്കുക.
+
+പ്രത്യേക അനുമതി ആവശ്യമാണ്.
+
+### name
+
+സിസ്റ്റം ഇന്റർഫേസിനായുള്ള ഇഷ്ടാനുസൃത ഇന്റർഫേസ് നാമം.
+
+### mtu
+
+ബൈറ്റുകളിലുള്ള പരമാവധി PPP പേലോഡ് വലുപ്പം.
+
+### on_demand
+
+ആവശ്യമുള്ളപ്പോൾ എൻഡ്‌പോയിന്റ് വിച്ഛേദിക്കാൻ അനുവദിക്കുക.
+
+## UDP NAT ഫീൽഡുകൾ [#udp-nat-fields]
+
+വിശദാംശങ്ങൾക്ക് [UDP NAT ഫീൽഡുകൾ](/configuration/shared/udp-nat/) കാണുക.
+
+## ഡയൽ ഫീൽഡുകൾ [#dial-fields]
+
+വിശദാംശങ്ങൾക്ക് [ഡയൽ ഫീൽഡുകൾ](/configuration/shared/dial/) കാണുക.

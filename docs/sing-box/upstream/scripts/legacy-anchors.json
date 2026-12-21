@@ -1,6 +1,6 @@
 {
   "/changelog/": {
-    "11214_1": "11214-1",
+    "11214_1": "11214",
     "160-beta3_1": "160-beta3-1",
     "160-beta2_1": "160-beta2-1"
   },
@@ -62,7 +62,7 @@
     "headers_2": "headers-2"
   },
   "/zh/changelog/": {
-    "11214_1": "11214-1",
+    "11214_1": "11214",
     "160-beta3_1": "160-beta3-1",
     "160-beta2_1": "160-beta2-1"
   },
@@ -208,6 +208,6 @@
   },
   "/zh/sponsors/": {
     "sponsors": "赞助",
-    "special-sponsors": "特别赞助"
+    "special-sponsors": "/zh-Hans/docs/sponsors/"
   }
 }

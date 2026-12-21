@@ -2,6 +2,13 @@
 title: Verbindingsvelden
 ---
 
+<Callout type="info" title="Wijzigingen in sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Wijzigingen in sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ De netwerkinterface waaraan wordt gebonden.
 
 #### inet4_bind_address
 
-Het IPv4-adres waaraan wordt gebonden.
+<Callout type="info" title="Wijzigingen in sing-box 1.15.0">
+
+Je kunt nu een CIDR-prefix opgeven om een bijpassend lokaal adres te selecteren.
+
+</Callout>
+
+Het IPv4-adres of -prefix waaraan wordt gebonden.
 
 #### inet6_bind_address
 
-Het IPv6-adres waaraan wordt gebonden.
+<Callout type="info" title="Wijzigingen in sing-box 1.15.0">
+
+Je kunt nu een CIDR-prefix opgeven om een bijpassend lokaal adres te selecteren.
+
+</Callout>
+
+Het IPv6-adres of -prefix waaraan wordt gebonden.
 
 #### bind_address_no_port
 

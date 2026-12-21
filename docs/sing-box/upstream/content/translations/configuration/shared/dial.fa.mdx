@@ -2,6 +2,13 @@
 title: فیلدهای Dial
 ---
 
+<Callout type="info" title="تغییرات در sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="تغییرات در sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: فیلدهای Dial
 
 #### inet4_bind_address
 
-نشانی IPv4 که باید به آن متصل (bind) شود.
+<Callout type="info" title="تغییرات در sing-box 1.15.0">
+
+اکنون می‌توانید با تعیین پیشوند CIDR، یک نشانی محلی مطابق با آن انتخاب کنید.
+
+</Callout>
+
+نشانی یا پیشوند IPv4 که باید به آن متصل (bind) شود.
 
 #### inet6_bind_address
 
-نشانی IPv6 که باید به آن متصل (bind) شود.
+<Callout type="info" title="تغییرات در sing-box 1.15.0">
+
+اکنون می‌توانید با تعیین پیشوند CIDR، یک نشانی محلی مطابق با آن انتخاب کنید.
+
+</Callout>
+
+نشانی یا پیشوند IPv6 که باید به آن متصل (bind) شود.
 
 #### bind_address_no_port
 

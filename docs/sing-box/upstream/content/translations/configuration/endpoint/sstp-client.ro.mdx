@@ -1,0 +1,140 @@
+---
+title: Client SSTP
+---
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Punctul final `sstp-client` este un client [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Structură [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // Câmpuri UDP NAT
+  ... // Câmpuri de conectare
+}
+```
+
+## Câmpuri [#fields]
+
+### server
+
+**Obligatoriu**
+
+Adresa serverului SSTP.
+
+### server_port
+
+Portul serverului SSTP.
+
+### host
+
+Antetul HTTP `Host`.
+
+### tls
+
+**Obligatoriu**
+
+Configurația TLS, consultați [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Datele de autentificare pentru autentificarea PPP bazată pe parolă. Numele de utilizator poate include un domeniu Windows.
+
+### identity
+
+Identitatea EAP exterioară.
+
+### auth_methods
+
+Metodele de autentificare PPP, în ordinea preferinței.
+
+| Valoare | Metodă |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 cu EAP-MSCHAPv2 sau EAP-TLS |
+
+### eap_tls
+
+Configurația TLS pentru EAP-TLS și PEAP.
+
+#### server_name, insecure
+
+Setările pentru numele serverului și verificarea certificatului pentru conexiunea TLS interioară, consultați [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Certificatele CA de încredere în format PEM sau căile către fișierele PEM.
+
+#### client_certificate, client_certificate_path
+
+Lanțul de certificate client în format PEM sau calea către lanț. Obligatoriu pentru EAP-TLS.
+
+#### client_key, client_key_path
+
+Cheia privată a clientului în format PEM sau calea către cheie. Obligatoriu pentru EAP-TLS.
+
+### mppe
+
+Solicită Microsoft Point-to-Point Encryption (MPPE) în timpul negocierii PPP.
+
+### system
+
+Folosește interfața de sistem.
+
+Necesită privilegii.
+
+### name
+
+Nume personalizat pentru interfața de sistem.
+
+### mtu
+
+Dimensiunea maximă a sarcinii utile PPP, în octeți.
+
+### on_demand
+
+Permite deconectarea punctului final atunci când este necesar.
+
+## Câmpuri UDP NAT [#udp-nat-fields]
+
+Consultați [Câmpuri UDP NAT](/configuration/shared/udp-nat/) pentru detalii.
+
+## Câmpuri de conectare [#dial-fields]
+
+Consultați [Câmpuri de conectare](/configuration/shared/dial/) pentru detalii.

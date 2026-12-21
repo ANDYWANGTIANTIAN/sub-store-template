@@ -1,0 +1,140 @@
+---
+title: Klient SSTP
+---
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Koncový bod `sstp-client` je klient [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Struktura [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // Pole UDP NAT
+  ... // Pole vytáčení
+}
+```
+
+## Pole [#fields]
+
+### server
+
+**Povinné**
+
+Adresa serveru SSTP.
+
+### server_port
+
+Port serveru SSTP.
+
+### host
+
+HTTP hlavička `Host`.
+
+### tls
+
+**Povinné**
+
+Konfigurace TLS, viz [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Přihlašovací údaje pro ověřování PPP heslem. Uživatelské jméno může obsahovat doménu Windows.
+
+### identity
+
+Vnější identita EAP.
+
+### auth_methods
+
+Metody ověřování PPP v pořadí podle preference.
+
+| Hodnota | Metoda |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 s EAP-MSCHAPv2 nebo EAP-TLS |
+
+### eap_tls
+
+Konfigurace TLS pro EAP-TLS a PEAP.
+
+#### server_name, insecure
+
+Název serveru a nastavení ověřování certifikátu pro vnitřní spojení TLS, viz [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Důvěryhodné certifikáty CA ve formátu PEM nebo cesty k souborům PEM.
+
+#### client_certificate, client_certificate_path
+
+Řetězec certifikátů klienta ve formátu PEM nebo cesta k řetězci. Vyžadováno pro EAP-TLS.
+
+#### client_key, client_key_path
+
+Soukromý klíč klienta ve formátu PEM nebo cesta ke klíči. Vyžadováno pro EAP-TLS.
+
+### mppe
+
+Během vyjednávání PPP požádá o Microsoft Point-to-Point Encryption (MPPE).
+
+### system
+
+Použije systémové rozhraní.
+
+Vyžaduje oprávnění.
+
+### name
+
+Vlastní název rozhraní pro systémové rozhraní.
+
+### mtu
+
+Maximální velikost datové části PPP v bajtech.
+
+### on_demand
+
+Umožňuje v případě potřeby koncový bod odpojit.
+
+## Pole UDP NAT [#udp-nat-fields]
+
+Podrobnosti viz [Pole UDP NAT](/configuration/shared/udp-nat/).
+
+## Pole vytáčení [#dial-fields]
+
+Podrobnosti viz [Pole vytáčení](/configuration/shared/dial/).

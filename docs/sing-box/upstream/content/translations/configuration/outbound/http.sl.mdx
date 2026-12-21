@@ -19,6 +19,7 @@ Odhodna povezava `http` je odjemalec proxyja HTTP CONNECT.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Polja HTTP2 / Polja QUIC
@@ -75,6 +76,12 @@ Kadar je `3`, [Polja HTTP2](#http2-fields) nadomestijo [Polja QUIC](#quic-fields
 <Callout type="info" title="Od različice sing-box 1.15.0" />
 
 Onemogoči samodejni prehod na nižjo različico HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Za kroženje povezav HTTP/2 in HTTP/3 glejte [Odjemalec HTTP](/configuration/shared/http-client/#connection_rotation_interval).
 
 #### tls
 

@@ -1,0 +1,129 @@
+---
+title: SSTP سرور
+---
+
+<Callout type="info" title="sing-box 1.15.0 سے" />
+
+`sstp-server` اینڈ پوائنٹ ایک [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) سرور ہے۔
+
+## ساخت [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // لسن فیلڈز
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT فیلڈز
+}
+```
+
+## لسن فیلڈز [#listen-fields]
+
+تفصیلات کے لیے [لسن فیلڈز](/configuration/shared/listen/) دیکھیں۔
+
+`listen_port`، SSTP کے لیے TCP پورٹ ہے۔ اس کی طے شدہ قدر `443` ہے۔
+
+## فیلڈز [#fields]
+
+### tls
+
+**لازمی**
+
+TLS کنفیگریشن، [TLS](/configuration/shared/tls/#inbound) دیکھیں۔
+
+EAP-TLS اور PEAP وہی سرور سرٹیفکیٹ استعمال کرتے ہیں جو SSTP استعمال کرتا ہے۔
+
+### address
+
+**لازمی**
+
+پریفکس کی لمبائی کے ساتھ ٹنل کے پتے۔ سرور ہر درج کردہ پتہ خود استعمال کرتا ہے اور متعلقہ پریفکس کے باقی پتوں میں سے کلائنٹس کو پتے تفویض کرتا ہے۔
+
+### users
+
+PPP توثیق کے لیے صارفین کے نام اور پاس ورڈ۔ توثیق شدہ صارف کا نام [auth_user](/configuration/route/rule/#auth_user) روٹنگ اصول میں دستیاب ہے۔
+
+### users.address
+
+صارف کے لیے مخصوص، [address](#address) کے اندر IP پریفکسز کی فہرست۔
+
+### auth_methods
+
+ترجیحی ترتیب میں [PPP توثیق کے طریقے](/configuration/endpoint/sstp-client/#auth_methods)۔
+
+PPP توثیق لازمی کرنے کے لیے [users](#users) یا [eap_tls](#eap_tls) سیٹ کریں۔
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS کے ذریعے کلائنٹ کی توثیق کے لیے PEM فارمیٹ میں قابل اعتماد CA سرٹیفکیٹس یا PEM فائلوں کے راستے۔
+
+`eap_tls` سیٹ ہونے پر لازمی ہے۔
+
+### mppe
+
+PPP مذاکرات کے دوران Microsoft پوائنٹ ٹو پوائنٹ انکرپشن (MPPE) کی درخواست کریں۔
+
+### advertise_routes
+
+ان IP پریفکسز کی فہرست جن کا اعلان کلائنٹس کو DHCPv4 کے کلاس لیس جامد روٹس اور IPv6 راؤٹر کے اعلانات کے ذریعے کیا جائے گا۔
+
+### dns
+
+کلائنٹس کے لیے اعلان کردہ DNS سرورز کے پتے۔
+
+### search_domains
+
+کلائنٹس کے لیے اعلان کردہ DNS تلاش کے ڈومینز۔
+
+### wins
+
+کلائنٹس کے لیے اعلان کردہ Windows Internet Name Service (WINS) سرورز کے IPv4 پتے۔
+
+### system
+
+سسٹم انٹرفیس استعمال کریں۔
+
+خصوصی اجازتیں درکار ہیں۔
+
+### name
+
+سسٹم انٹرفیس کے لیے کسٹم انٹرفیس نام۔
+
+### mtu
+
+بائٹس میں PPP پے لوڈ کا زیادہ سے زیادہ سائز۔
+
+## UDP NAT فیلڈز [#udp-nat-fields]
+
+تفصیلات کے لیے [UDP NAT فیلڈز](/configuration/shared/udp-nat/) دیکھیں۔

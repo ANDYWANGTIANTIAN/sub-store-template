@@ -2,6 +2,12 @@
 title: प्रोटोकॉल स्निफ
 ---
 
+<Callout type="info" title="sing-box 1.15.0 मधील बदल">
+
+- ➕ [WireGuard आणि Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0 मधील बदल">
 
 ➕ QUIC साठी QUIC क्लायंट प्रकार शोध समर्थन  
@@ -17,18 +23,20 @@ title: प्रोटोकॉल स्निफ
 
 #### समर्थित प्रोटोकॉल [#supported-protocols]
 
-| नेटवर्क |   प्रोटोकॉल   | डोमेन नाव |      क्लायंट      |
-|:-------:|:------------:|:-----------:|:----------------:|
-|   TCP   |    `http`    |    Host     |        /         |
-|   TCP   |    `tls`     | सर्व्हरचे नाव |        /         |
-|   UDP   |    `quic`    | सर्व्हरचे नाव | QUIC क्लायंट प्रकार |
-|   UDP   |    `stun`    |      /      |        /         |
-| TCP/UDP |    `dns`     |      /      |        /         |
-| TCP/UDP | `bittorrent` |      /      |        /         |
-|   UDP   |    `dtls`    |      /      |        /         |
-|   TCP   |    `ssh`     |      /      | SSH क्लायंट नाव  |
-|   TCP   |    `rdp`     |      /      |        /         |
-|   UDP   |    `ntp`     |      /      |        /         |
+| नेटवर्क |     प्रोटोकॉल      | डोमेन नाव |      क्लायंट      |
+|:-------:|:-----------------:|:-----------:|:----------------:|
+|   TCP   |      `http`       |    Host     |        /         |
+|   TCP   |       `tls`       | सर्व्हरचे नाव |        /         |
+|   UDP   |      `quic`       | सर्व्हरचे नाव | QUIC क्लायंट प्रकार |
+|   UDP   |      `stun`       |      /      |   `tailscale`    |
+|   UDP   |    `wireguard`    |      /      |        /         |
+|   UDP   | `tailscale-disco` |      /      |   `tailscale`    |
+| TCP/UDP |       `dns`       |      /      |        /         |
+| TCP/UDP |   `bittorrent`    |      /      |        /         |
+|   UDP   |      `dtls`       |      /      |        /         |
+|   TCP   |       `ssh`       |      /      | SSH क्लायंट नाव  |
+|   TCP   |       `rdp`       |      /      |        /         |
+|   UDP   |       `ntp`       |      /      |        /         |
 
 |       QUIC क्लायंट        |    प्रकार    |
 |:------------------------:|:----------:|

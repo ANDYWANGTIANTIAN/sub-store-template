@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+### संरचना [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### फ़ील्ड [#fields]
+
+#### endpoint
+
+**ज़रूरी**
+
+[SSTP क्लाइंट एंडपॉइंट](/configuration/endpoint/sstp-client/) का टैग।
+
+DNS क्वेरी एंडपॉइंट के ज़रिए SSTP सर्वर द्वारा विज्ञापित DNS सर्वरों को भेजी जाती हैं।
+
+#### accept_default_resolvers
+
+विज्ञापित सर्च डोमेन के बाहर की क्वेरी के लिए VPN के DNS सर्वर इस्तेमाल करें।
+
+#### accept_search_domain
+
+सिंगल-लेबल नाम रिज़ॉल्व करते समय हर विज्ञापित सर्च डोमेन को क्रम से आज़माएँ।
+
+### उदाहरण [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Perubahan di sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Struktur [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Field Dial
+
+  // Usang
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Header tambahan untuk dikirim dalam permintaan HTTP.
 
 #### stream_receive_window
 
-Jendela kontrol aliran.
+Jendela terima awal untuk setiap stream.
 
-Saat `quic` diaktifkan, field ini mengatur jendela terima stream QUIC awal, dan `6 MB` digunakan secara default.
+#### connection_receive_window
 
-Jika tidak, field ini mengatur jendela terima sesi HTTP/2, jendela terima stream diatur ke setengahnya, dan `4 MB` digunakan secara default di iOS, `128 MB` di platform lain.
+Jendela terima awal yang digunakan bersama oleh semua stream pada satu koneksi.
+
+Lihat [Migrasi](/migration/#migrate-naive-receive-windows) saat meningkatkan ke sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Setelah interval ini, permintaan baru menggunakan koneksi HTTP/2 atau QUIC baru.
+
+Default-nya `10m` di Android dan `30m` di platform lain.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algoritma kontrol kemacetan QUIC.
 
 `cubic` digunakan secara default (default Chromium, yang menjadi dasar NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Hanya digunakan saat `quic` diaktifkan.
-
-</Callout>
-
-Jendela terima sesi QUIC awal.
-
-`15 MB` digunakan secara default.
-
 #### tls
 
 **Wajib**
@@ -136,3 +145,14 @@ Sertifikat yang ditandatangani sendiri (self-signed) mengubah perilaku lalu lint
 ### Field Dial [#dial-fields]
 
 Lihat [Field Dial](/configuration/shared/dial/) untuk detailnya.
+
+### Field Tidak Lagi Digunakan [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Tidak lagi digunakan di sing-box 1.15.0">
+
+Field ini tetap didukung hingga dihapus di sing-box 1.17.0.
+Gunakan [`connection_receive_window`](#connection_receive_window) sebagai gantinya.
+
+</Callout>

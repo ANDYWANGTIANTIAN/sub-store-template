@@ -2,6 +2,88 @@
 title: Änderungsprotokoll
 ---
 
+#### 1.15.0-beta.4
+
+* [Verbindungsrotation](/configuration/shared/http-client/#connection_rotation_interval) für HTTP/2- und HTTP/3-Clients hinzugefügt **1**
+* Empfangsfenster-Einstellungen für HTTP/2 und QUIC im NaiveProxy-Outbound vereinheitlicht **2**
+* Sniffing für die Protokolle WireGuard und Tailscale hinzugefügt
+* `route_only` zur Regelaktion `resolve` hinzugefügt **3**
+* Fehlerbehebungen und Verbesserungen
+
+**1**:
+
+Beim [NaiveProxy-Outbound](/configuration/outbound/naive/#connection_rotation_interval) ist `connection_rotation_interval` unter Android standardmäßig `10m` und auf anderen Plattformen `30m`.
+
+**2**:
+
+Bei HTTP/2 gilt `stream_receive_window` jetzt für jeden einzelnen Stream. Verwende `connection_receive_window` für das Verbindungsfenster.
+
+`quic_session_receive_window` ist veraltet und wird in sing-box 1.17.0 entfernt. Siehe [Migration](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+Mit [`route_only`](/configuration/route/rule_action/#route_only) routet sing-box anhand der IP-Adresse und leitet die Zieldomain trotzdem an Proxys weiter, die dies unterstützen.
+
+#### 1.15.0-beta.3
+
+* Fehlerbehebungen und Verbesserungen
+
+#### 1.15.0-beta.2
+
+* Unser neuer nativer Windows-Client **1**
+* Unterstützung für SSTP-Client und -Server hinzugefügt **2**
+* Benutzerspezifische Adresspools für VPN-Server hinzugefügt **3**
+* Regelelement `gateway_mac_address` hinzugefügt **4**
+* TLS-Fragmentierungsmethode `disorder` hinzugefügt **5**
+* Unterstützung für CIDR-Präfixe in Bind-Adressen hinzugefügt **6**
+* Fehlerbehebungen und Verbesserungen
+
+**1**:
+
+Unser neuer nativer [Windows-Client](/clients/desktop/) wird in einem eigenen [Repository](https://github.com/SagerNet/sing-box-for-windows) entwickelt und zusammen mit sing-box über [GitHub Releases](https://github.com/SagerNet/sing-box/releases) verteilt.
+
+**2**:
+
+Siehe [SSTP-Client](/configuration/endpoint/sstp-client/), [SSTP-Server](/configuration/endpoint/sstp-server/) und [SSTP-DNS-Server](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` reserviert IP-Präfixe innerhalb des Adresspools des Servers für einzelne Benutzer.
+
+Siehe [OpenVPN-Server](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2-Server](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE-Server](/configuration/endpoint/masque-server/#usersaddress) und [SSTP-Server](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Siehe [Routing-Regel](/configuration/route/rule/#gateway_mac_address) und [DNS-Regel](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` zerlegt den TLS-Handshake in mehrere TCP-Segmente, die in vertauschter Reihenfolge zugestellt werden.
+
+[`fragment`](/configuration/shared/tls/#fragment) und [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) akzeptieren nun `segment`, `disorder` oder `record`.
+
+Boolesche Werte für `fragment` und `tls_fragment` sowie `record_fragment` und `tls_record_fragment` sind veraltet und werden in sing-box 1.17.0 entfernt. Siehe [Migration](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) und [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) akzeptieren nun CIDR-Präfixe, um eine passende lokale Adresse auszuwählen.
+
+#### 1.14.10
+
+* CCM- und OCM-Dienste entfernt **1**
+* 32-Bit-Builds der Desktop-Clients eingestellt **2**
+* Fehlerbehebungen und Verbesserungen
+
+**1**:
+
+Diese Nutzung hat keinen Mehrwert; verwende stattdessen ADE. Beide Dienste funktionieren seit Langem nicht mehr ordnungsgemäß und bergen Risiken.
+
+Siehe [Liste veralteter Funktionen](/deprecated/#ccm--und-ocm-dienste).
+
+**2**:
+
+Builds des Desktop-Clients für Windows x86 und Linux armv7l werden nicht mehr bereitgestellt, da Electron die Unterstützung für beide Plattformen eingestellt hat.
+
 #### 1.15.0-beta.1
 
 * Unterstützung für IKEv2-Client und -Server hinzugefügt **1**
@@ -1055,9 +1137,9 @@ Die Binärdateien für ältere macOS-Versionen (mit dem Suffix `-legacy-macos-10
 
 Siehe [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Fehlerbehebungen und Verbesserungen
+* Fehlerbehebungen zurückportiert
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Diese Aktualisierung der Chromium-Codebasis wird von Project S gepflegt. Sie ist
 
 * Fehlerbehebungen und Verbesserungen
 
-#### 1.12.14
+#### 1.12.24
 
 * Fehlerbehebungen zurückportiert
 

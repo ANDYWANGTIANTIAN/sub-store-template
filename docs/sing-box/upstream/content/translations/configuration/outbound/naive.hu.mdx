@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Szerkezet [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Dial-mezők
+
+  // Elavult
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ A HTTP-kérésekben küldendő kiegészítő fejlécek.
 
 #### stream_receive_window
 
-Az adatfolyam-vezérlési ablak.
+Az egyes adatfolyamok kezdeti fogadási ablaka.
 
-Ha a `quic` engedélyezve van, ez állítja be a kezdeti QUIC folyam-fogadási ablakot; alapértelmezés szerint `6 MB`.
+#### connection_receive_window
 
-Ellenkező esetben a HTTP/2 munkamenet fogadási ablakát állítja be, a folyam-fogadási ablak ennek a fele lesz; alapértelmezés szerint `4 MB` iOS-en és `128 MB` más platformokon.
+A kapcsolat összes adatfolyama által közösen használt kezdeti fogadási ablak.
+
+A sing-box 1.15.0 verzióra való frissítéskor lásd: [Migráció](/migration/#migrate-naive-receive-windows).
+
+#### connection_rotation_interval
+
+Ezen időköz után az új kérések új HTTP/2- vagy QUIC-kapcsolatot használnak.
+
+Alapértelmezés szerint Androidon `10m`, más platformokon `30m`.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC torlódásvezérlési algoritmus.
 
 Alapértelmezés szerint `cubic` (a Chromium alapértelmezése, amelyre a NaiveProxy épül).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Csak engedélyezett `quic` esetén használatos.
-
-</Callout>
-
-A kezdeti QUIC munkamenet-fogadási ablak.
-
-Alapértelmezés szerint `15 MB`.
-
 #### tls
 
 **Kötelező**
@@ -136,3 +145,14 @@ Az önaláírt tanúsítványok jelentősen megváltoztatják a forgalom viselke
 ### Dial-mezők [#dial-fields]
 
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/).
+
+### Elavult mezők [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Elavulttá vált a sing-box 1.15.0 verziójában">
+
+Ez a mező a sing-box 1.17.0 verziójában történő eltávolításáig továbbra is támogatott.
+Helyette használja a [`connection_receive_window`](#connection_receive_window) beállítást.
+
+</Callout>

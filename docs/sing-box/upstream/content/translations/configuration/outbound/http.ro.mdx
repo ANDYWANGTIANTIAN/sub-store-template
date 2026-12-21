@@ -19,6 +19,7 @@ Ieșirea `http` este un client proxy HTTP CONNECT.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Câmpuri HTTP2 / Câmpuri QUIC
@@ -75,6 +76,12 @@ Când este `3`, [Câmpurile HTTP2](#http2-fields) sunt înlocuite cu [Câmpurile
 <Callout type="info" title="Începând cu sing-box 1.15.0" />
 
 Dezactivează revenirea automată la o versiune HTTP inferioară.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Consultați [Client HTTP](/configuration/shared/http-client/#connection_rotation_interval) pentru rotația conexiunilor HTTP/2 și HTTP/3.
 
 #### tls
 

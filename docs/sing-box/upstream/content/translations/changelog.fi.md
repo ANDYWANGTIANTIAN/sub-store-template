@@ -2,6 +2,88 @@
 title: Muutosloki
 ---
 
+#### 1.15.0-beta.4
+
+* Lisätty HTTP/2- ja HTTP/3-asiakkaille [yhteyksien kierrätys](/configuration/shared/http-client/#connection_rotation_interval) **1**
+* Yhtenäistetty lähtevien NaiveProxy-yhteyksien HTTP/2- ja QUIC-vastaanottoikkunoiden asetukset **2**
+* Lisätty WireGuard- ja Tailscale-protokollien tunnistus
+* Lisätty `resolve`-sääntötoimintoon `route_only` **3**
+* Korjauksia ja parannuksia
+
+**1**:
+
+[Lähtevissä NaiveProxy-yhteyksissä](/configuration/outbound/naive/#connection_rotation_interval) asetuksen `connection_rotation_interval` oletusarvo on Androidissa `10m` ja muilla alustoilla `30m`.
+
+**2**:
+
+HTTP/2:ssa `stream_receive_window` koskee nyt kutakin virtaa erikseen. Käytä yhteyden ikkunaan asetusta `connection_receive_window`.
+
+Asetus `quic_session_receive_window` on vanhentunut, ja se poistetaan sing-boxin versiossa 1.17.0. Katso [siirtymisohjeet](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) antaa sing-boxin reitittää IP-osoitteen perusteella ja välittää silti kohdeverkkotunnuksen välityspalvelimille, jotka tukevat sitä.
+
+#### 1.15.0-beta.3
+
+* Korjauksia ja parannuksia
+
+#### 1.15.0-beta.2
+
+* Esittelyssä uusi natiivi Windows-asiakkaamme **1**
+* Lisätty SSTP-asiakkaan ja -palvelimen tuki **2**
+* Lisätty käyttäjäkohtaiset osoitevarannot VPN-palvelimille **3**
+* Lisätty sääntöehto `gateway_mac_address` **4**
+* Lisätty TLS-fragmentointimenetelmä `disorder` **5**
+* Sidontaosoitteet tukevat nyt CIDR-etuliitteitä **6**
+* Korjauksia ja parannuksia
+
+**1**:
+
+Uutta natiivia [Windows-asiakastamme](/clients/desktop/) kehitetään omassa [repositoriossaan](https://github.com/SagerNet/sing-box-for-windows), ja sitä jaetaan sing-boxin rinnalla [GitHub Releasesissa](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Katso [SSTP-asiakas](/configuration/endpoint/sstp-client/), [SSTP-palvelin](/configuration/endpoint/sstp-server/) ja [SSTP-DNS-palvelin](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` varaa yksittäisille käyttäjille IP-etuliitteitä palvelimen osoitevarannosta.
+
+Katso [OpenVPN-palvelin](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2-palvelin](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE-palvelin](/configuration/endpoint/masque-server/#usersaddress) ja [SSTP-palvelin](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Katso [reitityssääntö](/configuration/route/rule/#gateway_mac_address) ja [DNS-sääntö](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` pilkkoo TLS-kättelyn useisiin TCP-segmentteihin, jotka toimitetaan epäjärjestyksessä.
+
+[`fragment`](/configuration/shared/tls/#fragment) ja [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) hyväksyvät nyt arvot `segment`, `disorder` tai `record`.
+
+Asetusten `fragment` ja `tls_fragment` totuusarvot sekä asetukset `record_fragment` ja `tls_record_fragment` ovat vanhentuneet, ja ne poistetaan sing-boxin versiossa 1.17.0. Katso [siirtymisohjeet](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) ja [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) hyväksyvät nyt CIDR-etuliitteitä, joiden avulla valitaan sopiva paikallinen osoite.
+
+#### 1.14.10
+
+* Poistettu CCM- ja OCM-palvelut **1**
+* Työpöytäasiakkaiden 32-bittiset koontiversiot lopetettu **2**
+* Korjauksia ja parannuksia
+
+**1**:
+
+Tällä käytöllä ei ole arvoa; käytä sen sijaan ADE:tä. Kumpikaan palvelu ei ole pitkään aikaan pystynyt toimimaan kunnolla, ja niihin liittyy riskejä.
+
+Katso [Vanhentuneiden ominaisuuksien luettelo](/deprecated/#ccm--ja-ocm-palvelut).
+
+**2**:
+
+Työpöytäasiakkaan koontiversioita Windows x86- ja Linux armv7l -alustoille ei enää tarjota, koska Electron on lopettanut molempien alustojen tuen.
+
 #### 1.15.0-beta.1
 
 * Lisätty IKEv2-asiakkaan ja -palvelimen tuki **1**
@@ -1055,9 +1137,9 @@ Vanhemmille macOS-versioille tarkoitetut ohjelmatiedostot (päätteellä `-legac
 
 Katso [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Korjauksia ja parannuksia
+* Siirretty korjauksia vanhempaan versioon
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Kyseessä on Project S:n ylläpitämä Chromiumin lähdekoodipäivitys. Se ei ol
 
 * Korjauksia ja parannuksia
 
-#### 1.12.14
+#### 1.12.24
 
 * Siirretty korjauksia vanhempaan versioon
 

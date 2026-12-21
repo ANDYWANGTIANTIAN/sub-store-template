@@ -4,6 +4,7 @@ title: Правило маршрутизации
 
 <Callout type="info" title="Изменения в sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Правило маршрутизации
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ GeoIP устарел и будет удален в sing-box 1.12.0, см. раз
 
 Сопоставлять адрес интерфейса по умолчанию.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Начиная с sing-box 1.15.0" />
+
+Сопоставлять MAC-адрес шлюза по умолчанию.
+
 #### wifi_ssid
 
 Сопоставлять SSID Wi-Fi.
@@ -513,7 +523,9 @@ GeoIP устарел и будет удален в sing-box 1.12.0, см. раз
 | `masque-client` | Маршруты, объявленные сервером |
 | `masque-server` | Адреса, назначенные клиентам, и маршруты, объявленные клиентами |
 | `ikev2-client` | Согласованные маршруты и домены раздельного DNS |
+| `sstp-client`  | Согласованные маршруты, адреса узла и DNS-серверов, а также домены поиска |
 | `ikev2-server` | Адреса, назначенные клиентам |
+| `sstp-server`  | Адреса, назначенные клиентам |
 | `bridge`    | Все адреса, кроме локальных адресов машины, только в [предварительном сопоставлении](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ GeoIP устарел и будет удален в sing-box 1.12.0, см. раз
 | `openvpn`     | DNS-серверы, переданные VPN-сервером |
 | `openconnect` | DNS-серверы, переданные VPN-сервером |
 | `ikev2`       | DNS-серверы, переданные VPN-сервером |
+| `sstp`        | DNS-серверы, согласованные через SSTP |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ GeoIP устарел и будет удален в sing-box 1.12.0, см. раз
 | `openvpn`     | Домены поиска, переданные VPN-сервером |
 | `openconnect` | Домены поиска, переданные VPN-сервером |
 | `ikev2`       | Домены раздельного DNS, переданные VPN-сервером |
+| `sstp`        | Домены поиска, объявленные VPN-сервером |
 
 #### source_mac_address
 

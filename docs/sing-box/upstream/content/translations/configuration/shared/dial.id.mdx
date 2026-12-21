@@ -2,6 +2,13 @@
 title: Field Dial
 ---
 
+<Callout type="info" title="Perubahan di sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Perubahan di sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Antarmuka jaringan tempat mengikat koneksi.
 
 #### inet4_bind_address
 
-Alamat IPv4 tempat mengikat koneksi.
+<Callout type="info" title="Perubahan di sing-box 1.15.0">
+
+Kini Anda dapat menentukan prefiks CIDR untuk memilih alamat lokal yang cocok.
+
+</Callout>
+
+Alamat atau prefiks IPv4 tempat mengikat koneksi.
 
 #### inet6_bind_address
 
-Alamat IPv6 tempat mengikat koneksi.
+<Callout type="info" title="Perubahan di sing-box 1.15.0">
+
+Kini Anda dapat menentukan prefiks CIDR untuk memilih alamat lokal yang cocok.
+
+</Callout>
+
+Alamat atau prefiks IPv6 tempat mengikat koneksi.
 
 #### bind_address_no_port
 

@@ -1,0 +1,140 @@
+---
+title: Cliente SSTP
+---
+
+<Callout type="info" title="Desde sing-box 1.15.0" />
+
+El endpoint `sstp-client` es un cliente [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Estructura
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // Campos de UDP NAT
+  ... // Campos de marcación
+}
+```
+
+## Campos
+
+### server
+
+**Obligatorio**
+
+Dirección del servidor SSTP.
+
+### server_port
+
+Puerto del servidor SSTP.
+
+### host
+
+Cabecera HTTP `Host`.
+
+### tls
+
+**Obligatorio**
+
+Configuración de TLS; consulta [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Credenciales para la autenticación PPP con contraseña. El nombre de usuario puede incluir un dominio de Windows.
+
+### identity
+
+Identidad EAP externa.
+
+### auth_methods
+
+Métodos de autenticación PPP por orden de preferencia.
+
+| Valor | Método |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 con EAP-MSCHAPv2 o EAP-TLS |
+
+### eap_tls
+
+Configuración de TLS para EAP-TLS y PEAP.
+
+#### server_name, insecure
+
+Nombre del servidor y opciones de verificación del certificado para la conexión TLS interna. Consulta [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Certificados de CA de confianza en formato PEM o rutas a los archivos PEM.
+
+#### client_certificate, client_certificate_path
+
+Cadena de certificados del cliente en formato PEM o ruta al archivo de la cadena. Obligatoria para EAP-TLS.
+
+#### client_key, client_key_path
+
+Clave privada del cliente en formato PEM o ruta al archivo de la clave. Obligatoria para EAP-TLS.
+
+### mppe
+
+Solicita el cifrado punto a punto de Microsoft (MPPE) durante la negociación PPP.
+
+### system
+
+Usa la interfaz del sistema.
+
+Requiere privilegios.
+
+### name
+
+Nombre personalizado de la interfaz del sistema.
+
+### mtu
+
+Tamaño máximo de la carga útil de PPP en bytes.
+
+### on_demand
+
+Permite desconectar el endpoint cuando sea necesario.
+
+## Campos de UDP NAT
+
+Consulta [Campos de UDP NAT](/configuration/shared/udp-nat/) para más detalles.
+
+## Campos de marcación
+
+Consulta [Campos de marcación](/configuration/shared/dial/) para más detalles.

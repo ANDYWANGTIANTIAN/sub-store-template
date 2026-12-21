@@ -1,0 +1,129 @@
+---
+title: Serwer SSTP
+---
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Punkt końcowy `sstp-server` to serwer [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Struktura [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Pola nasłuchiwania
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Pola UDP NAT
+}
+```
+
+## Pola nasłuchiwania [#listen-fields]
+
+Szczegóły znajdziesz w [Polach nasłuchiwania](/configuration/shared/listen/).
+
+`listen_port` to port TCP dla SSTP. Domyślna wartość to `443`.
+
+## Pola [#fields]
+
+### tls
+
+**Wymagane**
+
+Konfiguracja TLS, zobacz [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS i PEAP używają tego samego certyfikatu serwera co SSTP.
+
+### address
+
+**Wymagane**
+
+Adresy tunelu wraz z długościami prefiksów. Serwer używa każdego z podanych adresów, a klientom przydziela pozostałe adresy z danego prefiksu.
+
+### users
+
+Nazwy użytkowników i hasła do uwierzytelniania PPP. Reguła routingu [auth_user](/configuration/route/rule/#auth_user) może używać nazwy uwierzytelnionego użytkownika.
+
+### users.address
+
+Lista prefiksów IP w obrębie [address](#address) zarezerwowanych dla użytkownika.
+
+### auth_methods
+
+[Metody uwierzytelniania PPP](/configuration/endpoint/sstp-client/#auth_methods) w kolejności preferencji.
+
+Skonfiguruj [users](#users) lub [eap_tls](#eap_tls), aby wymagać uwierzytelniania PPP.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Zaufane certyfikaty CA do uwierzytelniania klientów EAP-TLS w formacie PEM lub ścieżki do plików PEM.
+
+Wymagane, gdy ustawiono `eap_tls`.
+
+### mppe
+
+Żąda Microsoft Point-to-Point Encryption (MPPE) podczas negocjacji PPP.
+
+### advertise_routes
+
+Lista prefiksów IP ogłaszanych klientom za pomocą bezklasowych tras statycznych DHCPv4 i komunikatów rozgłoszeniowych routera IPv6.
+
+### dns
+
+Adresy serwerów DNS ogłaszane klientom.
+
+### search_domains
+
+Domeny wyszukiwania DNS ogłaszane klientom.
+
+### wins
+
+Adresy IPv4 serwerów usługi Windows Internet Name Service (WINS) ogłaszane klientom.
+
+### system
+
+Używa interfejsu systemowego.
+
+Wymaga uprawnień administratora.
+
+### name
+
+Niestandardowa nazwa interfejsu dla interfejsu systemowego.
+
+### mtu
+
+Maksymalny rozmiar ładunku PPP w bajtach.
+
+## Pola UDP NAT [#udp-nat-fields]
+
+Szczegóły znajdziesz w [Polach UDP NAT](/configuration/shared/udp-nat/).

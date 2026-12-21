@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Zmiany w sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Struktura [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Pola wybierania
+
+  // Przestarzałe
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Dodatkowe nagłówki wysyłane w żądaniach HTTP.
 
 #### stream_receive_window
 
-Okno kontroli przepływu.
+Początkowe okno odbioru dla każdego strumienia.
 
-Gdy włączone jest `quic`, ustawia początkowe okno odbioru strumienia QUIC; domyślnie używane jest `6 MB`.
+#### connection_receive_window
 
-W przeciwnym razie ustawia okno odbioru sesji HTTP/2, okno odbioru strumienia jest ustawiane na połowę tej wartości, a domyślnie używane jest `4 MB` w iOS i `128 MB` na innych platformach.
+Początkowe okno odbioru współdzielone przez wszystkie strumienie w połączeniu.
+
+Przy aktualizacji do sing-box 1.15.0 zobacz [Migracja](/migration/#migrate-naive-receive-windows).
+
+#### connection_rotation_interval
+
+Po upływie tego interwału nowe żądania używają nowego połączenia HTTP/2 lub QUIC.
+
+Domyślnie `10m` w systemie Android i `30m` na pozostałych platformach.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algorytm kontroli przeciążenia QUIC.
 
 Domyślnie używany jest `cubic` (domyślny w Chromium, na którym opiera się NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Używane tylko wtedy, gdy włączone jest `quic`.
-
-</Callout>
-
-Początkowe okno odbioru sesji QUIC.
-
-Domyślnie używane jest `15 MB`.
-
 #### tls
 
 **Wymagane**
@@ -136,3 +145,14 @@ Certyfikaty samopodpisane znacząco zmieniają charakterystykę ruchu, co niwecz
 ### Pola wybierania [#dial-fields]
 
 Szczegóły w sekcji [Pola wybierania](/configuration/shared/dial/).
+
+### Przestarzałe pola [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Przestarzałe w sing-box 1.15.0">
+
+To pole pozostaje obsługiwane do czasu jego usunięcia w sing-box 1.17.0.
+Zamiast niego użyj [`connection_receive_window`](#connection_receive_window).
+
+</Callout>

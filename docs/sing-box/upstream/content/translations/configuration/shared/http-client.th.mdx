@@ -17,6 +17,7 @@ title: ไคลเอนต์ HTTP
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // ฟิลด์ HTTP2
@@ -61,6 +62,7 @@ title: ไคลเอนต์ HTTP
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * ฟิลด์ HTTP2
 * ฟิลด์ QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ title: ไคลเอนต์ HTTP
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ title: ไคลเอนต์ HTTP
 #### disable_version_fallback
 
 ปิดใช้งานการลดเวอร์ชัน HTTP อัตโนมัติ
+
+#### connection_rotation_interval
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+หลังจากครบช่วงเวลานี้ คำขอ HTTP/2 หรือ HTTP/3 ถัดไปจะใช้การเชื่อมต่อใหม่
+
+ปิดใช้งานโดยค่าเริ่มต้น
 
 #### headers
 

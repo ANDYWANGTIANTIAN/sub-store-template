@@ -1,0 +1,129 @@
+---
+title: Strežnik SSTP
+---
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Končna točka `sstp-server` je strežnik [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Struktura
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Polja za poslušanje
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Polja UDP NAT
+}
+```
+
+## Polja za poslušanje
+
+Podrobnosti so v [Polja za poslušanje](/configuration/shared/listen/).
+
+`listen_port` so vrata TCP za SSTP. Privzeta vrednost je `443`.
+
+## Polja
+
+### tls
+
+**Obvezno**
+
+Konfiguracija TLS, glejte [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS in PEAP uporabljata isto strežniško potrdilo kot SSTP.
+
+### address
+
+**Obvezno**
+
+Naslovi predora z dolžinami predpon. Strežnik uporablja vsak navedeni naslov, odjemalcem pa dodeli preostale naslove iz ustrezne predpone.
+
+### users
+
+Uporabniška imena in gesla za preverjanje pristnosti PPP. Pravilo usmerjanja [auth_user](/configuration/route/rule/#auth_user) lahko uporabi preverjeno uporabniško ime.
+
+### users.address
+
+Seznam predpon IP znotraj [address](#address), rezerviranih za uporabnika.
+
+### auth_methods
+
+[Načini preverjanja pristnosti PPP](/configuration/endpoint/sstp-client/#auth_methods) po prednostnem vrstnem redu.
+
+Za obvezno preverjanje pristnosti PPP nastavite [users](#users) ali [eap_tls](#eap_tls).
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Zaupanja vredna potrdila CA za preverjanje pristnosti odjemalcev EAP-TLS v obliki PEM ali poti do datotek PEM.
+
+Obvezno, če je nastavljen `eap_tls`.
+
+### mppe
+
+Med pogajanjem PPP zahteva Microsoftovo šifriranje od točke do točke (MPPE).
+
+### advertise_routes
+
+Seznam predpon IP, ki se odjemalcem oglašujejo prek brezrazrednih statičnih poti DHCPv4 in oglasov usmerjevalnika IPv6.
+
+### dns
+
+Naslovi strežnikov DNS, ki se oglašujejo odjemalcem.
+
+### search_domains
+
+Iskalne domene DNS, ki se oglašujejo odjemalcem.
+
+### wins
+
+Naslovi IPv4 strežnikov storitve Windows Internet Name Service (WINS), ki se oglašujejo odjemalcem.
+
+### system
+
+Uporabi sistemski vmesnik.
+
+Zahteva ustrezne pravice.
+
+### name
+
+Ime sistemskega vmesnika po meri.
+
+### mtu
+
+Največja velikost koristnega tovora PPP v bajtih.
+
+## Polja UDP NAT [#udp-nat-fields]
+
+Podrobnosti so v [Polja UDP NAT](/configuration/shared/udp-nat/).

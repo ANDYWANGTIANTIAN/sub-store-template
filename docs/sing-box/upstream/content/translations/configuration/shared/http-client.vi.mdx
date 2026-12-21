@@ -17,6 +17,7 @@ Khi là đối tượng:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // Trường HTTP2
@@ -61,6 +62,7 @@ Các trường không được hỗ trợ:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * Trường HTTP2
 * Trường QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ Các trường không được hỗ trợ:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Khi là `3`, [Trường HTTP2](#http2-fields) được thay thế bằng [Trư�
 #### disable_version_fallback
 
 Tắt tự động quay về phiên bản HTTP thấp hơn.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Sau khoảng thời gian này, yêu cầu HTTP/2 hoặc HTTP/3 tiếp theo sẽ sử dụng kết nối mới.
+
+Tắt theo mặc định.
 
 #### headers
 

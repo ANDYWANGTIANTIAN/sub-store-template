@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2 ফিল্ড / QUIC ফিল্ড
@@ -75,6 +76,12 @@ HTTP সংস্করণ।
 <Callout type="info" title="sing-box 1.15.0 থেকে" />
 
 নিম্নতর HTTP সংস্করণে স্বয়ংক্রিয় ফলব্যাক বন্ধ করে।
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+HTTP/2 এবং HTTP/3 কানেকশন রোটেশনের জন্য [HTTP ক্লায়েন্ট](/configuration/shared/http-client/#connection_rotation_interval) দেখুন।
 
 #### tls
 

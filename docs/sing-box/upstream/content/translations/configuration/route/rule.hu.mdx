@@ -4,6 +4,7 @@ title: Útválasztási szabály
 
 <Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Útválasztási szabály
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Csak Linux, Windows és macOS rendszeren támogatott.
 
 Az alapértelmezett interfész címének illesztése.
 
+#### gateway_mac_address
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+Az alapértelmezett átjáró MAC-címének illesztése.
+
 #### wifi_ssid
 
 Wi-Fi SSID illesztése.
@@ -513,7 +523,9 @@ A megadott outboundok előnyben részesített útvonalainak illesztése.
 | `masque-client` | A szerver által hirdetett útvonalak illesztése |
 | `masque-server` | A kliensekhez rendelt címek és a kliensek által hirdetett útvonalak illesztése |
 | `ikev2-client` | Egyeztetett útvonalak és split DNS tartományok illesztése                                       |
+| `sstp-client`  | Egyeztetett útvonalak, partner- és DNS-címek, valamint keresési tartományok illesztése |
 | `ikev2-server` | A kliensekhez rendelt címek illesztése                                                          |
+| `sstp-server`  | A kliensekhez rendelt címek illesztése                                                          |
 | `bridge`       | Minden cím illesztése a gép helyi címei kivételével, csak [előillesztésben](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ A megadott DNS-kiszolgálók szervercímeinek illesztése.
 | `openvpn`     | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
 | `openconnect` | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
 | `ikev2`       | A VPN-szerver által küldött DNS-kiszolgálók illesztése            |
+| `sstp`        | Az SSTP-n keresztül egyeztetett DNS-kiszolgálók illesztése        |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ A megadott DNS-kiszolgálók keresési tartományainak illesztése.
 | `openvpn`     | A VPN-szerver által küldött keresési tartományok illesztése         |
 | `openconnect` | A VPN-szerver által küldött keresési tartományok illesztése         |
 | `ikev2`       | A VPN-szerver által küldött split DNS tartományok illesztése        |
+| `sstp`        | A VPN-szerver által hirdetett keresési tartományok illesztése      |
 
 #### source_mac_address
 

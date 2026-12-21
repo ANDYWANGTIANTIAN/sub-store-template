@@ -4,6 +4,7 @@ title: Правило DNS
 
 <Callout type="info" title="Изменения в sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Правило DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ GeoIP устарел и будет удален в sing-box 1.12.0, см. раз
 
 Сопоставлять адрес интерфейса по умолчанию.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Начиная с sing-box 1.15.0" />
+
+Сопоставлять MAC-адрес шлюза по умолчанию.
+
 #### source_mac_address
 
 <Callout type="info" title="Начиная с sing-box 1.14.0" />
@@ -588,6 +598,7 @@ GeoIP устарел и будет удален в sing-box 1.12.0, см. раз
 | `openvpn`     | Домены раздельного DNS и домены поиска, переданные VPN-сервером |
 | `openconnect` | Домены раздельного DNS и домены поиска, переданные VPN-сервером |
 | `ikev2`       | Домены раздельного DNS, переданные VPN-сервером |
+| `sstp`        | Домены поиска, объявленные VPN-сервером |
 | `resolved`    | Домены раздельного DNS и домены поиска из каналов systemd-resolved |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ GeoIP устарел и будет удален в sing-box 1.12.0, см. раз
 | `openvpn`     | DNS-серверы, переданные VPN-сервером |
 | `openconnect` | DNS-серверы, переданные VPN-сервером |
 | `ikev2`       | DNS-серверы, переданные VPN-сервером |
+| `sstp`        | DNS-серверы, согласованные через SSTP |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ GeoIP устарел и будет удален в sing-box 1.12.0, см. раз
 | `openvpn`     | Домены поиска, переданные VPN-сервером |
 | `openconnect` | Домены поиска, переданные VPN-сервером |
 | `ikev2`       | Домены раздельного DNS, переданные VPN-сервером |
+| `sstp`        | Домены поиска, объявленные VPN-сервером |
 
 #### wifi_ssid
 

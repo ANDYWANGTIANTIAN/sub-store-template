@@ -4,6 +4,7 @@ title: قانون مسیریابی
 
 <Callout type="info" title="تغییرات در sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: قانون مسیریابی
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 تطبیق آدرس رابط پیش‌فرض.
 
+#### gateway_mac_address
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+تطبیق آدرس MAC دروازه پیش‌فرض.
+
 #### wifi_ssid
 
 تطبیق SSID شبکهٔ WiFi.
@@ -513,7 +523,9 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 | `masque-client` | تطبیق مسیرهای اعلام‌شده از سوی سرور |
 | `masque-server` | تطبیق آدرس‌های اختصاص‌یافته به کلاینت‌ها و مسیرهای اعلام‌شده از سوی کلاینت‌ها |
 | `ikev2-client` | تطبیق مسیرهای مذاکره‌شده و دامنه‌های split DNS |
+| `sstp-client`  | تطبیق مسیرهای مذاکره‌شده، آدرس‌های همتا و DNS، و دامنه‌های جست‌وجو |
 | `ikev2-server` | تطبیق آدرس‌های اختصاص‌یافته به کلاینت‌ها |
+| `sstp-server`  | تطبیق آدرس‌های اختصاص‌یافته به کلاینت‌ها |
 | `bridge`    | تطبیق همهٔ آدرس‌ها به‌جز آدرس‌های محلی دستگاه، فقط در [pre-match](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 | `openvpn`     | تطبیق سرورهای DNS ارسال‌شده توسط سرور VPN |
 | `openconnect` | تطبیق سرورهای DNS ارسال‌شده توسط سرور VPN |
 | `ikev2`       | تطبیق سرورهای DNS ارسال‌شده توسط سرور VPN |
+| `sstp`        | تطبیق سرورهای DNS مذاکره‌شده از طریق SSTP |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 | `openvpn`     | تطبیق دامنه‌های جست‌وجوی ارسال‌شده توسط سرور VPN |
 | `openconnect` | تطبیق دامنه‌های جست‌وجوی ارسال‌شده توسط سرور VPN |
 | `ikev2`       | تطبیق دامنه‌های split DNS ارسال‌شده توسط سرور VPN |
+| `sstp`        | تطبیق دامنه‌های جست‌وجوی اعلام‌شده توسط سرور VPN |
 
 #### source_mac_address
 

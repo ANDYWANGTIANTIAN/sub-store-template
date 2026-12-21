@@ -4,6 +4,7 @@ title: Κανόνας DNS
 
 <Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Κανόνας DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Tags των [εισερχόμενων συνδέσεων](/configuration/inbound
 
 Αντιστοίχιση διεύθυνσης της προεπιλεγμένης διεπαφής.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Αντιστοίχιση διεύθυνσης MAC της προεπιλεγμένης πύλης.
+
 #### source_mac_address
 
 <Callout type="info" title="Από το sing-box 1.14.0" />
@@ -588,6 +598,7 @@ Tags των [εισερχόμενων συνδέσεων](/configuration/inbound
 | `openvpn`     | Αντιστοιχίζει split DNS και τομείς αναζήτησης που προωθούνται από τον διακομιστή VPN |
 | `openconnect` | Αντιστοιχίζει split DNS και τομείς αναζήτησης που προωθούνται από τον διακομιστή VPN |
 | `ikev2`       | Αντιστοιχίζει τομείς split DNS που προωθούνται από τον διακομιστή VPN        |
+| `sstp`        | Αντιστοιχίζει τομείς αναζήτησης που ανακοινώνει ο διακομιστής VPN            |
 | `resolved`    | Αντιστοιχίζει split DNS και τομείς αναζήτησης από συνδέσμους του systemd-resolved |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Tags των [εισερχόμενων συνδέσεων](/configuration/inbound
 | `openvpn`     | Αντιστοιχίζει διακομιστές DNS που προωθούνται από τον διακομιστή VPN |
 | `openconnect` | Αντιστοιχίζει διακομιστές DNS που προωθούνται από τον διακομιστή VPN |
 | `ikev2`       | Αντιστοιχίζει διακομιστές DNS που προωθούνται από τον διακομιστή VPN |
+| `sstp`        | Αντιστοιχίζει διακομιστές DNS που διαπραγματεύονται μέσω SSTP |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Tags των [εισερχόμενων συνδέσεων](/configuration/inbound
 | `openvpn`     | Αντιστοιχίζει τομείς αναζήτησης που προωθούνται από τον διακομιστή VPN |
 | `openconnect` | Αντιστοιχίζει τομείς αναζήτησης που προωθούνται από τον διακομιστή VPN |
 | `ikev2`       | Αντιστοιχίζει τομείς split DNS που προωθούνται από τον διακομιστή VPN |
+| `sstp`        | Αντιστοιχίζει τομείς αναζήτησης που ανακοινώνει ο διακομιστής VPN |
 
 #### wifi_ssid
 

@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Promjene u verziji sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Struktura [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Polja za povezivanje
+
+  // Zastarjelo
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Dodatna zaglavlja koja se šalju u HTTP zahtjevima.
 
 #### stream_receive_window
 
-Prozor kontrole protoka.
+Početni prijemni prozor za svaki tok.
 
-Kada je omogućeno `quic`, postavlja početni prijemni prozor QUIC toka i zadano se koristi `6 MB`.
+#### connection_receive_window
 
-U suprotnom postavlja prijemni prozor HTTP/2 sesije, prijemni prozor toka postavlja se na polovicu te vrijednosti, a zadano se koristi `4 MB` na sustavu iOS te `128 MB` na ostalim platformama.
+Početni prijemni prozor koji dijele svi tokovi na vezi.
+
+Pri nadogradnji na sing-box 1.15.0 pogledajte [Migracija](/migration/#migrate-naive-receive-windows).
+
+#### connection_rotation_interval
+
+Nakon ovog intervala novi zahtjevi koriste novu HTTP/2 ili QUIC vezu.
+
+Zadano je `10m` na Androidu i `30m` na ostalim platformama.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algoritam kontrole zagušenja za QUIC.
 
 Zadano se koristi `cubic` (zadana postavka Chromiuma, na kojem se temelji NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Koristi se samo kada je omogućeno `quic`.
-
-</Callout>
-
-Početni prijemni prozor QUIC sesije.
-
-Zadano se koristi `15 MB`.
-
 #### tls
 
 **Obavezno**
@@ -136,3 +145,14 @@ Samopotpisani certifikati znatno mijenjaju ponašanje prometa, čime se poništa
 ### Polja za povezivanje [#dial-fields]
 
 Pojedinosti potražite u [Polja za povezivanje](/configuration/shared/dial/).
+
+### Zastarjela polja [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Zastarjelo u verziji sing-box 1.15.0">
+
+Ovo polje ostaje podržano do uklanjanja u verziji sing-box 1.17.0.
+Umjesto njega koristite [`connection_receive_window`](#connection_receive_window).
+
+</Callout>

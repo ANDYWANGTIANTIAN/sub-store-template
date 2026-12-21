@@ -4,6 +4,7 @@ title: روٹ اصول
 
 <Callout type="info" title="sing-box 1.15.0 میں تبدیلیاں">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: روٹ اصول
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Clash موڈ میچ کریں۔
 
 ڈیفالٹ انٹرفیس پتہ میچ کریں۔
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 سے" />
+
+ڈیفالٹ گیٹ وے کے MAC پتے سے میچ کریں۔
+
 #### wifi_ssid
 
 WiFi SSID میچ کریں۔
@@ -513,7 +523,9 @@ WiFi BSSID میچ کریں۔
 | `masque-client` | سرور کی جانب سے مشتہر کردہ روٹس میچ کریں |
 | `masque-server` | کلائنٹس کو تفویض کردہ پتے اور کلائنٹس کی جانب سے مشتہر کردہ روٹس میچ کریں |
 | `ikev2-client` | طے شدہ روٹس اور اسپلٹ DNS ڈومینز میچ کریں          |
+| `sstp-client`  | طے شدہ روٹس، پیئر اور DNS پتے، اور سرچ ڈومینز میچ کریں |
 | `ikev2-server` | کلائنٹس کو تفویض کردہ پتے میچ کریں                 |
+| `sstp-server`  | کلائنٹس کو تفویض کردہ پتے میچ کریں |
 | `bridge`       | مشین کے مقامی پتوں کے علاوہ تمام پتے میچ کریں، صرف [پری میچ](/configuration/shared/pre-match/) میں |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ WiFi BSSID میچ کریں۔
 | `openvpn`     | VPN سرور کے پُش کردہ DNS سرورز میچ کریں       |
 | `openconnect` | VPN سرور کے پُش کردہ DNS سرورز میچ کریں       |
 | `ikev2`       | VPN سرور کے پُش کردہ DNS سرورز میچ کریں       |
+| `sstp`        | SSTP پر طے شدہ DNS سرورز سے میچ کریں |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ WiFi BSSID میچ کریں۔
 | `openvpn`     | VPN سرور کے پُش کردہ سرچ ڈومینز میچ کریں         |
 | `openconnect` | VPN سرور کے پُش کردہ سرچ ڈومینز میچ کریں         |
 | `ikev2`       | VPN سرور کے پُش کردہ اسپلٹ DNS ڈومینز میچ کریں   |
+| `sstp`        | VPN سرور کی جانب سے مشتہر کردہ سرچ ڈومینز سے میچ کریں |
 
 #### source_mac_address
 

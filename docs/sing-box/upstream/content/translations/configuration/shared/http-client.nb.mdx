@@ -17,6 +17,7 @@ Hvis det er et objekt:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2-felt
@@ -61,6 +62,7 @@ Felt som ikke støttes:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2-felt
 * QUIC-felt
 * `tls.engine`
@@ -69,7 +71,7 @@ Felt som ikke støttes:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Ved `3` erstattes [HTTP2-felt](#http2-fields) av [QUIC-felt](#quic-fields).
 #### disable_version_fallback
 
 Deaktiver automatisk fallback til en lavere HTTP-versjon.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Etter dette intervallet bruker neste HTTP/2- eller HTTP/3-forespørsel en ny tilkobling.
+
+Deaktivert som standard.
 
 #### headers
 

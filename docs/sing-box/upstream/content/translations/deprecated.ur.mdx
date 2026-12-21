@@ -22,6 +22,19 @@ TUN `stack` اختیار فرسودہ ہو چکا ہے اور sing-box 1.17.0 م
 
 پرانا فارمیٹ sing-box 1.17.0 میں ہٹا دیا جائے گا۔
 
+#### پرانے TLS فریگمنٹیشن اختیارات [#legacy-tls-fragmentation-options]
+
+`fragment` اور `tls_fragment` کی بولین قدریں، نیز `record_fragment` اور `tls_record_fragment` اختیارات
+فرسودہ ہو چکے ہیں، [منتقلی](/migration/#migrate-tls-fragmentation-options) دیکھیں۔
+
+پرانے فارمیٹس sing-box 1.17.0 میں ہٹا دیے جائیں گے۔
+
+#### Naive `quic_session_receive_window` اختیار [#naive-quic_session_receive_window-option]
+
+[Naive آؤٹ باؤنڈ](/configuration/outbound/naive/#quic_session_receive_window) کا اختیار `quic_session_receive_window`
+فرسودہ ہو چکا ہے اور sing-box 1.17.0 میں ہٹا دیا جائے گا۔
+اس کے بجائے `connection_receive_window` استعمال کریں۔ [منتقلی](/migration/#migrate-naive-receive-windows) دیکھیں۔
+
 ## 1.14.10
 
 #### CCM اور OCM سروسز

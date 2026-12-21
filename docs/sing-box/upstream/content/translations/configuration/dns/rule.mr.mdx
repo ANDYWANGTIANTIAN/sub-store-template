@@ -4,6 +4,7 @@ title: DNS नियम
 
 <Callout type="info" title="sing-box 1.15.0 मधील बदल">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS नियम
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -543,6 +547,12 @@ Clash मोड जुळवा.
 
 डिफॉल्ट इंटरफेस ॲड्रेस जुळवा.
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+डिफॉल्ट गेटवेचा MAC ॲड्रेस जुळवा.
+
 #### source_mac_address
 
 <Callout type="info" title="sing-box 1.14.0 पासून" />
@@ -582,6 +592,7 @@ DHCP लीजमधून सोर्स डिव्हाइसचे हो
 | `openvpn`     | VPN सर्व्हरने पुश केलेले split DNS आणि सर्च डोमेन जुळवा |
 | `openconnect` | VPN सर्व्हरने पुश केलेले split DNS आणि सर्च डोमेन जुळवा |
 | `ikev2`       | VPN सर्व्हरने पुश केलेले split DNS डोमेन जुळवा |
+| `sstp`        | VPN सर्व्हरने जाहीर केलेले शोध डोमेन जुळवा |
 | `resolved`    | systemd-resolved लिंकमधील split DNS आणि सर्च डोमेन जुळवा |
 
 #### dns_server_address
@@ -599,6 +610,7 @@ DHCP लीजमधून सोर्स डिव्हाइसचे हो
 | `openvpn`     | VPN सर्व्हरने पुश केलेले DNS सर्व्हर जुळवा |
 | `openconnect` | VPN सर्व्हरने पुश केलेले DNS सर्व्हर जुळवा |
 | `ikev2`       | VPN सर्व्हरने पुश केलेले DNS सर्व्हर जुळवा |
+| `sstp`        | SSTP द्वारे ठरलेले DNS सर्व्हर जुळवा |
 
 #### dns_search_domain
 
@@ -615,6 +627,7 @@ DHCP लीजमधून सोर्स डिव्हाइसचे हो
 | `openvpn`     | VPN सर्व्हरने पुश केलेले सर्च डोमेन जुळवा |
 | `openconnect` | VPN सर्व्हरने पुश केलेले सर्च डोमेन जुळवा |
 | `ikev2`       | VPN सर्व्हरने पुश केलेले split DNS डोमेन जुळवा |
+| `sstp`        | VPN सर्व्हरने जाहीर केलेले शोध डोमेन जुळवा |
 
 #### wifi_ssid
 

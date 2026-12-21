@@ -1,0 +1,129 @@
+---
+title: שרת SSTP
+---
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+נקודת הקצה ‏`sstp-server` היא שרת [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## מבנה [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // שדות האזנה
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // שדות UDP NAT
+}
+```
+
+## שדות האזנה [#listen-fields]
+
+לפרטים ראו [שדות האזנה](/configuration/shared/listen/).
+
+‏`listen_port` הוא פורט ה־TCP של SSTP. ברירת המחדל היא `443`.
+
+## שדות [#fields]
+
+### tls
+
+**חובה**
+
+תצורת TLS, ראו [TLS](/configuration/shared/tls/#inbound).
+
+‏EAP-TLS ו־PEAP משתמשים באותה תעודת שרת כמו SSTP.
+
+### address
+
+**חובה**
+
+כתובות המנהרה עם אורכי הקידומות. השרת משתמש בכל כתובת שצוינה ומקצה ללקוחות כתובות מתוך שאר הכתובות בקידומת.
+
+### users
+
+שמות משתמש וסיסמאות לאימות PPP. כלל הניתוב [auth_user](/configuration/route/rule/#auth_user) יכול להשתמש בשם המשתמש שאומת.
+
+### users.address
+
+רשימת קידומות IP בתוך [address](#address) השמורות למשתמש.
+
+### auth_methods
+
+[שיטות אימות PPP](/configuration/endpoint/sstp-client/#auth_methods) לפי סדר העדיפות.
+
+כדי לדרוש אימות PPP, יש להגדיר את [users](#users) או את [eap_tls](#eap_tls).
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+תעודות CA מהימנות לאימות לקוח ב־EAP-TLS בתבנית PEM או נתיבים לקובצי PEM.
+
+חובה כאשר `eap_tls` מוגדר.
+
+### mppe
+
+בקשת הצפנה מנקודה לנקודה של Microsoft ‏(MPPE) במהלך המשא ומתן של PPP.
+
+### advertise_routes
+
+רשימת קידומות IP לפרסום ללקוחות באמצעות נתיבים סטטיים ללא מחלקות של DHCPv4 והודעות נתב IPv6.
+
+### dns
+
+כתובות שרתי DNS לפרסום ללקוחות.
+
+### search_domains
+
+תחומי חיפוש DNS לפרסום ללקוחות.
+
+### wins
+
+כתובות IPv4 של שרתי Windows Internet Name Service ‏(WINS) לפרסום ללקוחות.
+
+### system
+
+שימוש בממשק מערכת.
+
+נדרשות הרשאות מיוחדות.
+
+### name
+
+שם ממשק מותאם אישית עבור ממשק המערכת.
+
+### mtu
+
+הגודל המרבי של מטען ה־PPP בבתים.
+
+## שדות UDP NAT [#udp-nat-fields]
+
+לפרטים ראו [שדות UDP NAT](/configuration/shared/udp-nat/).

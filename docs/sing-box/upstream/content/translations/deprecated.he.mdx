@@ -22,6 +22,19 @@ title: רשימת תכונות שהוצאו משימוש
 
 הפורמט הישן יוסר ב-sing-box 1.17.0.
 
+#### אפשרויות פיצול TLS מדור קודם [#legacy-tls-fragmentation-options]
+
+ערכים בוליאניים של `fragment` ו-`tls_fragment`, וכן האפשרויות `record_fragment` ו-`tls_record_fragment`,
+הוצאו משימוש; ראו [הגירה](/migration/#migrate-tls-fragmentation-options).
+
+הפורמטים הישנים יוסרו ב-sing-box 1.17.0.
+
+#### האפשרות `quic_session_receive_window` של Naive [#naive-quic_session_receive_window-option]
+
+האפשרות `quic_session_receive_window` של [Naive Outbound](/configuration/outbound/naive/#quic_session_receive_window)
+הוצאה משימוש ותוסר ב-sing-box 1.17.0.
+השתמשו ב-`connection_receive_window` במקומה. ראו [הגירה](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### שירותי CCM ו-OCM

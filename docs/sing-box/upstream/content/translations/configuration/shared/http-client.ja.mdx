@@ -17,6 +17,7 @@ title: HTTPクライアント
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2フィールド
@@ -61,6 +62,7 @@ title: HTTPクライアント
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2フィールド
 * QUICフィールド
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTPクライアント
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTPバージョン。
 #### disable_version_fallback
 
 下位のHTTPバージョンへの自動フォールバックを無効にします。
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+この間隔が経過すると、次のHTTP/2またはHTTP/3リクエストには新しい接続が使用されます。
+
+デフォルトでは無効です。
 
 #### headers
 

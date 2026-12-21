@@ -2,6 +2,88 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.4
+
+* Menambah [penggiliran sambungan](/configuration/shared/http-client/#connection_rotation_interval) untuk klien HTTP/2 dan HTTP/3 **1**
+* Menyatukan tetapan tetingkap terima HTTP/2 dan QUIC untuk outbound NaiveProxy **2**
+* Menambah pengesanan protokol WireGuard dan Tailscale
+* Menambah `route_only` pada tindakan peraturan `resolve` **3**
+* Pembaikan dan penambahbaikan
+
+**1**:
+
+Bagi [outbound NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval), nilai lalai `connection_rotation_interval` ialah `10m` pada Android dan `30m` pada platform lain.
+
+**2**:
+
+Bagi HTTP/2, `stream_receive_window` kini terpakai pada setiap strim secara berasingan. Gunakan `connection_receive_window` untuk tetingkap sambungan.
+
+`quic_session_receive_window` telah ditamatkan dan akan dialih keluar dalam sing-box 1.17.0. Lihat [Migrasi](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) membolehkan sing-box menghala mengikut alamat IP sambil memajukan domain destinasi kepada proksi yang menyokongnya.
+
+#### 1.15.0-beta.3
+
+* Pembaikan dan penambahbaikan
+
+#### 1.15.0-beta.2
+
+* Memperkenalkan klien Windows asli kami yang baharu **1**
+* Menambah sokongan untuk klien dan pelayan SSTP **2**
+* Menambah sokongan kumpulan alamat per pengguna untuk pelayan VPN **3**
+* Menambah item peraturan `gateway_mac_address` **4**
+* Menambah kaedah fragmentasi TLS `disorder` **5**
+* Menyokong awalan CIDR dalam alamat ikatan **6**
+* Pembaikan dan penambahbaikan
+
+**1**:
+
+[Klien Windows](/clients/desktop/) asli kami yang baharu dibangunkan dalam [repositori](https://github.com/SagerNet/sing-box-for-windows) tersendiri dan diedarkan bersama sing-box melalui [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Lihat [Klien SSTP](/configuration/endpoint/sstp-client/), [Pelayan SSTP](/configuration/endpoint/sstp-server/) dan [Pelayan DNS SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` menempah awalan IP dalam kumpulan alamat pelayan untuk pengguna individu.
+
+Lihat [Pelayan OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Pelayan IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Pelayan MASQUE](/configuration/endpoint/masque-server/#usersaddress) dan [Pelayan SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Lihat [Peraturan Penghalaan](/configuration/route/rule/#gateway_mac_address) dan [Peraturan DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` memecahkan jabat tangan TLS kepada beberapa segmen TCP yang dihantar secara tidak tertib.
+
+[`fragment`](/configuration/shared/tls/#fragment) dan [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) kini menerima `segment`, `disorder` atau `record`.
+
+Nilai boolean untuk `fragment` dan `tls_fragment`, serta `record_fragment` dan `tls_record_fragment`, telah ditamatkan dan akan dialih keluar dalam sing-box 1.17.0. Lihat [Migrasi](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) dan [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) kini menerima awalan CIDR untuk memilih alamat setempat yang sepadan.
+
+#### 1.14.10
+
+* Mengalih keluar perkhidmatan CCM dan OCM **1**
+* Menghentikan binaan 32-bit bagi klien desktop **2**
+* Pembaikan dan penambahbaikan
+
+**1**:
+
+Penggunaan ini tidak mempunyai nilai; gunakan ADE sebagai ganti. Kedua-dua perkhidmatan sudah lama tidak dapat berfungsi dengan baik dan membawa risiko.
+
+Lihat [Senarai Ciri Ditamatkan](/deprecated/#perkhidmatan-ccm-dan-ocm).
+
+**2**:
+
+Binaan klien desktop untuk Windows x86 dan Linux armv7l tidak lagi disediakan kerana Electron telah menghentikan sokongan untuk kedua-dua platform tersebut.
+
 #### 1.15.0-beta.1
 
 * Menambah sokongan untuk klien dan pelayan IKEv2 **1**
@@ -1055,9 +1137,9 @@ Binari untuk macOS lama (dengan akhiran `-legacy-macos-10.13`) kini menyokong ma
 
 Lihat [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Pembaikan dan penambahbaikan
+* Mengguna pakai pembaikan pada versi terdahulu
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Ini ialah kemas kini pangkalan kod Chromium yang diselenggarakan oleh Project S 
 
 * Pembaikan dan penambahbaikan
 
-#### 1.12.14
+#### 1.12.24
 
 * Mengguna pakai pembaikan pada versi terdahulu
 

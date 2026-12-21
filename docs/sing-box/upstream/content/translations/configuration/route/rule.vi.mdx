@@ -4,6 +4,7 @@ title: Quy tắc định tuyến
 
 <Callout type="info" title="Thay đổi trong sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Quy tắc định tuyến
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Chỉ hỗ trợ trên Linux, Windows và macOS.
 
 Khớp địa chỉ giao diện mặc định.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Khớp địa chỉ MAC của cổng mặc định.
+
 #### wifi_ssid
 
 Khớp WiFi SSID.
@@ -513,7 +523,9 @@ Khớp các tuyến ưu tiên của những outbound được chỉ định.
 | `masque-client` | Khớp các tuyến do máy chủ quảng bá |
 | `masque-server` | Khớp địa chỉ được cấp cho ứng dụng khách và các tuyến do ứng dụng khách quảng bá |
 | `ikev2-client` | Khớp các tuyến đã thương lượng và tên miền split DNS                                                  |
+| `sstp-client`  | Khớp các tuyến đã thương lượng, địa chỉ peer và địa chỉ DNS, và tên miền tìm kiếm |
 | `ikev2-server` | Khớp địa chỉ được cấp cho ứng dụng khách                                                              |
+| `sstp-server`  | Khớp địa chỉ được cấp cho ứng dụng khách |
 | `bridge`       | Khớp mọi địa chỉ ngoại trừ địa chỉ cục bộ của máy, chỉ trong [khớp trước](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Khớp địa chỉ máy chủ của các máy chủ DNS được chỉ định.
 | `openvpn`     | Khớp máy chủ DNS được máy chủ VPN đẩy xuống       |
 | `openconnect` | Khớp máy chủ DNS được máy chủ VPN đẩy xuống       |
 | `ikev2`       | Khớp máy chủ DNS được máy chủ VPN đẩy xuống       |
+| `sstp`        | Khớp máy chủ DNS được thương lượng qua SSTP       |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Khớp các tên miền tìm kiếm của những máy chủ DNS được chỉ 
 | `openvpn`     | Khớp tên miền tìm kiếm được máy chủ VPN đẩy xuống       |
 | `openconnect` | Khớp tên miền tìm kiếm được máy chủ VPN đẩy xuống       |
 | `ikev2`       | Khớp tên miền split DNS được máy chủ VPN đẩy xuống      |
+| `sstp`        | Khớp tên miền tìm kiếm được máy chủ VPN quảng bá      |
 
 #### source_mac_address
 

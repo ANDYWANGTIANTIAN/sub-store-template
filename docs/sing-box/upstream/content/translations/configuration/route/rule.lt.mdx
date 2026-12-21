@@ -4,6 +4,7 @@ title: Maršrutizavimo taisyklė
 
 <Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Maršrutizavimo taisyklė
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Palaikoma tik Linux, Windows ir macOS sistemose.
 
 Atitikti numatytosios sąsajos adresą.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Atitikti numatytojo tinklų sietuvo MAC adresą.
+
 #### wifi_ssid
 
 Atitikti Wi-Fi SSID.
@@ -513,7 +523,9 @@ Atitikti nurodytų išeinančiųjų ryšių pageidaujamus maršrutus.
 | `masque-client` | Atitinka serverio skelbiamus maršrutus |
 | `masque-server` | Atitinka klientams priskirtus adresus ir klientų skelbiamus maršrutus |
 | `ikev2-client` | Atitinka suderintus maršrutus ir padalyto DNS domenus                                              |
+| `sstp-client`  | Atitinka suderintus maršrutus, partnerio ir DNS adresus bei paieškos domenus                       |
 | `ikev2-server` | Atitinka klientams priskirtus adresus                                                              |
+| `sstp-server`  | Atitinka klientams priskirtus adresus                                                              |
 | `bridge`       | Atitinka visus adresus, išskyrus vietinius kompiuterio adresus, tik [išankstiniame atitikime](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Atitikti nurodytų DNS serverių serverio adresus.
 | `openvpn`     | Atitinka VPN serverio atsiųstus DNS serverius                 |
 | `openconnect` | Atitinka VPN serverio atsiųstus DNS serverius                 |
 | `ikev2`       | Atitinka VPN serverio atsiųstus DNS serverius                 |
+| `sstp`        | Atitinka per SSTP suderintus DNS serverius                    |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Atitikti nurodytų DNS serverių paieškos domenus.
 | `openvpn`     | Atitinka VPN serverio atsiųstus paieškos domenus                |
 | `openconnect` | Atitinka VPN serverio atsiųstus paieškos domenus                |
 | `ikev2`       | Atitinka VPN serverio atsiųstus padalyto DNS domenus            |
+| `sstp`        | Atitinka VPN serverio skelbiamus paieškos domenus               |
 
 #### source_mac_address
 

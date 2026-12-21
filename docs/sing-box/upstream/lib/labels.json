@@ -33,7 +33,17 @@
     "The universal proxy platform.": "The universal proxy platform.",
     "License": "License",
     "Home": "Home",
-    "Package Manager": "Package Manager"
+    "Package Manager": "Package Manager",
+    "Client only": "Client only",
+    "Server only": "Server only",
+    "Required": "Required",
+    "Added": "Added",
+    "Changed": "Changed",
+    "Deprecated": "Deprecated",
+    "Removed": "Removed",
+    "Stable": "Stable",
+    "Pre-release": "Pre-release",
+    "Find version": "Find version"
   },
   "ar": {
     "Installation": "التثبيت",
@@ -69,7 +79,17 @@
     "The universal proxy platform.": "منصة الوكيل الشاملة.",
     "License": "الترخيص",
     "Home": "الرئيسية",
-    "Package Manager": "مدير الحزم"
+    "Package Manager": "مدير الحزم",
+    "Client only": "عميل فقط",
+    "Server only": "خادم فقط",
+    "Required": "مطلوب",
+    "Added": "مُضاف",
+    "Changed": "مُعدَّل",
+    "Deprecated": "مُهمَل",
+    "Removed": "مُزال",
+    "Stable": "مستقر",
+    "Pre-release": "ما قبل الإصدار",
+    "Find version": "البحث عن إصدار"
   },
   "bg": {
     "Installation": "Инсталиране",
@@ -105,7 +125,17 @@
     "The universal proxy platform.": "Универсалната прокси платформа.",
     "License": "Лиценз",
     "Home": "Начало",
-    "Package Manager": "Мениджър на пакети"
+    "Package Manager": "Мениджър на пакети",
+    "Client only": "Само за клиент",
+    "Server only": "Само за сървър",
+    "Required": "Задължително",
+    "Added": "Добавено",
+    "Changed": "Променено",
+    "Deprecated": "Остаряло",
+    "Removed": "Премахнато",
+    "Stable": "Стабилна",
+    "Pre-release": "Предварителна версия",
+    "Find version": "Търсене на версия"
   },
   "bn": {
     "Installation": "ইনস্টলেশন",
@@ -141,7 +171,17 @@
     "The universal proxy platform.": "সর্বজনীন প্রক্সি প্ল্যাটফর্ম।",
     "License": "লাইসেন্স",
     "Home": "হোম",
-    "Package Manager": "প্যাকেজ ম্যানেজার"
+    "Package Manager": "প্যাকেজ ম্যানেজার",
+    "Client only": "শুধুমাত্র ক্লায়েন্ট",
+    "Server only": "শুধুমাত্র সার্ভার",
+    "Required": "আবশ্যক",
+    "Added": "যোগ করা হয়েছে",
+    "Changed": "পরিবর্তিত",
+    "Deprecated": "অবচিত",
+    "Removed": "সরানো হয়েছে",
+    "Stable": "স্থিতিশীল",
+    "Pre-release": "প্রি-রিলিজ",
+    "Find version": "সংস্করণ খুঁজুন"
   },
   "ca": {
     "Installation": "Instal·lació",
@@ -177,7 +217,17 @@
     "The universal proxy platform.": "La plataforma de servidor intermediari universal.",
     "License": "Llicència",
     "Home": "Inici",
-    "Package Manager": "Gestor de paquets"
+    "Package Manager": "Gestor de paquets",
+    "Client only": "Només client",
+    "Server only": "Només servidor",
+    "Required": "Obligatori",
+    "Added": "Afegit",
+    "Changed": "Modificat",
+    "Deprecated": "Obsolet",
+    "Removed": "Eliminat",
+    "Stable": "Estable",
+    "Pre-release": "Versió preliminar",
+    "Find version": "Cerca una versió"
   },
   "cs": {
     "Installation": "Instalace",
@@ -213,7 +263,17 @@
     "The universal proxy platform.": "Univerzální proxy platforma.",
     "License": "Licence",
     "Home": "Domů",
-    "Package Manager": "Správce balíčků"
+    "Package Manager": "Správce balíčků",
+    "Client only": "Pouze klient",
+    "Server only": "Pouze server",
+    "Required": "Povinné",
+    "Added": "Přidáno",
+    "Changed": "Změněno",
+    "Deprecated": "Zastaralé",
+    "Removed": "Odstraněno",
+    "Stable": "Stabilní",
+    "Pre-release": "Předběžná verze",
+    "Find version": "Najít verzi"
   },
   "da": {
     "Installation": "Installation",
@@ -249,7 +309,17 @@
     "The universal proxy platform.": "Den universelle proxyplatform.",
     "License": "Licens",
     "Home": "Hjem",
-    "Package Manager": "Pakkehåndtering"
+    "Package Manager": "Pakkehåndtering",
+    "Client only": "Kun klient",
+    "Server only": "Kun server",
+    "Required": "Påkrævet",
+    "Added": "Tilføjet",
+    "Changed": "Ændret",
+    "Deprecated": "Forældet",
+    "Removed": "Fjernet",
+    "Stable": "Stabil",
+    "Pre-release": "Forhåndsversion",
+    "Find version": "Find version"
   },
   "de": {
     "Installation": "Installation",
@@ -285,7 +355,17 @@
     "The universal proxy platform.": "Die universelle Proxy-Plattform.",
     "License": "Lizenz",
     "Home": "Startseite",
-    "Package Manager": "Paketmanager"
+    "Package Manager": "Paketmanager",
+    "Client only": "Nur Client",
+    "Server only": "Nur Server",
+    "Required": "Erforderlich",
+    "Added": "Hinzugefügt",
+    "Changed": "Geändert",
+    "Deprecated": "Veraltet",
+    "Removed": "Entfernt",
+    "Stable": "Stabil",
+    "Pre-release": "Vorabversion",
+    "Find version": "Version suchen"
   },
   "el": {
     "Installation": "Εγκατάσταση",
@@ -321,7 +401,17 @@
     "The universal proxy platform.": "Η καθολική πλατφόρμα μεσολάβησης.",
     "License": "Άδεια χρήσης",
     "Home": "Αρχική",
-    "Package Manager": "Διαχείριση πακέτων"
+    "Package Manager": "Διαχείριση πακέτων",
+    "Client only": "Μόνο για πρόγραμμα-πελάτη",
+    "Server only": "Μόνο για διακομιστή",
+    "Required": "Υποχρεωτικό",
+    "Added": "Προστέθηκε",
+    "Changed": "Άλλαξε",
+    "Deprecated": "Καταργείται",
+    "Removed": "Αφαιρέθηκε",
+    "Stable": "Σταθερή",
+    "Pre-release": "Προέκδοση",
+    "Find version": "Εύρεση έκδοσης"
   },
   "es": {
     "Installation": "Instalación",
@@ -357,7 +447,17 @@
     "The universal proxy platform.": "La plataforma de proxy universal.",
     "License": "Licencia",
     "Home": "Inicio",
-    "Package Manager": "Gestor de paquetes"
+    "Package Manager": "Gestor de paquetes",
+    "Client only": "Solo cliente",
+    "Server only": "Solo servidor",
+    "Required": "Obligatorio",
+    "Added": "Añadido",
+    "Changed": "Modificado",
+    "Deprecated": "Obsoleto",
+    "Removed": "Eliminado",
+    "Stable": "Estable",
+    "Pre-release": "Versión preliminar",
+    "Find version": "Buscar versión"
   },
   "es-419": {
     "Installation": "Instalación",
@@ -393,7 +493,17 @@
     "The universal proxy platform.": "La plataforma de proxy universal.",
     "License": "Licencia",
     "Home": "Inicio",
-    "Package Manager": "Administrador de paquetes"
+    "Package Manager": "Administrador de paquetes",
+    "Client only": "Solo cliente",
+    "Server only": "Solo servidor",
+    "Required": "Obligatorio",
+    "Added": "Agregado",
+    "Changed": "Modificado",
+    "Deprecated": "Obsoleto",
+    "Removed": "Eliminado",
+    "Stable": "Estable",
+    "Pre-release": "Versión preliminar",
+    "Find version": "Buscar versión"
   },
   "fa": {
     "Installation": "نصب",
@@ -429,7 +539,17 @@
     "The universal proxy platform.": "پلتفرم پروکسی همه‌کاره.",
     "License": "مجوز",
     "Home": "خانه",
-    "Package Manager": "مدیر بسته"
+    "Package Manager": "مدیر بسته",
+    "Client only": "فقط کلاینت",
+    "Server only": "فقط سرور",
+    "Required": "الزامی",
+    "Added": "افزوده‌شده",
+    "Changed": "تغییریافته",
+    "Deprecated": "منسوخ",
+    "Removed": "حذف‌شده",
+    "Stable": "پایدار",
+    "Pre-release": "پیش‌انتشار",
+    "Find version": "یافتن نسخه"
   },
   "fi": {
     "Installation": "Asennus",
@@ -465,7 +585,17 @@
     "The universal proxy platform.": "Universaali välityspalvelinalusta.",
     "License": "Lisenssi",
     "Home": "Etusivu",
-    "Package Manager": "Paketinhallinta"
+    "Package Manager": "Paketinhallinta",
+    "Client only": "Vain asiakas",
+    "Server only": "Vain palvelin",
+    "Required": "Pakollinen",
+    "Added": "Lisätty",
+    "Changed": "Muutettu",
+    "Deprecated": "Vanhentunut",
+    "Removed": "Poistettu",
+    "Stable": "Vakaa",
+    "Pre-release": "Esijulkaisu",
+    "Find version": "Etsi versio"
   },
   "fr": {
     "Installation": "Installation",
@@ -501,7 +631,17 @@
     "The universal proxy platform.": "La plateforme proxy universelle.",
     "License": "Licence",
     "Home": "Accueil",
-    "Package Manager": "Gestionnaire de paquets"
+    "Package Manager": "Gestionnaire de paquets",
+    "Client only": "Client uniquement",
+    "Server only": "Serveur uniquement",
+    "Required": "Obligatoire",
+    "Added": "Ajouté",
+    "Changed": "Modifié",
+    "Deprecated": "Obsolète",
+    "Removed": "Supprimé",
+    "Stable": "Stable",
+    "Pre-release": "Préversion",
+    "Find version": "Rechercher une version"
   },
   "fr-CA": {
     "Installation": "Installation",
@@ -537,7 +677,17 @@
     "The universal proxy platform.": "La plateforme proxy universelle.",
     "License": "Licence",
     "Home": "Accueil",
-    "Package Manager": "Gestionnaire de paquets"
+    "Package Manager": "Gestionnaire de paquets",
+    "Client only": "Client uniquement",
+    "Server only": "Serveur uniquement",
+    "Required": "Obligatoire",
+    "Added": "Ajouté",
+    "Changed": "Modifié",
+    "Deprecated": "Obsolète",
+    "Removed": "Supprimé",
+    "Stable": "Stable",
+    "Pre-release": "Préversion",
+    "Find version": "Rechercher une version"
   },
   "gu": {
     "Installation": "ઇન્સ્ટોલેશન",
@@ -573,7 +723,17 @@
     "The universal proxy platform.": "સાર્વત્રિક પ્રોક્સી પ્લેટફોર્મ.",
     "License": "લાઇસન્સ",
     "Home": "હોમ",
-    "Package Manager": "પેકેજ મેનેજર"
+    "Package Manager": "પેકેજ મેનેજર",
+    "Client only": "ફક્ત ક્લાયન્ટ",
+    "Server only": "માત્ર સર્વર માટે",
+    "Required": "આવશ્યક",
+    "Added": "ઉમેરાયું",
+    "Changed": "બદલાયું",
+    "Deprecated": "અપ્રચલિત",
+    "Removed": "દૂર કરાયું",
+    "Stable": "સ્થિર",
+    "Pre-release": "પ્રી-રિલીઝ",
+    "Find version": "વર્ઝન શોધો"
   },
   "he": {
     "Installation": "התקנה",
@@ -609,7 +769,17 @@
     "The universal proxy platform.": "פלטפורמת הפרוקסי האוניברסלית.",
     "License": "רישיון",
     "Home": "בית",
-    "Package Manager": "מנהל חבילות"
+    "Package Manager": "מנהל חבילות",
+    "Client only": "לקוח בלבד",
+    "Server only": "שרת בלבד",
+    "Required": "חובה",
+    "Added": "נוסף",
+    "Changed": "שונה",
+    "Deprecated": "הוצא משימוש",
+    "Removed": "הוסר",
+    "Stable": "יציבה",
+    "Pre-release": "גרסה מוקדמת",
+    "Find version": "חיפוש גרסה"
   },
   "hi": {
     "Installation": "इंस्टॉलेशन",
@@ -645,7 +815,17 @@
     "The universal proxy platform.": "यूनिवर्सल प्रॉक्सी प्लैटफ़ॉर्म।",
     "License": "लाइसेंस",
     "Home": "होम",
-    "Package Manager": "पैकेज मैनेजर"
+    "Package Manager": "पैकेज मैनेजर",
+    "Client only": "केवल क्लाइंट",
+    "Server only": "केवल सर्वर",
+    "Required": "ज़रूरी",
+    "Added": "जोड़ा गया",
+    "Changed": "बदला गया",
+    "Deprecated": "अप्रचलित",
+    "Removed": "हटाया गया",
+    "Stable": "स्थिर",
+    "Pre-release": "प्री-रिलीज़",
+    "Find version": "वर्शन खोजें"
   },
   "hr": {
     "Installation": "Instalacija",
@@ -681,7 +861,17 @@
     "The universal proxy platform.": "Univerzalna proxy platforma.",
     "License": "Licenca",
     "Home": "Početna",
-    "Package Manager": "Upravitelj paketa"
+    "Package Manager": "Upravitelj paketa",
+    "Client only": "Samo klijent",
+    "Server only": "Samo poslužitelj",
+    "Required": "Obavezno",
+    "Added": "Dodano",
+    "Changed": "Promijenjeno",
+    "Deprecated": "Zastarjelo",
+    "Removed": "Uklonjeno",
+    "Stable": "Stabilna",
+    "Pre-release": "Predizdanje",
+    "Find version": "Pronađi verziju"
   },
   "hu": {
     "Installation": "Telepítés",
@@ -717,7 +907,17 @@
     "The universal proxy platform.": "Az univerzális proxyplatform.",
     "License": "Licenc",
     "Home": "Kezdőlap",
-    "Package Manager": "Csomagkezelő"
+    "Package Manager": "Csomagkezelő",
+    "Client only": "Csak kliens",
+    "Server only": "Csak szerver",
+    "Required": "Kötelező",
+    "Added": "Hozzáadva",
+    "Changed": "Módosítva",
+    "Deprecated": "Elavult",
+    "Removed": "Eltávolítva",
+    "Stable": "Stabil",
+    "Pre-release": "Előzetes verzió",
+    "Find version": "Verzió keresése"
   },
   "id": {
     "Installation": "Instalasi",
@@ -753,7 +953,17 @@
     "The universal proxy platform.": "Platform proxy universal.",
     "License": "Lisensi",
     "Home": "Beranda",
-    "Package Manager": "Manajer Paket"
+    "Package Manager": "Manajer Paket",
+    "Client only": "Khusus klien",
+    "Server only": "Khusus server",
+    "Required": "Wajib",
+    "Added": "Ditambahkan",
+    "Changed": "Diubah",
+    "Deprecated": "Usang",
+    "Removed": "Dihapus",
+    "Stable": "Stabil",
+    "Pre-release": "Prarilis",
+    "Find version": "Cari versi"
   },
   "it": {
     "Installation": "Installazione",
@@ -789,7 +999,17 @@
     "The universal proxy platform.": "La piattaforma proxy universale.",
     "License": "Licenza",
     "Home": "Home",
-    "Package Manager": "Gestore di pacchetti"
+    "Package Manager": "Gestore di pacchetti",
+    "Client only": "Solo client",
+    "Server only": "Solo server",
+    "Required": "Obbligatorio",
+    "Added": "Aggiunto",
+    "Changed": "Modificato",
+    "Deprecated": "Deprecato",
+    "Removed": "Rimosso",
+    "Stable": "Stabile",
+    "Pre-release": "Versione preliminare",
+    "Find version": "Cerca versione"
   },
   "ja": {
     "Installation": "インストール",
@@ -825,7 +1045,17 @@
     "The universal proxy platform.": "ユニバーサルなプロキシプラットフォーム。",
     "License": "ライセンス",
     "Home": "ホーム",
-    "Package Manager": "パッケージマネージャ"
+    "Package Manager": "パッケージマネージャ",
+    "Client only": "クライアントのみ",
+    "Server only": "サーバのみ",
+    "Required": "必須",
+    "Added": "追加",
+    "Changed": "変更",
+    "Deprecated": "非推奨",
+    "Removed": "削除",
+    "Stable": "安定版",
+    "Pre-release": "プレリリース",
+    "Find version": "バージョンを検索"
   },
   "kk": {
     "Installation": "Орнату",
@@ -861,7 +1091,17 @@
     "The universal proxy platform.": "Әмбебап прокси платформасы.",
     "License": "Лицензия",
     "Home": "Басты бет",
-    "Package Manager": "Пакет менеджері"
+    "Package Manager": "Пакет менеджері",
+    "Client only": "Тек клиент",
+    "Server only": "Тек сервер",
+    "Required": "Міндетті",
+    "Added": "Қосылды",
+    "Changed": "Өзгертілді",
+    "Deprecated": "Ескірген",
+    "Removed": "Жойылды",
+    "Stable": "Тұрақты",
+    "Pre-release": "Алдын ала шығарылым",
+    "Find version": "Нұсқаны табу"
   },
   "kn": {
     "Installation": "ಇನ್‌ಸ್ಟಾಲೇಶನ್",
@@ -897,7 +1137,17 @@
     "The universal proxy platform.": "ಸಾರ್ವತ್ರಿಕ ಪ್ರಾಕ್ಸಿ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್.",
     "License": "ಪರವಾನಗಿ",
     "Home": "ಮುಖಪುಟ",
-    "Package Manager": "ಪ್ಯಾಕೇಜ್ ಮ್ಯಾನೇಜರ್"
+    "Package Manager": "ಪ್ಯಾಕೇಜ್ ಮ್ಯಾನೇಜರ್",
+    "Client only": "ಕ್ಲೈಂಟ್ ಮಾತ್ರ",
+    "Server only": "ಸರ್ವರ್ ಮಾತ್ರ",
+    "Required": "ಅಗತ್ಯವಿದೆ",
+    "Added": "ಸೇರಿಸಲಾಗಿದೆ",
+    "Changed": "ಬದಲಾಯಿಸಲಾಗಿದೆ",
+    "Deprecated": "ಅಪ್ರಚಲಿತ",
+    "Removed": "ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+    "Stable": "ಸ್ಥಿರ",
+    "Pre-release": "ಪ್ರೀ-ರಿಲೀಸ್",
+    "Find version": "ಆವೃತ್ತಿ ಹುಡುಕಿ"
   },
   "ko": {
     "Installation": "설치",
@@ -933,7 +1183,17 @@
     "The universal proxy platform.": "범용 프록시 플랫폼.",
     "License": "라이선스",
     "Home": "홈",
-    "Package Manager": "패키지 관리자"
+    "Package Manager": "패키지 관리자",
+    "Client only": "클라이언트 전용",
+    "Server only": "서버 전용",
+    "Required": "필수",
+    "Added": "추가됨",
+    "Changed": "변경됨",
+    "Deprecated": "지원 중단",
+    "Removed": "제거됨",
+    "Stable": "안정 버전",
+    "Pre-release": "사전 출시 버전",
+    "Find version": "버전 찾기"
   },
   "lt": {
     "Installation": "Diegimas",
@@ -969,7 +1229,17 @@
     "The universal proxy platform.": "Universali tarpinio serverio platforma.",
     "License": "Licencija",
     "Home": "Pradžia",
-    "Package Manager": "Paketų tvarkytuvė"
+    "Package Manager": "Paketų tvarkytuvė",
+    "Client only": "Tik klientas",
+    "Server only": "Tik serveris",
+    "Required": "Privaloma",
+    "Added": "Pridėta",
+    "Changed": "Pakeista",
+    "Deprecated": "Pasenusi",
+    "Removed": "Pašalinta",
+    "Stable": "Stabili",
+    "Pre-release": "Išankstinė versija",
+    "Find version": "Rasti versiją"
   },
   "ml": {
     "Installation": "ഇൻസ്റ്റാളേഷൻ",
@@ -1005,7 +1275,17 @@
     "The universal proxy platform.": "സാർവത്രിക പ്രോക്സി പ്ലാറ്റ്‌ഫോം.",
     "License": "ലൈസൻസ്",
     "Home": "ഹോം",
-    "Package Manager": "പാക്കേജ് മാനേജർ"
+    "Package Manager": "പാക്കേജ് മാനേജർ",
+    "Client only": "ക്ലയന്റ് മാത്രം",
+    "Server only": "സെർവർ മാത്രം",
+    "Required": "ആവശ്യമാണ്",
+    "Added": "ചേർത്തു",
+    "Changed": "മാറ്റി",
+    "Deprecated": "ഒഴിവാക്കുന്നു",
+    "Removed": "നീക്കം ചെയ്തു",
+    "Stable": "സ്ഥിരതയുള്ളത്",
+    "Pre-release": "പ്രീ-റിലീസ്",
+    "Find version": "പതിപ്പ് കണ്ടെത്തുക"
   },
   "mr": {
     "Installation": "इंस्टॉलेशन",
@@ -1041,7 +1321,17 @@
     "The universal proxy platform.": "युनिव्हर्सल प्रॉक्सी प्लॅटफॉर्म.",
     "License": "परवाना",
     "Home": "होम",
-    "Package Manager": "पॅकेज मॅनेजर"
+    "Package Manager": "पॅकेज मॅनेजर",
+    "Client only": "फक्त क्लायंट",
+    "Server only": "फक्त सर्व्हर",
+    "Required": "आवश्यक",
+    "Added": "जोडले",
+    "Changed": "बदलले",
+    "Deprecated": "कालबाह्य",
+    "Removed": "काढले",
+    "Stable": "स्थिर",
+    "Pre-release": "प्री-रिलीझ",
+    "Find version": "आवृत्ती शोधा"
   },
   "ms": {
     "Installation": "Pemasangan",
@@ -1077,7 +1367,17 @@
     "The universal proxy platform.": "Platform proksi universal.",
     "License": "Lesen",
     "Home": "Laman Utama",
-    "Package Manager": "Pengurus Pakej"
+    "Package Manager": "Pengurus Pakej",
+    "Client only": "Klien sahaja",
+    "Server only": "Pelayan sahaja",
+    "Required": "Wajib",
+    "Added": "Ditambah",
+    "Changed": "Diubah",
+    "Deprecated": "Lapuk",
+    "Removed": "Dibuang",
+    "Stable": "Stabil",
+    "Pre-release": "Pra-keluaran",
+    "Find version": "Cari versi"
   },
   "nb": {
     "Installation": "Installasjon",
@@ -1113,7 +1413,17 @@
     "The universal proxy platform.": "Den universelle proxyplattformen.",
     "License": "Lisens",
     "Home": "Hjem",
-    "Package Manager": "Pakkebehandler"
+    "Package Manager": "Pakkebehandler",
+    "Client only": "Kun klient",
+    "Server only": "Kun server",
+    "Required": "Påkrevd",
+    "Added": "Lagt til",
+    "Changed": "Endret",
+    "Deprecated": "Foreldet",
+    "Removed": "Fjernet",
+    "Stable": "Stabil",
+    "Pre-release": "Forhåndsversjon",
+    "Find version": "Finn versjon"
   },
   "nl": {
     "Installation": "Installatie",
@@ -1149,7 +1459,17 @@
     "The universal proxy platform.": "Het universele proxyplatform.",
     "License": "Licentie",
     "Home": "Start",
-    "Package Manager": "Pakketbeheerder"
+    "Package Manager": "Pakketbeheerder",
+    "Client only": "Alleen client",
+    "Server only": "Alleen server",
+    "Required": "Vereist",
+    "Added": "Toegevoegd",
+    "Changed": "Gewijzigd",
+    "Deprecated": "Verouderd",
+    "Removed": "Verwijderd",
+    "Stable": "Stabiel",
+    "Pre-release": "Voorlopige versie",
+    "Find version": "Zoek versie"
   },
   "or": {
     "Installation": "ଇନଷ୍ଟଲେସନ୍",
@@ -1185,7 +1505,17 @@
     "The universal proxy platform.": "ସାର୍ବଜନୀନ ପ୍ରକ୍ସି ପ୍ଲାଟଫର୍ମ।",
     "License": "ଲାଇସେନ୍ସ",
     "Home": "ହୋମ୍",
-    "Package Manager": "ପ୍ୟାକେଜ୍ ମ୍ୟାନେଜର୍"
+    "Package Manager": "ପ୍ୟାକେଜ୍ ମ୍ୟାନେଜର୍",
+    "Client only": "କେବଳ କ୍ଲାଏଣ୍ଟ",
+    "Server only": "କେବଳ ସର୍ଭର",
+    "Required": "ଆବଶ୍ୟକ",
+    "Added": "ଯୋଡ଼ାଯାଇଛି",
+    "Changed": "ପରିବର୍ତ୍ତିତ",
+    "Deprecated": "ଅପ୍ରଚଳିତ",
+    "Removed": "ହଟାଯାଇଛି",
+    "Stable": "ସ୍ଥିର",
+    "Pre-release": "ପ୍ରି-ରିଲିଜ୍",
+    "Find version": "ସଂସ୍କରଣ ଖୋଜନ୍ତୁ"
   },
   "pa": {
     "Installation": "ਇੰਸਟਾਲੇਸ਼ਨ",
@@ -1221,7 +1551,17 @@
     "The universal proxy platform.": "ਯੂਨੀਵਰਸਲ ਪ੍ਰੌਕਸੀ ਪਲੇਟਫ਼ਾਰਮ।",
     "License": "ਲਾਇਸੈਂਸ",
     "Home": "ਹੋਮ",
-    "Package Manager": "ਪੈਕੇਜ ਮੈਨੇਜਰ"
+    "Package Manager": "ਪੈਕੇਜ ਮੈਨੇਜਰ",
+    "Client only": "ਸਿਰਫ਼ ਕਲਾਇੰਟ",
+    "Server only": "ਸਿਰਫ਼ ਸਰਵਰ",
+    "Required": "ਲੋੜੀਂਦਾ",
+    "Added": "ਜੋੜਿਆ ਗਿਆ",
+    "Changed": "ਬਦਲਿਆ ਗਿਆ",
+    "Deprecated": "ਪੁਰਾਣਾ",
+    "Removed": "ਹਟਾਇਆ ਗਿਆ",
+    "Stable": "ਸਥਿਰ",
+    "Pre-release": "ਪ੍ਰੀ-ਰਿਲੀਜ਼",
+    "Find version": "ਵਰਜ਼ਨ ਲੱਭੋ"
   },
   "pl": {
     "Installation": "Instalacja",
@@ -1257,7 +1597,17 @@
     "The universal proxy platform.": "Uniwersalna platforma proxy.",
     "License": "Licencja",
     "Home": "Strona główna",
-    "Package Manager": "Menedżer pakietów"
+    "Package Manager": "Menedżer pakietów",
+    "Client only": "Tylko klient",
+    "Server only": "Tylko serwer",
+    "Required": "Wymagane",
+    "Added": "Dodano",
+    "Changed": "Zmieniono",
+    "Deprecated": "Przestarzałe",
+    "Removed": "Usunięto",
+    "Stable": "Stabilna",
+    "Pre-release": "Wersja przedpremierowa",
+    "Find version": "Szukaj wersji"
   },
   "pt-BR": {
     "Installation": "Instalação",
@@ -1293,7 +1643,17 @@
     "The universal proxy platform.": "A plataforma de proxy universal.",
     "License": "Licença",
     "Home": "Início",
-    "Package Manager": "Gerenciador de Pacotes"
+    "Package Manager": "Gerenciador de Pacotes",
+    "Client only": "Apenas cliente",
+    "Server only": "Apenas servidor",
+    "Required": "Obrigatório",
+    "Added": "Adicionado",
+    "Changed": "Alterado",
+    "Deprecated": "Obsoleto",
+    "Removed": "Removido",
+    "Stable": "Estável",
+    "Pre-release": "Pré-lançamento",
+    "Find version": "Buscar versão"
   },
   "pt-PT": {
     "Installation": "Instalação",
@@ -1329,7 +1689,17 @@
     "The universal proxy platform.": "A plataforma de proxy universal.",
     "License": "Licença",
     "Home": "Início",
-    "Package Manager": "Gestor de pacotes"
+    "Package Manager": "Gestor de pacotes",
+    "Client only": "Apenas cliente",
+    "Server only": "Apenas servidor",
+    "Required": "Obrigatório",
+    "Added": "Adicionado",
+    "Changed": "Alterado",
+    "Deprecated": "Obsoleto",
+    "Removed": "Removido",
+    "Stable": "Estável",
+    "Pre-release": "Pré-lançamento",
+    "Find version": "Procurar versão"
   },
   "ro": {
     "Installation": "Instalare",
@@ -1365,7 +1735,17 @@
     "The universal proxy platform.": "Platforma proxy universală.",
     "License": "Licență",
     "Home": "Acasă",
-    "Package Manager": "Manager de pachete"
+    "Package Manager": "Manager de pachete",
+    "Client only": "Doar client",
+    "Server only": "Doar server",
+    "Required": "Obligatoriu",
+    "Added": "Adăugat",
+    "Changed": "Modificat",
+    "Deprecated": "Învechit",
+    "Removed": "Eliminat",
+    "Stable": "Stabilă",
+    "Pre-release": "Versiune preliminară",
+    "Find version": "Căutați o versiune"
   },
   "ru": {
     "Installation": "Установка",
@@ -1401,7 +1781,17 @@
     "The universal proxy platform.": "Универсальная прокси-платформа.",
     "License": "Лицензия",
     "Home": "Главная",
-    "Package Manager": "Менеджер пакетов"
+    "Package Manager": "Менеджер пакетов",
+    "Client only": "Только для клиента",
+    "Server only": "Только для сервера",
+    "Required": "Обязательно",
+    "Added": "Добавлено",
+    "Changed": "Изменено",
+    "Deprecated": "Устарело",
+    "Removed": "Удалено",
+    "Stable": "Стабильная",
+    "Pre-release": "Предварительная версия",
+    "Find version": "Найти версию"
   },
   "sk": {
     "Installation": "Inštalácia",
@@ -1437,7 +1827,17 @@
     "The universal proxy platform.": "Univerzálna proxy platforma.",
     "License": "Licencia",
     "Home": "Domov",
-    "Package Manager": "Správca balíkov"
+    "Package Manager": "Správca balíkov",
+    "Client only": "Iba klient",
+    "Server only": "Iba server",
+    "Required": "Povinné",
+    "Added": "Pridané",
+    "Changed": "Zmenené",
+    "Deprecated": "Zastarané",
+    "Removed": "Odstránené",
+    "Stable": "Stabilná",
+    "Pre-release": "Predbežná verzia",
+    "Find version": "Nájsť verziu"
   },
   "sl": {
     "Installation": "Namestitev",
@@ -1473,7 +1873,17 @@
     "The universal proxy platform.": "Univerzalna platforma proxy.",
     "License": "Licenca",
     "Home": "Domov",
-    "Package Manager": "Upravitelj paketov"
+    "Package Manager": "Upravitelj paketov",
+    "Client only": "Samo odjemalec",
+    "Server only": "Samo strežnik",
+    "Required": "Obvezno",
+    "Added": "Dodano",
+    "Changed": "Spremenjeno",
+    "Deprecated": "Zastarelo",
+    "Removed": "Odstranjeno",
+    "Stable": "Stabilna",
+    "Pre-release": "Predizdaja",
+    "Find version": "Poiščite različico"
   },
   "sv": {
     "Installation": "Installation",
@@ -1509,7 +1919,17 @@
     "The universal proxy platform.": "Den universella proxyplattformen.",
     "License": "Licens",
     "Home": "Hem",
-    "Package Manager": "Pakethanterare"
+    "Package Manager": "Pakethanterare",
+    "Client only": "Endast klient",
+    "Server only": "Endast server",
+    "Required": "Obligatoriskt",
+    "Added": "Tillagt",
+    "Changed": "Ändrat",
+    "Deprecated": "Föråldrat",
+    "Removed": "Borttaget",
+    "Stable": "Stabil",
+    "Pre-release": "Förhandsversion",
+    "Find version": "Sök version"
   },
   "ta": {
     "Installation": "நிறுவுதல்",
@@ -1545,7 +1965,17 @@
     "The universal proxy platform.": "உலகளாவிய ப்ராக்ஸி தளம்.",
     "License": "உரிமம்",
     "Home": "முகப்பு",
-    "Package Manager": "தொகுப்பு மேலாளர்"
+    "Package Manager": "தொகுப்பு மேலாளர்",
+    "Client only": "கிளையன்ட் மட்டும்",
+    "Server only": "சர்வர் மட்டும்",
+    "Required": "அவசியம்",
+    "Added": "சேர்க்கப்பட்டது",
+    "Changed": "மாற்றப்பட்டது",
+    "Deprecated": "வழக்கொழிந்தது",
+    "Removed": "நீக்கப்பட்டது",
+    "Stable": "நிலையானது",
+    "Pre-release": "முன்வெளியீடு",
+    "Find version": "பதிப்பைக் கண்டறி"
   },
   "te": {
     "Installation": "ఇన్‌స్టాలేషన్",
@@ -1581,7 +2011,17 @@
     "The universal proxy platform.": "యూనివర్సల్ ప్రాక్సీ ప్లాట్‌ఫామ్.",
     "License": "లైసెన్స్",
     "Home": "హోమ్",
-    "Package Manager": "ప్యాకేజీ మేనేజర్"
+    "Package Manager": "ప్యాకేజీ మేనేజర్",
+    "Client only": "క్లయెంట్ మాత్రమే",
+    "Server only": "సర్వర్ మాత్రమే",
+    "Required": "అవసరం",
+    "Added": "జోడించబడింది",
+    "Changed": "మార్చబడింది",
+    "Deprecated": "విరమించబడింది",
+    "Removed": "తొలగించబడింది",
+    "Stable": "స్థిరమైనది",
+    "Pre-release": "ప్రీ-రిలీజ్",
+    "Find version": "వెర్షన్‌ను కనుగొనండి"
   },
   "th": {
     "Installation": "การติดตั้ง",
@@ -1617,7 +2057,17 @@
     "The universal proxy platform.": "แพลตฟอร์มพร็อกซีอเนกประสงค์",
     "License": "สัญญาอนุญาต",
     "Home": "หน้าแรก",
-    "Package Manager": "ตัวจัดการแพ็กเกจ"
+    "Package Manager": "ตัวจัดการแพ็กเกจ",
+    "Client only": "สำหรับไคลเอนต์เท่านั้น",
+    "Server only": "สำหรับเซิร์ฟเวอร์เท่านั้น",
+    "Required": "จำเป็น",
+    "Added": "เพิ่ม",
+    "Changed": "เปลี่ยนแปลง",
+    "Deprecated": "เลิกใช้",
+    "Removed": "นำออก",
+    "Stable": "เสถียร",
+    "Pre-release": "รุ่นก่อนเปิดตัว",
+    "Find version": "ค้นหาเวอร์ชั่น"
   },
   "tr": {
     "Installation": "Kurulum",
@@ -1653,7 +2103,17 @@
     "The universal proxy platform.": "Evrensel proxy platformu.",
     "License": "Lisans",
     "Home": "Ana Sayfa",
-    "Package Manager": "Paket Yöneticisi"
+    "Package Manager": "Paket Yöneticisi",
+    "Client only": "Yalnızca istemci",
+    "Server only": "Yalnızca sunucu",
+    "Required": "Zorunlu",
+    "Added": "Eklendi",
+    "Changed": "Değiştirildi",
+    "Deprecated": "Kullanımdan kaldırıldı",
+    "Removed": "Kaldırıldı",
+    "Stable": "Kararlı",
+    "Pre-release": "Ön sürüm",
+    "Find version": "Sürüm ara"
   },
   "uk": {
     "Installation": "Встановлення",
@@ -1689,7 +2149,17 @@
     "The universal proxy platform.": "Універсальна проксі-платформа.",
     "License": "Ліцензія",
     "Home": "Головна",
-    "Package Manager": "Менеджер пакетів"
+    "Package Manager": "Менеджер пакетів",
+    "Client only": "Лише для клієнта",
+    "Server only": "Лише для сервера",
+    "Required": "Обов’язково",
+    "Added": "Додано",
+    "Changed": "Змінено",
+    "Deprecated": "Застаріле",
+    "Removed": "Вилучено",
+    "Stable": "Стабільна",
+    "Pre-release": "Попередня версія",
+    "Find version": "Знайти версію"
   },
   "ur": {
     "Installation": "انسٹالیشن",
@@ -1725,7 +2195,17 @@
     "The universal proxy platform.": "یونیورسل پراکسی پلیٹ فارم۔",
     "License": "لائسنس",
     "Home": "ہوم",
-    "Package Manager": "پیکیج مینیجر"
+    "Package Manager": "پیکیج مینیجر",
+    "Client only": "صرف کلائنٹ",
+    "Server only": "صرف سرور",
+    "Required": "لازمی",
+    "Added": "شامل کیا گیا",
+    "Changed": "تبدیل کیا گیا",
+    "Deprecated": "فرسودہ",
+    "Removed": "ہٹا دیا گیا",
+    "Stable": "مستحکم",
+    "Pre-release": "پری ریلیز",
+    "Find version": "ورژن تلاش کریں"
   },
   "vi": {
     "Installation": "Cài đặt",
@@ -1761,7 +2241,17 @@
     "The universal proxy platform.": "Nền tảng proxy đa năng.",
     "License": "Giấy phép",
     "Home": "Trang chủ",
-    "Package Manager": "Trình quản lý gói"
+    "Package Manager": "Trình quản lý gói",
+    "Client only": "Chỉ dành cho ứng dụng khách",
+    "Server only": "Chỉ dành cho máy chủ",
+    "Required": "Bắt buộc",
+    "Added": "Đã thêm",
+    "Changed": "Đã thay đổi",
+    "Deprecated": "Không dùng nữa",
+    "Removed": "Đã xóa",
+    "Stable": "Ổn định",
+    "Pre-release": "Bản phát hành trước",
+    "Find version": "Tìm phiên bản"
   },
   "zh-HK": {
     "Installation": "安裝",
@@ -1797,7 +2287,17 @@
     "The universal proxy platform.": "通用代理平台。",
     "License": "授權",
     "Home": "開始",
-    "Package Manager": "套件管理器"
+    "Package Manager": "套件管理器",
+    "Client only": "僅用戶端",
+    "Server only": "僅伺服器",
+    "Required": "必填",
+    "Added": "新增",
+    "Changed": "變更",
+    "Deprecated": "已棄用",
+    "Removed": "已移除",
+    "Stable": "穩定版",
+    "Pre-release": "預發佈版",
+    "Find version": "尋找版本"
   },
   "zh-Hans": {
     "Installation": "安装",
@@ -1833,7 +2333,17 @@
     "The universal proxy platform.": "通用代理平台。",
     "License": "许可证",
     "Home": "开始",
-    "Package Manager": "包管理器"
+    "Package Manager": "包管理器",
+    "Client only": "仅客户端",
+    "Server only": "仅服务器",
+    "Required": "必填",
+    "Added": "新增",
+    "Changed": "变更",
+    "Deprecated": "已弃用",
+    "Removed": "已移除",
+    "Stable": "稳定版",
+    "Pre-release": "预发布版",
+    "Find version": "查找版本"
   },
   "zh-Hant": {
     "Installation": "安裝",
@@ -1869,6 +2379,16 @@
     "The universal proxy platform.": "通用代理平台。",
     "License": "授權條款",
     "Home": "開始",
-    "Package Manager": "套件管理器"
+    "Package Manager": "套件管理器",
+    "Client only": "僅用戶端",
+    "Server only": "僅伺服器",
+    "Required": "必填",
+    "Added": "新增",
+    "Changed": "變更",
+    "Deprecated": "已棄用",
+    "Removed": "已移除",
+    "Stable": "穩定版",
+    "Pre-release": "預發行版",
+    "Find version": "尋找版本"
   }
 }

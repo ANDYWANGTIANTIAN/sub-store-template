@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+### Štruktúra [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Polia [#fields]
+
+#### endpoint
+
+**Povinné**
+
+Značka [klientského koncového bodu SSTP](/configuration/endpoint/sstp-client/).
+
+Dopyty DNS sa odosielajú cez tento koncový bod na servery DNS ohlásené serverom SSTP.
+
+#### accept_default_resolvers
+
+Pre dopyty mimo ohlásených vyhľadávacích domén použije servery DNS siete VPN.
+
+#### accept_search_domain
+
+Pri preklade jednoslovného názvu postupne vyskúša každú ohlásenú vyhľadávaciu doménu.
+
+### Príklad [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

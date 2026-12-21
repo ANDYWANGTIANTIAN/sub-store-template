@@ -2,6 +2,12 @@
 title: Protokollavlytting
 ---
 
+<Callout type="info" title="Endringer i sing-box 1.15.0">
+
+- ➕ [WireGuard og Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Endringer i sing-box 1.10.0">
 
 ➕ Støtte for gjenkjenning av QUIC-klienttype for QUIC  
@@ -18,11 +24,13 @@ Rutingsregelhandlingen [`sniff`](/configuration/route/rule_action/#sniff) avlytt
 #### Støttede protokoller [#supported-protocols]
 
 | Nettverk | Protokoll | Domenenavn | Klient |
-|:-------:|:------------:|:-----------:|:----------------:|
+|:-------:|:-----------------:|:-----------:|:----------------:|
 | TCP | `http` | Host | / |
 | TCP | `tls` | Servernavn | / |
 | UDP | `quic` | Servernavn | QUIC-klienttype |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

@@ -17,6 +17,7 @@ title: HTTP क्लायंट
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 फील्ड
@@ -61,6 +62,7 @@ title: HTTP क्लायंट
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 फील्ड
 * QUIC फील्ड
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP क्लायंट
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP आवृत्ती.
 #### disable_version_fallback
 
 कमी HTTP आवृत्तीवर स्वयंचलित फॉलबॅक अक्षम करा.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+या कालावधीनंतर, पुढील HTTP/2 किंवा HTTP/3 विनंती नवीन कनेक्शन वापरते.
+
+डिफॉल्टनुसार अक्षम.
 
 #### headers
 

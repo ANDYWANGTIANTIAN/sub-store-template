@@ -4,6 +4,7 @@ title: DNS ਨਿਯਮ
 
 <Callout type="info" title="sing-box 1.15.0 ਵਿੱਚ ਬਦਲਾਅ">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS ਨਿਯਮ
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -543,6 +547,12 @@ Clash ਮੋਡ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 ਡਿਫ਼ੌਲਟ ਇੰਟਰਫ਼ੇਸ ਐਡਰੈੱਸ ਨਾਲ ਮੇਲ ਕਰੋ।
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+ਡਿਫ਼ੌਲਟ ਗੇਟਵੇ ਦੇ MAC ਪਤੇ ਨਾਲ ਮੇਲ ਕਰੋ।
+
 #### source_mac_address
 
 <Callout type="info" title="sing-box 1.14.0 ਤੋਂ" />
@@ -582,6 +592,7 @@ DHCP ਲੀਜ਼ਾਂ ਤੋਂ ਸੋਰਸ ਡਿਵਾਈਸ ਦੇ ਹੋ�
 | `openvpn`     | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ split DNS ਅਤੇ ਸਰਚ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `openconnect` | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ split DNS ਅਤੇ ਸਰਚ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `ikev2`       | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ split DNS ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
+| `sstp`        | VPN ਸਰਵਰ ਵੱਲੋਂ ਐਲਾਨੇ ਖੋਜ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `resolved`    | systemd-resolved ਲਿੰਕਾਂ ਦੇ split DNS ਅਤੇ ਸਰਚ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 
 #### dns_server_address
@@ -599,6 +610,7 @@ DHCP ਲੀਜ਼ਾਂ ਤੋਂ ਸੋਰਸ ਡਿਵਾਈਸ ਦੇ ਹੋ�
 | `openvpn`     | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ DNS ਸਰਵਰਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `openconnect` | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ DNS ਸਰਵਰਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `ikev2`       | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ DNS ਸਰਵਰਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
+| `sstp`        | SSTP ਰਾਹੀਂ ਤੈਅ ਕੀਤੇ DNS ਸਰਵਰਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 
 #### dns_search_domain
 
@@ -615,6 +627,7 @@ DHCP ਲੀਜ਼ਾਂ ਤੋਂ ਸੋਰਸ ਡਿਵਾਈਸ ਦੇ ਹੋ�
 | `openvpn`     | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ ਸਰਚ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `openconnect` | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ ਸਰਚ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `ikev2`       | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ split DNS ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
+| `sstp`        | VPN ਸਰਵਰ ਵੱਲੋਂ ਐਲਾਨੇ ਖੋਜ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 
 #### wifi_ssid
 

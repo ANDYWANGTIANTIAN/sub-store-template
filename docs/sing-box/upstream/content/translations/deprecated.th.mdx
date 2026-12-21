@@ -22,6 +22,19 @@ title: รายการฟีเจอร์ที่เลิกใช้
 
 รูปแบบเดิมจะถูกลบออกใน sing-box 1.17.0
 
+#### ตัวเลือกการแบ่งส่วน TLS แบบเดิม
+
+ค่าบูลีนของ `fragment` และ `tls_fragment` รวมถึงตัวเลือก `record_fragment` และ `tls_record_fragment`
+เลิกใช้แล้ว ดู[การย้ายระบบ](/migration/#migrate-tls-fragmentation-options)
+
+รูปแบบเดิมจะถูกลบออกใน sing-box 1.17.0
+
+#### ตัวเลือก `quic_session_receive_window` ของ Naive
+
+ตัวเลือก `quic_session_receive_window` ของ [Naive ขาออก](/configuration/outbound/naive/#quic_session_receive_window)
+เลิกใช้แล้วและจะถูกลบออกใน sing-box 1.17.0
+ให้ใช้ `connection_receive_window` แทน ดู[การย้ายระบบ](/migration/#migrate-naive-receive-windows)
+
 ## 1.14.10
 
 #### บริการ CCM และ OCM

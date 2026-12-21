@@ -2,6 +2,12 @@
 title: Detecció de protocols
 ---
 
+<Callout type="info" title="Canvis a sing-box 1.15.0">
+
+- ➕ [WireGuard i Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Canvis a sing-box 1.10.0">
 
 ➕ Detecció del tipus de client QUIC per a QUIC  
@@ -17,18 +23,20 @@ L’acció de regla d’encaminament [`sniff`](/configuration/route/rule_action/
 
 #### Protocols compatibles [#supported-protocols]
 
-| Xarxa   |   Protocol   | Nom de domini |     Client      |
-|:-------:|:------------:|:-----------:|:----------------:|
-|   TCP   |    `http`    |    Host     |        /         |
-|   TCP   |    `tls`     | Nom del servidor |        /         |
-|   UDP   |    `quic`    | Nom del servidor | Tipus de client QUIC |
-|   UDP   |    `stun`    |      /      |        /         |
-| TCP/UDP |    `dns`     |      /      |        /         |
-| TCP/UDP | `bittorrent` |      /      |        /         |
-|   UDP   |    `dtls`    |      /      |        /         |
-|   TCP   |    `ssh`     |      /      | Nom del client SSH  |
-|   TCP   |    `rdp`     |      /      |        /         |
-|   UDP   |    `ntp`     |      /      |        /         |
+| Xarxa   |     Protocol      | Nom de domini |     Client      |
+|:-------:|:-----------------:|:-----------:|:----------------:|
+|   TCP   |      `http`       |    Host     |        /         |
+|   TCP   |       `tls`       | Nom del servidor |        /         |
+|   UDP   |      `quic`       | Nom del servidor | Tipus de client QUIC |
+|   UDP   |      `stun`       |      /      |   `tailscale`    |
+|   UDP   |    `wireguard`    |      /      |        /         |
+|   UDP   | `tailscale-disco` |      /      |   `tailscale`    |
+| TCP/UDP |       `dns`       |      /      |        /         |
+| TCP/UDP |   `bittorrent`    |      /      |        /         |
+|   UDP   |      `dtls`       |      /      |        /         |
+|   TCP   |       `ssh`       |      /      | Nom del client SSH  |
+|   TCP   |       `rdp`       |      /      |        /         |
+|   UDP   |       `ntp`       |      /      |        /         |
 
 |       Client QUIC        |   Tipus    |
 |:------------------------:|:----------:|

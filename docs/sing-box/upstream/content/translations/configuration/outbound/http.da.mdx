@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2-felter / QUIC-felter
@@ -75,6 +76,12 @@ Når værdien er `3`, erstattes [HTTP2-felter](#http2-fields) af [QUIC-felter](#
 <Callout type="info" title="Siden sing-box 1.15.0" />
 
 Deaktiver automatisk fallback til lavere HTTP-version.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Se [HTTP-klient](/configuration/shared/http-client/#connection_rotation_interval) for forbindelsesrotation for HTTP/2 og HTTP/3.
 
 #### tls
 

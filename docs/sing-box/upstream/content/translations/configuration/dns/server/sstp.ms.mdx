@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+### Struktur
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Medan
+
+#### endpoint
+
+**Wajib**
+
+Tag [Titik Akhir Klien SSTP](/configuration/endpoint/sstp-client/).
+
+Pertanyaan DNS dihantar melalui titik akhir kepada pelayan DNS yang diiklankan oleh pelayan SSTP.
+
+#### accept_default_resolvers
+
+Gunakan pelayan DNS VPN untuk pertanyaan di luar domain carian yang diiklankan.
+
+#### accept_search_domain
+
+Cuba setiap domain carian yang diiklankan mengikut urutan apabila menyelesaikan nama label tunggal.
+
+### Contoh
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

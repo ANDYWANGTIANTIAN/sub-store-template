@@ -1,0 +1,129 @@
+---
+title: SSTP-server
+---
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Het `sstp-server`-eindpunt is een [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-server.
+
+## Structuur [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Luistervelden
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP-NAT-velden
+}
+```
+
+## Luistervelden [#listen-fields]
+
+Zie [Luistervelden](/configuration/shared/listen/) voor meer informatie.
+
+`listen_port` is de TCP-poort voor SSTP, standaard `443`.
+
+## Velden [#fields]
+
+### tls
+
+**Vereist**
+
+TLS-configuratie, zie [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS en PEAP gebruiken hetzelfde servercertificaat als SSTP.
+
+### address
+
+**Vereist**
+
+Tunneladressen met prefixlengtes. De server gebruikt elk opgegeven adres en wijst clientadressen toe uit de rest van het prefix.
+
+### users
+
+Gebruikersnamen en wachtwoorden voor PPP-authenticatie. De geauthenticeerde gebruikersnaam is beschikbaar voor de routeregel [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+Lijst met IP-prefixen binnen [address](#address) die voor de gebruiker zijn gereserveerd.
+
+### auth_methods
+
+[PPP-authenticatiemethoden](/configuration/endpoint/sstp-client/#auth_methods) in volgorde van voorkeur.
+
+Configureer [users](#users) of [eap_tls](#eap_tls) om PPP-authenticatie te vereisen.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Vertrouwde CA-certificaten voor EAP-TLS-clientauthenticatie, in PEM-indeling of paden naar PEM-bestanden.
+
+Vereist wanneer `eap_tls` is ingesteld.
+
+### mppe
+
+Vraag Microsoft Point-to-Point Encryption (MPPE) aan tijdens de PPP-onderhandeling.
+
+### advertise_routes
+
+Lijst met IP-prefixen die via klasseloze statische DHCPv4-routes en IPv6 Router Advertisements aan clients worden aangekondigd.
+
+### dns
+
+DNS-serveradressen die aan clients worden aangekondigd.
+
+### search_domains
+
+DNS-zoekdomeinen die aan clients worden aangekondigd.
+
+### wins
+
+IPv4-adressen van WINS-servers (Windows Internet Name Service) die aan clients worden aangekondigd.
+
+### system
+
+Gebruik een systeeminterface.
+
+Vereist rechten.
+
+### name
+
+Aangepaste naam voor de systeeminterface.
+
+### mtu
+
+Maximale grootte van de PPP-payload in bytes.
+
+## UDP-NAT-velden [#udp-nat-fields]
+
+Zie [UDP-NAT-velden](/configuration/shared/udp-nat/) voor meer informatie.

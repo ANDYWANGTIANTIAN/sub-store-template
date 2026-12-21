@@ -2,6 +2,12 @@
 title: Protokollerkennung
 ---
 
+<Callout type="info" title="Änderungen in sing-box 1.15.0">
+
+- ➕ [WireGuard und Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Änderungen in sing-box 1.10.0">
 
 ➕ Erkennung des QUIC-Client-Typs  
@@ -17,18 +23,20 @@ Die Routing-Regelaktion [`sniff`](/configuration/route/rule_action/#sniff) erken
 
 #### Unterstützte Protokolle [#supported-protocols]
 
-| Netzwerk |  Protokoll   | Domainname  |      Client      |
-|:-------:|:------------:|:-----------:|:----------------:|
-|   TCP   |    `http`    |    Host     |        /         |
-|   TCP   |    `tls`     | Servername  |        /         |
-|   UDP   |    `quic`    | Servername  | QUIC-Client-Typ  |
-|   UDP   |    `stun`    |      /      |        /         |
-| TCP/UDP |    `dns`     |      /      |        /         |
-| TCP/UDP | `bittorrent` |      /      |        /         |
-|   UDP   |    `dtls`    |      /      |        /         |
-|   TCP   |    `ssh`     |      /      | SSH-Client-Name  |
-|   TCP   |    `rdp`     |      /      |        /         |
-|   UDP   |    `ntp`     |      /      |        /         |
+| Netzwerk |     Protokoll     | Domainname  |      Client      |
+|:-------:|:-----------------:|:-----------:|:----------------:|
+|   TCP   |      `http`       |    Host     |        /         |
+|   TCP   |       `tls`       | Servername  |        /         |
+|   UDP   |      `quic`       | Servername  | QUIC-Client-Typ  |
+|   UDP   |      `stun`       |      /      |   `tailscale`    |
+|   UDP   |    `wireguard`    |      /      |        /         |
+|   UDP   | `tailscale-disco` |      /      |   `tailscale`    |
+| TCP/UDP |       `dns`       |      /      |        /         |
+| TCP/UDP |   `bittorrent`    |      /      |        /         |
+|   UDP   |      `dtls`       |      /      |        /         |
+|   TCP   |       `ssh`       |      /      | SSH-Client-Name  |
+|   TCP   |       `rdp`       |      /      |        /         |
+|   UDP   |       `ntp`       |      /      |        /         |
 
 |       QUIC-Client        |    Typ     |
 |:------------------------:|:----------:|

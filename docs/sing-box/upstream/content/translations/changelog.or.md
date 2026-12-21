@@ -2,6 +2,88 @@
 title: ପରିବର୍ତ୍ତନ ତାଲିକା
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 ଓ HTTP/3 କ୍ଲାଏଣ୍ଟ ପାଇଁ [ସଂଯୋଗ ରୋଟେସନ୍](/configuration/shared/http-client/#connection_rotation_interval) ଯୋଗ କରାଯାଇଛି **1**
+* NaiveProxy ଆଉଟବାଉଣ୍ଡ ପାଇଁ HTTP/2 ଓ QUIC ରିସିଭ୍ ୱିଣ୍ଡୋ ସେଟିଂସ ଏକୀକୃତ କରାଯାଇଛି **2**
+* WireGuard ଓ Tailscale ପ୍ରୋଟୋକଲ୍ ସ୍ନିଫିଂ ଯୋଗ କରାଯାଇଛି
+* `resolve` ନିୟମ କାର୍ଯ୍ୟରେ `route_only` ଯୋଗ କରାଯାଇଛି **3**
+* ତ୍ରୁଟି ସୁଧାର ଓ ଉନ୍ନତି
+
+**1**:
+
+[NaiveProxy ଆଉଟବାଉଣ୍ଡ](/configuration/outbound/naive/#connection_rotation_interval) ପାଇଁ, `connection_rotation_interval` ର ଡିଫଲ୍ଟ ମୂଲ୍ୟ Android ରେ `10m` ଏବଂ ଅନ୍ୟ ପ୍ଲାଟଫର୍ମରେ `30m`।
+
+**2**:
+
+HTTP/2 ପାଇଁ, `stream_receive_window` ବର୍ତ୍ତମାନ ପ୍ରତ୍ୟେକ ଷ୍ଟ୍ରିମ୍‌ରେ ଅଲଗା ଭାବେ ପ୍ରଯୁଜ୍ୟ। ସଂଯୋଗ ୱିଣ୍ଡୋ ପାଇଁ `connection_receive_window` ବ୍ୟବହାର କରନ୍ତୁ।
+
+`quic_session_receive_window` ଅପ୍ରଚଳିତ ଏବଂ sing-box 1.17.0 ରେ ହଟାଯିବ। [ମାଇଗ୍ରେସନ୍](/migration/#migrate-naive-receive-windows) ଦେଖନ୍ତୁ।
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) sing-box କୁ IP ଠିକଣା ଅନୁସାରେ ରାଉଟ୍ କରିବାକୁ ଦିଏ, ଏବଂ ଏହାକୁ ସମର୍ଥନ କରୁଥିବା ପ୍ରକ୍ସିଗୁଡ଼ିକୁ ଗନ୍ତବ୍ୟ ଡୋମେନ୍ ଫରୱାର୍ଡ କରେ।
+
+#### 1.15.0-beta.3
+
+* ତ୍ରୁଟି ସୁଧାର ଓ ଉନ୍ନତି
+
+#### 1.15.0-beta.2
+
+* ଆମର ନୂଆ ନେଟିଭ୍ Windows କ୍ଲାଏଣ୍ଟ ଉପସ୍ଥାପନ କରାଯାଇଛି **1**
+* SSTP କ୍ଲାଏଣ୍ଟ ଓ ସର୍ଭର ପାଇଁ ସମର୍ଥନ ଯୋଗ କରାଯାଇଛି **2**
+* VPN ସର୍ଭରଗୁଡ଼ିକ ପାଇଁ ପ୍ରତି-ବ୍ୟବହାରକାରୀ ଠିକଣା ପୁଲ୍ ଯୋଗ କରାଯାଇଛି **3**
+* `gateway_mac_address` ନିୟମ ଆଇଟମ୍ ଯୋଗ କରାଯାଇଛି **4**
+* `disorder` TLS ଫ୍ରାଗମେଣ୍ଟେସନ୍ ପଦ୍ଧତି ଯୋଗ କରାଯାଇଛି **5**
+* ବାଇଣ୍ଡ ଠିକଣାରେ CIDR ପ୍ରିଫିକ୍ସ ପାଇଁ ସମର୍ଥନ ଯୋଗ କରାଯାଇଛି **6**
+* ତ୍ରୁଟି ସୁଧାର ଓ ଉନ୍ନତି
+
+**1**:
+
+ଆମର ନୂଆ ନେଟିଭ୍ [Windows କ୍ଲାଏଣ୍ଟ](/clients/desktop/) ଏହାର ନିଜସ୍ୱ [ରିପୋଜିଟୋରୀ](https://github.com/SagerNet/sing-box-for-windows) ରେ ବିକଶିତ ହୁଏ ଏବଂ sing-box ସହିତ [GitHub Releases](https://github.com/SagerNet/sing-box/releases) ରୁ ବଣ୍ଟନ ହୁଏ।
+
+**2**:
+
+[SSTP କ୍ଲାଏଣ୍ଟ](/configuration/endpoint/sstp-client/), [SSTP ସର୍ଭର](/configuration/endpoint/sstp-server/) ଓ [SSTP DNS ସର୍ଭର](/configuration/dns/server/sstp/) ଦେଖନ୍ତୁ।
+
+**3**:
+
+`users.address` ସର୍ଭରର ଠିକଣା ପୁଲ୍ ମଧ୍ୟରେ ଅଲଗା ଅଲଗା ବ୍ୟବହାରକାରୀଙ୍କ ପାଇଁ IP ପ୍ରିଫିକ୍ସ ସଂରକ୍ଷିତ କରେ।
+
+[OpenVPN ସର୍ଭର](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 ସର୍ଭର](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE ସର୍ଭର](/configuration/endpoint/masque-server/#usersaddress) ଓ [SSTP ସର୍ଭର](/configuration/endpoint/sstp-server/#usersaddress) ଦେଖନ୍ତୁ।
+
+**4**:
+
+[ରୁଟ୍ ନିୟମ](/configuration/route/rule/#gateway_mac_address) ଓ [DNS ନିୟମ](/configuration/dns/rule/#gateway_mac_address) ଦେଖନ୍ତୁ।
+
+**5**:
+
+`disorder` TLS ହ୍ୟାଣ୍ଡସେକ୍‌କୁ ଏକାଧିକ TCP ସେଗମେଣ୍ଟରେ ବିଭକ୍ତ କରି କ୍ରମ ବାହାରେ ପହଞ୍ଚାଏ।
+
+[`fragment`](/configuration/shared/tls/#fragment) ଓ [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) ଏବେ `segment`, `disorder` କିମ୍ବା `record` ଗ୍ରହଣ କରନ୍ତି।
+
+`fragment` ଓ `tls_fragment` ପାଇଁ ବୁଲିଆନ୍ ମୂଲ୍ୟ ସହିତ `record_fragment` ଓ `tls_record_fragment` ଅପ୍ରଚଳିତ ଏବଂ sing-box 1.17.0 ରେ ହଟାଯିବ। [ମାଇଗ୍ରେସନ୍](/migration/#migrate-tls-fragmentation-options) ଦେଖନ୍ତୁ।
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) ଓ [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) ଏବେ CIDR ପ୍ରିଫିକ୍ସ ଗ୍ରହଣ କରନ୍ତି ଏବଂ ମେଳ ଖାଉଥିବା ସ୍ଥାନୀୟ ଠିକଣା ବାଛନ୍ତି।
+
+#### 1.14.10
+
+* CCM ଓ OCM ସେବା ହଟାଯାଇଛି **1**
+* ଡେସ୍କଟପ୍ କ୍ଲାଏଣ୍ଟଗୁଡ଼ିକର 32-ବିଟ୍ ବିଲ୍ଡ ବନ୍ଦ କରାଯାଇଛି **2**
+* ତ୍ରୁଟି ସୁଧାର ଓ ଉନ୍ନତି
+
+**1**:
+
+ଏହି ବ୍ୟବହାରର କୌଣସି ମୂଲ୍ୟ ନାହିଁ; ଏହା ବଦଳରେ ADE ବ୍ୟବହାର କରନ୍ତୁ। ଉଭୟ ସେବା ଦୀର୍ଘ ସମୟ ଧରି ସଠିକ୍ ଭାବରେ କାମ କରିପାରୁନାହାନ୍ତି ଏବଂ ଏଥିରେ ବିପଦ ରହିଛି।
+
+[ଅପ୍ରଚଳିତ ବୈଶିଷ୍ଟ୍ୟ ତାଲିକା](/deprecated/#ccm-ଏବଂ-ocm-ସେବା) ଦେଖନ୍ତୁ।
+
+**2**:
+
+Electron ଉଭୟ ପ୍ଲାଟଫର୍ମ ପାଇଁ ସମର୍ଥନ ବନ୍ଦ କରିଥିବାରୁ Windows x86 ଓ Linux armv7l ପାଇଁ ଡେସ୍କଟପ୍ କ୍ଲାଏଣ୍ଟ ବିଲ୍ଡ ଆଉ ଦିଆଯାଉନାହିଁ।
+
 #### 1.15.0-beta.1
 
 * IKEv2 କ୍ଲାଏଣ୍ଟ ଓ ସର୍ଭର ପାଇଁ ସମର୍ଥନ ଯୋଗ କରାଯାଇଛି **1**
@@ -1055,9 +1137,9 @@ DNS ନିୟମର `ip_version` ଓ `query_type` ସହିତ ସୂଚିତ �
 
 [OCM](/configuration/service/ocm) ଦେଖନ୍ତୁ।
 
-#### 1.12.24
+#### 1.12.25
 
-* ତ୍ରୁଟି ସୁଧାର ଓ ଉନ୍ନତି
+* ତ୍ରୁଟି ସୁଧାରଗୁଡ଼ିକ ବ୍ୟାକ୍‌ପୋର୍ଟ୍ କରାଯାଇଛି
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ MAC ଠିକଣା ଅନୁସାରେ TUN ରୁଟିଂରେ ଡିଭା
 
 * ତ୍ରୁଟି ସୁଧାର ଓ ଉନ୍ନତି
 
-#### 1.12.14
+#### 1.12.24
 
 * ତ୍ରୁଟି ସୁଧାରଗୁଡ଼ିକ ବ୍ୟାକ୍‌ପୋର୍ଟ୍ କରାଯାଇଛି
 

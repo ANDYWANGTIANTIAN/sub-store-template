@@ -1,0 +1,129 @@
+---
+title: SSTP сървър
+---
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+Крайната точка `sstp-server` е [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) сървър.
+
+## Структура [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Полета за слушане
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Полета за UDP NAT
+}
+```
+
+## Полета за слушане [#listen-fields]
+
+Вижте [Полета за слушане](/configuration/shared/listen/) за подробности.
+
+`listen_port` е TCP портът за SSTP, по подразбиране `443`.
+
+## Полета [#fields]
+
+### tls
+
+**Задължително**
+
+TLS конфигурация, вижте [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS и PEAP използват същия сертификат на сървъра като SSTP.
+
+### address
+
+**Задължително**
+
+Адреси на тунела с дължини на префиксите. Сървърът използва всеки зададен адрес и присвоява адреси на клиентите от останалата част на префикса.
+
+### users
+
+Потребителски имена и пароли за PPP удостоверяване. Удостовереното потребителско име е достъпно за правилото за маршрутизиране [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+Списък с IP префикси в рамките на [address](#address), запазени за потребителя.
+
+### auth_methods
+
+[Методи за PPP удостоверяване](/configuration/endpoint/sstp-client/#auth_methods) в реда на предпочитание.
+
+Конфигурирайте [users](#users) или [eap_tls](#eap_tls), за да изисквате PPP удостоверяване.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Доверени CA сертификати за удостоверяване на EAP-TLS клиенти, във формат PEM или пътища до PEM файлове.
+
+Задължително, когато е зададено `eap_tls`.
+
+### mppe
+
+Заявява Microsoft Point-to-Point Encryption (MPPE) по време на PPP договарянето.
+
+### advertise_routes
+
+Списък с IP префикси, които да се обявяват на клиентите чрез безкласови статични маршрути на DHCPv4 и IPv6 обявления на рутера (Router Advertisements).
+
+### dns
+
+Адреси на DNS сървъри, които да се обявяват на клиентите.
+
+### search_domains
+
+DNS домейни за търсене, които да се обявяват на клиентите.
+
+### wins
+
+IPv4 адреси на Windows Internet Name Service (WINS) сървъри, които да се обявяват на клиентите.
+
+### system
+
+Използва системен интерфейс.
+
+Изисква привилегии.
+
+### name
+
+Персонализирано име на системния интерфейс.
+
+### mtu
+
+Максимален размер на PPP полезния товар в байтове.
+
+## Полета за UDP NAT [#udp-nat-fields]
+
+Вижте [Полета за UDP NAT](/configuration/shared/udp-nat/) за подробности.

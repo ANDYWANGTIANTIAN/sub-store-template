@@ -22,6 +22,19 @@ utilizați în schimb un șir de durată (cum ar fi `"300ms"`).
 
 Formatul vechi va fi eliminat în sing-box 1.17.0.
 
+#### Opțiunile vechi de fragmentare TLS [#legacy-tls-fragmentation-options]
+
+Valorile booleene pentru `fragment` și `tls_fragment`, precum și opțiunile `record_fragment` și `tls_record_fragment`,
+sunt învechite; consultați [Migrare](/migration/#migrate-tls-fragmentation-options).
+
+Formatele vechi vor fi eliminate în sing-box 1.17.0.
+
+#### Opțiunea `quic_session_receive_window` pentru Naive [#naive-quic_session_receive_window-option]
+
+Opțiunea `quic_session_receive_window` a [ieșirii Naive](/configuration/outbound/naive/#quic_session_receive_window)
+este învechită și va fi eliminată în sing-box 1.17.0.
+Folosiți în schimb `connection_receive_window`. Consultați [Migrare](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### Serviciile CCM și OCM

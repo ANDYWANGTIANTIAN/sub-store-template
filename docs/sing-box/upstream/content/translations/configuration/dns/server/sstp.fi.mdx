@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+### Rakenne [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Kentät [#fields]
+
+#### endpoint
+
+**Pakollinen**
+
+[SSTP-asiakasendpointin](/configuration/endpoint/sstp-client/) tunniste.
+
+DNS-kyselyt lähetetään päätepisteen kautta SSTP-palvelimen ilmoittamille DNS-palvelimille.
+
+#### accept_default_resolvers
+
+Käytä VPN:n DNS-palvelimia ilmoitettujen hakualueiden ulkopuolisissa kyselyissä.
+
+#### accept_search_domain
+
+Kun selvität yksiosaisen nimen osoitetta, kokeile kutakin ilmoitettua hakualuetta vuorotellen.
+
+### Esimerkki [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

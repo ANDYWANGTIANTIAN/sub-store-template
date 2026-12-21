@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+### โครงสร้าง
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ฟิลด์
+
+#### endpoint
+
+**จำเป็น**
+
+tag ของ[ปลายทางไคลเอนต์ SSTP](/configuration/endpoint/sstp-client/)
+
+คำขอ DNS จะถูกส่งผ่านปลายทางไปยังเซิร์ฟเวอร์ DNS ที่เซิร์ฟเวอร์ SSTP ประกาศมา
+
+#### accept_default_resolvers
+
+ใช้เซิร์ฟเวอร์ DNS ของ VPN สำหรับคำขอที่อยู่นอกโดเมนค้นหาที่ถูกประกาศมา
+
+#### accept_search_domain
+
+ลองโดเมนค้นหาที่ถูกประกาศมาแต่ละรายการตามลำดับเมื่อแปลงชื่อแบบป้ายกำกับเดียว
+
+### ตัวอย่าง
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

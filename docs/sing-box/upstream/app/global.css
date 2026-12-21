@@ -4,6 +4,9 @@
 @source "../lib/*.tsx";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
+@import "./configuration.css";
+@import "./changelog.css";
+@import "./static.css";
 
 html {
   scrollbar-gutter: stable;

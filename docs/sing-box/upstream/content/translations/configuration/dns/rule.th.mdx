@@ -4,6 +4,7 @@ title: กฎ DNS
 
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: กฎ DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -545,6 +549,12 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 จับคู่ที่อยู่ของอินเทอร์เฟซเริ่มต้น
 
+#### gateway_mac_address
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+จับคู่ที่อยู่ MAC ของเกตเวย์เริ่มต้น
+
 #### source_mac_address
 
 <Callout type="info" title="ตั้งแต่ sing-box 1.14.0" />
@@ -584,6 +594,7 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 | `openvpn`     | จับคู่โดเมน split DNS และโดเมนการค้นหาที่เซิร์ฟเวอร์ VPN ส่งมา                       |
 | `openconnect` | จับคู่โดเมน split DNS และโดเมนการค้นหาที่เซิร์ฟเวอร์ VPN ส่งมา                       |
 | `ikev2`       | จับคู่โดเมน split DNS ที่เซิร์ฟเวอร์ VPN ส่งมา                                      |
+| `sstp`        | จับคู่โดเมนค้นหาที่เซิร์ฟเวอร์ VPN ประกาศมา                                      |
 | `resolved`    | จับคู่โดเมน split DNS และโดเมนการค้นหาจากลิงก์ systemd-resolved                     |
 
 #### dns_server_address
@@ -601,6 +612,7 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 | `openvpn`     | จับคู่เซิร์ฟเวอร์ DNS ที่เซิร์ฟเวอร์ VPN ส่งมา          |
 | `openconnect` | จับคู่เซิร์ฟเวอร์ DNS ที่เซิร์ฟเวอร์ VPN ส่งมา          |
 | `ikev2`       | จับคู่เซิร์ฟเวอร์ DNS ที่เซิร์ฟเวอร์ VPN ส่งมา          |
+| `sstp`        | จับคู่เซิร์ฟเวอร์ DNS ที่เจรจาผ่าน SSTP          |
 
 #### dns_search_domain
 
@@ -617,6 +629,7 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 | `openvpn`     | จับคู่โดเมนการค้นหาที่เซิร์ฟเวอร์ VPN ส่งมา             |
 | `openconnect` | จับคู่โดเมนการค้นหาที่เซิร์ฟเวอร์ VPN ส่งมา             |
 | `ikev2`       | จับคู่โดเมน split DNS ที่เซิร์ฟเวอร์ VPN ส่งมา          |
+| `sstp`        | จับคู่โดเมนค้นหาที่เซิร์ฟเวอร์ VPN ประกาศมา          |
 
 #### wifi_ssid
 

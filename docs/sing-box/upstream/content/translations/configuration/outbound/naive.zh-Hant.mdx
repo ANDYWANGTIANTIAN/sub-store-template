@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0 中的變更">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### 結構
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // 撥號欄位
+
+  // 已棄用
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ NaiveProxy 出站僅在 Apple 平台、Android、Windows 和特定 Linux 建置�
 
 #### stream_receive_window
 
-流量控制視窗。
+每個串流的初始接收視窗。
 
-啟用 `quic` 時，此項設定 QUIC 串流的初始接收視窗，預設使用 `6 MB`。
+#### connection_receive_window
 
-否則，此項設定 HTTP/2 工作階段接收視窗，串流接收視窗則設為其一半；在 iOS 上預設使用 `4 MB`，在其他平台上預設使用 `128 MB`。
+連線上所有串流共用的初始接收視窗。
+
+升級至 sing-box 1.15.0 時，請參閱[遷移指南](/migration/#遷移-naive-接收視窗)。
+
+#### connection_rotation_interval
+
+超過此間隔後，新請求將使用新的 HTTP/2 或 QUIC 連線。
+
+在 Android 上預設為 `10m`，在其他平台上預設為 `30m`。
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC 壅塞控制演算法。
 
 預設使用 `cubic`（NaiveProxy 所基於的 Chromium 的預設值）。
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-僅在啟用 `quic` 時使用。
-
-</Callout>
-
-QUIC 工作階段的初始接收視窗。
-
-預設使用 `15 MB`。
-
 #### tls
 
 **必填**
@@ -136,3 +145,14 @@ TLS 設定，請參閱 [TLS](/configuration/shared/tls/#出站)。
 ### 撥號欄位
 
 請參閱[撥號欄位](/configuration/shared/dial/)了解詳情。
+
+### 已棄用欄位
+
+#### quic_session_receive_window
+
+<Callout type="error" title="已在 sing-box 1.15.0 中棄用">
+
+此欄位在 sing-box 1.17.0 中移除前仍受支援。
+請改用 [`connection_receive_window`](#connection_receive_window)。
+
+</Callout>

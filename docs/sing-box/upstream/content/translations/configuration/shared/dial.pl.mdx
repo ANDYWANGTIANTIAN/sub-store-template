@@ -2,6 +2,13 @@
 title: Pola wybierania
 ---
 
+<Callout type="info" title="Zmiany w sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Zmiany w sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Interfejs sieciowy, do którego następuje powiązanie.
 
 #### inet4_bind_address
 
-Adres IPv4, z którym następuje powiązanie.
+<Callout type="info" title="Zmiany w sing-box 1.15.0">
+
+Można teraz podać prefiks CIDR, aby wybrać pasujący do niego adres lokalny.
+
+</Callout>
+
+Adres lub prefiks IPv4, z którym następuje powiązanie.
 
 #### inet6_bind_address
 
-Adres IPv6, z którym następuje powiązanie.
+<Callout type="info" title="Zmiany w sing-box 1.15.0">
+
+Można teraz podać prefiks CIDR, aby wybrać pasujący do niego adres lokalny.
+
+</Callout>
+
+Adres lub prefiks IPv6, z którym następuje powiązanie.
 
 #### bind_address_no_port
 

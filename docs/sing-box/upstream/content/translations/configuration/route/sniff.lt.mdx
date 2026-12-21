@@ -2,6 +2,12 @@
 title: Protokolų atpažinimas
 ---
 
+<Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
+
+- ➕ [WireGuard ir Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Pakeitimai sing-box 1.10.0 versijoje">
 
 ➕ QUIC kliento tipo aptikimo palaikymas QUIC protokolui  
@@ -17,18 +23,20 @@ Maršrutizavimo taisyklės veiksmas [`sniff`](/configuration/route/rule_action/#
 
 #### Palaikomi protokolai [#supported-protocols]
 
-| Tinklas |  Protokolas  | Domeno vardas |     Klientas      |
-|:-------:|:------------:|:-------------:|:-----------------:|
-|   TCP   |    `http`    |     Host      |         /         |
-|   TCP   |    `tls`     | Serverio vardas |       /         |
-|   UDP   |    `quic`    | Serverio vardas | QUIC kliento tipas |
-|   UDP   |    `stun`    |       /       |         /         |
-| TCP/UDP |    `dns`     |       /       |         /         |
-| TCP/UDP | `bittorrent` |       /       |         /         |
-|   UDP   |    `dtls`    |       /       |         /         |
-|   TCP   |    `ssh`     |       /       | SSH kliento vardas |
-|   TCP   |    `rdp`     |       /       |         /         |
-|   UDP   |    `ntp`     |       /       |         /         |
+| Tinklas |    Protokolas     | Domeno vardas |     Klientas      |
+|:-------:|:-----------------:|:-------------:|:-----------------:|
+|   TCP   |      `http`       |     Host      |         /         |
+|   TCP   |       `tls`       | Serverio vardas |       /         |
+|   UDP   |      `quic`       | Serverio vardas | QUIC kliento tipas |
+|   UDP   |      `stun`       |       /       |    `tailscale`    |
+|   UDP   |    `wireguard`    |       /       |         /         |
+|   UDP   | `tailscale-disco` |       /       |    `tailscale`    |
+| TCP/UDP |       `dns`       |       /       |         /         |
+| TCP/UDP |   `bittorrent`    |       /       |         /         |
+|   UDP   |      `dtls`       |       /       |         /         |
+|   TCP   |       `ssh`       |       /       | SSH kliento vardas |
+|   TCP   |       `rdp`       |       /       |         /         |
+|   UDP   |       `ntp`       |       /       |         /         |
 
 |       QUIC klientas        |   Tipas    |
 |:--------------------------:|:----------:|

@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+### Struktur [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Felter [#fields]
+
+#### endpoint
+
+**Påkrævet**
+
+Tagget for [SSTP-klientendpointet](/configuration/endpoint/sstp-client/).
+
+DNS-forespørgsler sendes gennem slutpunktet til de DNS-servere, som SSTP-serveren annoncerer.
+
+#### accept_default_resolvers
+
+Brug VPN’ens DNS-servere til forespørgsler uden for de annoncerede søgedomæner.
+
+#### accept_search_domain
+
+Prøv hvert annonceret søgedomæne i rækkefølge ved opslag af et navn med en enkelt etiket.
+
+### Eksempel [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

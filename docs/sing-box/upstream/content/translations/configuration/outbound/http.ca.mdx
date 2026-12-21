@@ -19,6 +19,7 @@ La sortida `http` és un client de servidor intermediari HTTP CONNECT.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Camps HTTP2 / Camps QUIC
@@ -75,6 +76,12 @@ Amb `3`, els [Camps HTTP2](#http2-fields) se substitueixen pels [Camps QUIC](#qu
 <Callout type="info" title="Des de sing-box 1.15.0" />
 
 Desactiva el retorn automàtic a una versió d’HTTP inferior.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Des de sing-box 1.15.0" />
+
+Consulta [Client HTTP](/configuration/shared/http-client/#connection_rotation_interval) per a la rotació de connexions HTTP/2 i HTTP/3.
 
 #### tls
 

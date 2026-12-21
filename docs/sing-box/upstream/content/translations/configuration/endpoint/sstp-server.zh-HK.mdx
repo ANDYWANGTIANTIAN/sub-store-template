@@ -1,0 +1,129 @@
+---
+title: SSTP 伺服器
+---
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+`sstp-server` 端點是 [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) 伺服器。
+
+## 結構
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // 監聽欄位
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT 欄位
+}
+```
+
+## 監聽欄位
+
+詳情請參閱[監聽欄位](/configuration/shared/listen/)。
+
+`listen_port` 是 SSTP 使用的 TCP 連接埠，預設為 `443`。
+
+## 欄位
+
+### tls
+
+**必填**
+
+TLS 設定，請參閱 [TLS](/configuration/shared/tls/#入站)。
+
+EAP-TLS 與 PEAP 使用與 SSTP 相同的伺服器證書。
+
+### address
+
+**必填**
+
+帶有前綴長度的隧道地址。伺服器使用每個指定的地址，並從前綴內的其餘地址分配用戶端地址。
+
+### users
+
+用於 PPP 認證的用戶名稱與密碼。認證後的用戶名稱可供 [auth_user](/configuration/route/rule/#auth_user) 路由規則使用。
+
+### users.address
+
+為該用戶預留、位於 [address](#address) 範圍內的 IP 前綴列表。
+
+### auth_methods
+
+按偏好順序排列的 [PPP 認證方式](/configuration/endpoint/sstp-client/#auth_methods)。
+
+設定 [users](#users) 或 [eap_tls](#eap_tls) 以要求 PPP 認證。
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+用於 EAP-TLS 用戶端認證的受信任 CA 證書，PEM 格式，或 PEM 檔案路徑。
+
+設定 `eap_tls` 時必填。
+
+### mppe
+
+在 PPP 協商期間要求 Microsoft 點對點加密（MPPE）。
+
+### advertise_routes
+
+透過 DHCPv4 無類別靜態路由與 IPv6 路由器通告向用戶端通告的 IP 前綴列表。
+
+### dns
+
+向用戶端通告的 DNS 伺服器地址。
+
+### search_domains
+
+向用戶端通告的 DNS 搜尋域名。
+
+### wins
+
+向用戶端通告的 Windows 互聯網名稱服務（WINS）伺服器 IPv4 地址。
+
+### system
+
+使用系統介面。
+
+需要特權。
+
+### name
+
+系統介面的自訂介面名稱。
+
+### mtu
+
+PPP 負載的最大位元組數。
+
+## UDP NAT 欄位
+
+詳情請參閱 [UDP NAT 欄位](/configuration/shared/udp-nat/)。

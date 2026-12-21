@@ -1,0 +1,140 @@
+---
+title: SSTP İstemcisi
+---
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+`sstp-client` uç noktası bir [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) istemcisidir.
+
+## Yapı [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT alanları
+  ... // Dial alanları
+}
+```
+
+## Alanlar [#fields]
+
+### server
+
+**Zorunlu**
+
+SSTP sunucusunun adresi.
+
+### server_port
+
+SSTP sunucusunun bağlantı noktası.
+
+### host
+
+HTTP `Host` üstbilgisi.
+
+### tls
+
+**Zorunlu**
+
+TLS yapılandırması, bkz. [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Parola tabanlı PPP kimlik doğrulaması için kimlik bilgileri. Kullanıcı adı bir Windows etki alanı içerebilir.
+
+### identity
+
+Dış EAP kimliği.
+
+### auth_methods
+
+Tercih sırasına göre PPP kimlik doğrulama yöntemleri.
+
+| Değer | Yöntem |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | EAP-MSCHAPv2 veya EAP-TLS ile PEAPv0 |
+
+### eap_tls
+
+EAP-TLS ve PEAP için TLS yapılandırması.
+
+#### server_name, insecure
+
+İç TLS bağlantısının sunucu adı ve sertifika doğrulama ayarları. Ayrıntılar için [TLS](/configuration/shared/tls/#outbound) bölümüne bakın.
+
+#### certificate, certificate_path
+
+PEM biçiminde güvenilen CA sertifikaları veya PEM dosyalarının yolları.
+
+#### client_certificate, client_certificate_path
+
+PEM biçiminde istemci sertifika zinciri veya zincirin dosya yolu. EAP-TLS için zorunludur.
+
+#### client_key, client_key_path
+
+PEM biçiminde istemci özel anahtarı veya anahtarın dosya yolu. EAP-TLS için zorunludur.
+
+### mppe
+
+PPP görüşmesi sırasında Microsoft Noktadan Noktaya Şifreleme (MPPE) ister.
+
+### system
+
+Sistem arayüzünü kullanır.
+
+Ayrıcalık gerektirir.
+
+### name
+
+Sistem arayüzü için özel arayüz adı.
+
+### mtu
+
+Bayt cinsinden en büyük PPP yükü boyutu.
+
+### on_demand
+
+Gerektiğinde uç nokta bağlantısının kesilmesine izin verir.
+
+## UDP NAT alanları [#udp-nat-fields]
+
+Ayrıntılar için [UDP NAT alanları](/configuration/shared/udp-nat/) bölümüne bakın.
+
+## Dial alanları [#dial-fields]
+
+Ayrıntılar için [Dial alanları](/configuration/shared/dial/) bölümüne bakın.

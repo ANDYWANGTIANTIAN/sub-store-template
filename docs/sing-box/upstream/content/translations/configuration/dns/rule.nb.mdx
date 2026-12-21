@@ -4,6 +4,7 @@ title: DNS-regel
 
 <Callout type="info" title="Endringer i sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS-regel
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Støttes bare på Linux, Windows og macOS.
 
 Samsvar med adressen til standardgrensesnittet.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Match standardgatewayens MAC-adresse.
+
 #### source_mac_address
 
 <Callout type="info" title="Siden sing-box 1.14.0" />
@@ -588,6 +598,7 @@ Samsvar med de foretrukne domenene til de angitte DNS-serverne.
 | `openvpn`     | Samsvarer med split DNS- og søkedomener som VPN-serveren sender ut |
 | `openconnect` | Samsvarer med split DNS- og søkedomener som VPN-serveren sender ut |
 | `ikev2` | Samsvarer med split DNS-domener som VPN-serveren sender ut |
+| `sstp`  | Samsvarer med søkedomener som VPN-serveren annonserer |
 | `resolved` | Samsvarer med split DNS- og søkedomener fra systemd-resolved-lenker |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Samsvar med serveradressene til de angitte DNS-serverne.
 | `openvpn` | Samsvarer med DNS-servere som VPN-serveren sender ut |
 | `openconnect` | Samsvarer med DNS-servere som VPN-serveren sender ut |
 | `ikev2` | Samsvarer med DNS-servere som VPN-serveren sender ut |
+| `sstp`  | Samsvarer med DNS-servere som er forhandlet frem over SSTP |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Samsvar med søkedomenene til de angitte DNS-serverne.
 | `openvpn` | Samsvarer med søkedomener som VPN-serveren sender ut |
 | `openconnect` | Samsvarer med søkedomener som VPN-serveren sender ut |
 | `ikev2` | Samsvarer med split DNS-domener som VPN-serveren sender ut |
+| `sstp`  | Samsvarer med søkedomener som VPN-serveren annonserer |
 
 #### wifi_ssid
 

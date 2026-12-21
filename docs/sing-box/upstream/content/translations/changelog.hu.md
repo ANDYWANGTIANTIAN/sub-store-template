@@ -2,6 +2,88 @@
 title: Változásnapló
 ---
 
+#### 1.15.0-beta.4
+
+* [Kapcsolatrotáció](/configuration/shared/http-client/#connection_rotation_interval) a HTTP/2- és HTTP/3-kliensekhez **1**
+* Egységes HTTP/2- és QUIC-fogadásiablak-beállítások a NaiveProxy outboundhoz **2**
+* A WireGuard és a Tailscale protokoll felismerése
+* Új `route_only` beállítás a `resolve` szabályművelethez **3**
+* Javítások és fejlesztések
+
+**1**:
+
+A [NaiveProxy outbound](/configuration/outbound/naive/#connection_rotation_interval) esetében a `connection_rotation_interval` alapértelmezett értéke Androidon `10m`, más platformokon `30m`.
+
+**2**:
+
+HTTP/2 esetén a `stream_receive_window` mostantól minden egyes adatfolyamra külön vonatkozik. A kapcsolat ablakát a `connection_receive_window` beállítás szabályozza.
+
+A `quic_session_receive_window` beállítás elavult, és a sing-box 1.17.0 verziójában megszűnik. Lásd a [Migráció](/migration/#migrate-naive-receive-windows) című útmutatót.
+
+**3**:
+
+A [`route_only`](/configuration/route/rule_action/#route_only) lehetővé teszi, hogy a sing-box IP-cím alapján irányítsa a forgalmat, miközben a céltartományt továbbítja az ezt támogató proxyknak.
+
+#### 1.15.0-beta.3
+
+* Javítások és fejlesztések
+
+#### 1.15.0-beta.2
+
+* Bemutatkozik új natív Windows-kliensünk **1**
+* SSTP-kliens és -szerver támogatása **2**
+* Felhasználónkénti címkészletek a VPN-szerverekhez **3**
+* Új szabályelem: `gateway_mac_address` **4**
+* Új TLS-fragmentálási módszer: `disorder` **5**
+* CIDR-előtagok támogatása a kötési címekben **6**
+* Javítások és fejlesztések
+
+**1**:
+
+Új natív [Windows-kliensünket](/clients/desktop/) saját [tárolóban](https://github.com/SagerNet/sing-box-for-windows) fejlesztjük, és a sing-box mellett a [GitHub Releases](https://github.com/SagerNet/sing-box/releases) oldalon terjesztjük.
+
+**2**:
+
+Lásd az [SSTP-kliens](/configuration/endpoint/sstp-client/), az [SSTP-szerver](/configuration/endpoint/sstp-server/) és az [SSTP DNS-szerver](/configuration/dns/server/sstp/) leírását.
+
+**3**:
+
+A `users.address` a szerver címkészletén belül IP-előtagokat foglal le az egyes felhasználók számára.
+
+Lásd az [OpenVPN-szerver](/configuration/endpoint/openvpn-server/#usersaddress), az [IKEv2-szerver](/configuration/endpoint/ikev2-server/#usersaddress), a [MASQUE-szerver](/configuration/endpoint/masque-server/#usersaddress) és az [SSTP-szerver](/configuration/endpoint/sstp-server/#usersaddress) leírását.
+
+**4**:
+
+Lásd az [Útválasztási szabály](/configuration/route/rule/#gateway_mac_address) és a [DNS-szabály](/configuration/dns/rule/#gateway_mac_address) leírását.
+
+**5**:
+
+A `disorder` a TLS-kézfogást több TCP-szegmensre bontja, és ezeket felcserélt sorrendben kézbesíti.
+
+A [`fragment`](/configuration/shared/tls/#fragment) és a [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) mostantól a `segment`, `disorder` vagy `record` értéket fogadja el.
+
+A `fragment` és a `tls_fragment` logikai értékei, valamint a `record_fragment` és a `tls_record_fragment` beállítás elavultak, és a sing-box 1.17.0 verziójában megszűnnek. Lásd a [Migráció](/migration/#migrate-tls-fragmentation-options) című útmutatót.
+
+**6**:
+
+Az [`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) és az [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) mostantól CIDR-előtagokat is elfogad a megfelelő helyi cím kiválasztásához.
+
+#### 1.14.10
+
+* A CCM és OCM szolgáltatások eltávolítása **1**
+* Az asztali kliensek 32 bites buildjeinek megszüntetése **2**
+* Javítások és fejlesztések
+
+**1**:
+
+Ennek a használatnak nincs értéke; használja helyette az ADE-t. Mindkét szolgáltatás régóta nem képes megfelelően működni, és kockázatokkal jár.
+
+Lásd az [Elavult funkciók listája](/deprecated/#ccm-és-ocm-szolgáltatások) című oldalt.
+
+**2**:
+
+A Windows x86 és Linux armv7l rendszerekre készült asztali kliensbuildek már nem érhetők el, mert az Electron mindkét platform támogatását megszüntette.
+
 #### 1.15.0-beta.1
 
 * IKEv2-kliens és -szerver támogatása **1**
@@ -1055,9 +1137,9 @@ A régebbi macOS-verziókhoz készült, `-legacy-macos-10.13` utótagú bináris
 
 Lásd az [OCM](/configuration/service/ocm) leírását.
 
-#### 1.12.24
+#### 1.12.25
 
-* Javítások és fejlesztések
+* Javítások átültetése korábbi verziókra
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ A Chromium kódbázisának ezt a frissítését a Project S tartja karban. Nem h
 
 * Javítások és fejlesztések
 
-#### 1.12.14
+#### 1.12.24
 
 * Javítások átültetése korábbi verziókra
 

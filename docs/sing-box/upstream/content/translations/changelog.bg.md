@@ -2,6 +2,88 @@
 title: Списък с промени
 ---
 
+#### 1.15.0-beta.4
+
+* Добавена е [ротация на връзките](/configuration/shared/http-client/#connection_rotation_interval) за HTTP/2 и HTTP/3 клиенти **1**
+* Обединени са настройките на приемния прозорец за HTTP/2 и QUIC в изхода NaiveProxy **2**
+* Добавено е разпознаване на протоколите WireGuard и Tailscale
+* Добавена е опцията `route_only` към действието `resolve` на правилата **3**
+* Поправки и подобрения
+
+**1**:
+
+За [изхода NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval) стойността по подразбиране на `connection_rotation_interval` е `10m` на Android и `30m` на другите платформи.
+
+**2**:
+
+При HTTP/2 `stream_receive_window` вече се прилага за всеки поток поотделно. Използвайте `connection_receive_window` за прозореца на връзката.
+
+Опцията `quic_session_receive_window` е остаряла и ще бъде премахната в sing-box 1.17.0. Вижте [Миграция](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) позволява на sing-box да маршрутизира по IP адрес, като същевременно препраща домейна на дестинацията към проксита, които поддържат това.
+
+#### 1.15.0-beta.3
+
+* Поправки и подобрения
+
+#### 1.15.0-beta.2
+
+* Представяме новия ни нативен клиент за Windows **1**
+* Добавена е поддръжка за клиенти и сървъри SSTP **2**
+* Добавени са адресни пулове за отделни потребители във VPN сървърите **3**
+* Добавено е условието `gateway_mac_address` за правилата **4**
+* Добавен е методът `disorder` за фрагментиране на TLS **5**
+* Добавена е поддръжка на CIDR префикси в адресите за обвързване **6**
+* Поправки и подобрения
+
+**1**:
+
+Новият ни нативен [клиент за Windows](/clients/desktop/) се разработва в собствено [хранилище](https://github.com/SagerNet/sing-box-for-windows) и се разпространява заедно със sing-box в [изданията в GitHub](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Вижте [SSTP клиент](/configuration/endpoint/sstp-client/), [SSTP сървър](/configuration/endpoint/sstp-server/) и [DNS сървър за SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` запазва IP префикси от адресния пул на сървъра за отделни потребители.
+
+Вижте [Сървър OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 сървър](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE сървър](/configuration/endpoint/masque-server/#usersaddress) и [SSTP сървър](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Вижте [Правило за маршрутизиране](/configuration/route/rule/#gateway_mac_address) и [Правило за DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` фрагментира TLS ръкостискането на няколко TCP сегмента, доставяни в разбъркан ред.
+
+[`fragment`](/configuration/shared/tls/#fragment) и [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) вече приемат `segment`, `disorder` или `record`.
+
+Булевите стойности за `fragment` и `tls_fragment`, както и `record_fragment` и `tls_record_fragment`, са остарели и ще бъдат премахнати в sing-box 1.17.0. Вижте [Миграция](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) и [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) вече приемат CIDR префикси, за да избират съответстващ локален адрес.
+
+#### 1.14.10
+
+* Премахнати са услугите CCM и OCM **1**
+* Спрени са 32-битовите компилации на настолните клиенти **2**
+* Поправки и подобрения
+
+**1**:
+
+Тази употреба няма стойност; използвайте ADE вместо това. И двете услуги отдавна не могат да работят правилно и крият рискове.
+
+Вижте [Списък на отхвърлените функции](/deprecated/#услугите-ccm-и-ocm).
+
+**2**:
+
+Компилациите на настолния клиент за Windows x86 и Linux armv7l вече не се предлагат, тъй като Electron прекрати поддръжката и на двете платформи.
+
 #### 1.15.0-beta.1
 
 * Добавена е поддръжка за клиенти и сървъри IKEv2 **1**
@@ -1055,9 +1137,9 @@ sing-box вече предоставя JSON Schema за конфигурация
 
 Вижте [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Поправки и подобрения
+* Пренесени са поправки от по-нова версия
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ sing-box вече предоставя JSON Schema за конфигурация
 
 * Поправки и подобрения
 
-#### 1.12.14
+#### 1.12.24
 
 * Пренесени са поправки от по-нова версия
 

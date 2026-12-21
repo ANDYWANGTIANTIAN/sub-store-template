@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Struktūra [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Dial laukai
+
+  // Pasenę
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Papildomos antraštės, siunčiamos HTTP užklausose.
 
 #### stream_receive_window
 
-Srauto valdymo langas.
+Pradinis kiekvieno srauto priėmimo langas.
 
-Kai įjungtas `quic`, jis nustato pradinį QUIC srauto priėmimo langą; numatytoji reikšmė – `6 MB`.
+#### connection_receive_window
 
-Kitu atveju jis nustato HTTP/2 seanso priėmimo langą, srauto priėmimo langas nustatomas perpus mažesnis; pagal numatytuosius nustatymus `4 MB` iOS sistemoje ir `128 MB` kitose platformose.
+Pradinis priėmimo langas, bendras visiems ryšio srautams.
+
+Atnaujindami į sing-box 1.15.0, žr. [Perkėlimas](/migration/#migrate-naive-receive-windows).
+
+#### connection_rotation_interval
+
+Praėjus šiam intervalui, naujos užklausos naudoja naują HTTP/2 arba QUIC ryšį.
+
+Numatytoji reikšmė – `10m` Android sistemoje ir `30m` kitose platformose.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC spūsčių valdymo algoritmas.
 
 Numatytoji reikšmė – `cubic` (Chromium, kuriuo pagrįstas NaiveProxy, numatytoji reikšmė).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Naudojama tik kai įjungtas `quic`.
-
-</Callout>
-
-Pradinis QUIC seanso priėmimo langas.
-
-Numatytoji reikšmė – `15 MB`.
-
 #### tls
 
 **Privaloma**
@@ -136,3 +145,14 @@ Savirašiai (self-signed) sertifikatai reikšmingai pakeičia srauto elgseną, o
 ### Dial laukai [#dial-fields]
 
 Išsamiau žr. [Dial laukai](/configuration/shared/dial/).
+
+### Nenaudotini laukai [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Nenaudotina nuo sing-box 1.15.0">
+
+Šis laukas palaikomas iki jo pašalinimo sing-box 1.17.0 versijoje.
+Vietoj jo naudokite [`connection_receive_window`](#connection_receive_window).
+
+</Callout>

@@ -2,6 +2,88 @@
 title: మార్పుల జాబితా
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2, HTTP/3 క్లయింట్‌లకు [కనెక్షన్ రొటేషన్](/configuration/shared/http-client/#connection_rotation_interval) జోడించబడింది **1**
+* NaiveProxy అవుట్‌బౌండ్ కోసం HTTP/2, QUIC రిసీవ్ విండో సెట్టింగ్‌లు ఏకీకృతం చేయబడ్డాయి **2**
+* WireGuard, Tailscale ప్రోటోకాల్ స్నిఫింగ్ జోడించబడింది
+* `resolve` నియమ చర్యకు `route_only` జోడించబడింది **3**
+* దోష పరిష్కారాలు, మెరుగుదలలు
+
+**1**:
+
+[NaiveProxy అవుట్‌బౌండ్](/configuration/outbound/naive/#connection_rotation_interval) కోసం, `connection_rotation_interval` డిఫాల్ట్ విలువ Androidలో `10m`, ఇతర ప్లాట్‌ఫామ్‌లలో `30m`.
+
+**2**:
+
+HTTP/2 కోసం, `stream_receive_window` ఇప్పుడు ప్రతి స్ట్రీమ్‌కు విడిగా వర్తిస్తుంది. కనెక్షన్ విండో కోసం `connection_receive_window` ఉపయోగించండి.
+
+`quic_session_receive_window` ఉపసంహరణకు గుర్తించబడింది. ఇది sing-box 1.17.0లో తొలగించబడుతుంది. [మైగ్రేషన్](/migration/#migrate-naive-receive-windows) చూడండి.
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) ద్వారా sing-box IP చిరునామా ఆధారంగా రూట్ చేస్తూనే, దీనికి మద్దతిచ్చే ప్రాక్సీలకు గమ్య డొమైన్‌ను ఫార్వర్డ్ చేస్తుంది.
+
+#### 1.15.0-beta.3
+
+* దోష పరిష్కారాలు, మెరుగుదలలు
+
+#### 1.15.0-beta.2
+
+* మా కొత్త నేటివ్ Windows క్లయింట్ పరిచయం **1**
+* SSTP క్లయింట్, సర్వర్‌లకు మద్దతు జోడించబడింది **2**
+* VPN సర్వర్‌లకు ఒక్కో వినియోగదారుకు ప్రత్యేక చిరునామా పూల్‌లు జోడించబడ్డాయి **3**
+* `gateway_mac_address` నియమ అంశం జోడించబడింది **4**
+* `disorder` TLS ఫ్రాగ్మెంటేషన్ పద్ధతి జోడించబడింది **5**
+* బైండ్ చిరునామాల్లో CIDR ప్రిఫిక్స్‌లకు మద్దతు **6**
+* దోష పరిష్కారాలు, మెరుగుదలలు
+
+**1**:
+
+మా కొత్త నేటివ్ [Windows క్లయింట్](/clients/desktop/) దాని సొంత [రిపోజిటరీ](https://github.com/SagerNet/sing-box-for-windows)లో అభివృద్ధి చేయబడుతోంది. ఇది sing-boxతో పాటు [GitHub Releases](https://github.com/SagerNet/sing-box/releases)లో పంపిణీ చేయబడుతుంది.
+
+**2**:
+
+[SSTP క్లయింట్](/configuration/endpoint/sstp-client/), [SSTP సర్వర్](/configuration/endpoint/sstp-server/), [SSTP DNS సర్వర్](/configuration/dns/server/sstp/) చూడండి.
+
+**3**:
+
+`users.address` సర్వర్ చిరునామా పూల్‌లో ఒక్కో వినియోగదారు కోసం IP ప్రిఫిక్స్‌లను రిజర్వ్ చేస్తుంది.
+
+[OpenVPN సర్వర్](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 సర్వర్](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE సర్వర్](/configuration/endpoint/masque-server/#usersaddress), [SSTP సర్వర్](/configuration/endpoint/sstp-server/#usersaddress) చూడండి.
+
+**4**:
+
+[రూట్ నియమం](/configuration/route/rule/#gateway_mac_address), [DNS నియమం](/configuration/dns/rule/#gateway_mac_address) చూడండి.
+
+**5**:
+
+`disorder` TLS హ్యాండ్‌షేక్‌ను బహుళ TCP సెగ్మెంట్‌లుగా విభజించి, వాటిని క్రమం తప్పించి పంపుతుంది.
+
+[`fragment`](/configuration/shared/tls/#fragment), [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) ఇప్పుడు `segment`, `disorder` లేదా `record`ను అంగీకరిస్తాయి.
+
+`fragment`, `tls_fragment` కోసం బూలియన్ విలువలు, అలాగే `record_fragment`, `tls_record_fragment` ఉపసంహరణకు గుర్తించబడ్డాయి. ఇవి sing-box 1.17.0లో తొలగించబడతాయి. [మైగ్రేషన్](/migration/#migrate-tls-fragmentation-options) చూడండి.
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address), [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) ఇప్పుడు CIDR ప్రిఫిక్స్‌లను అంగీకరించి, సరిపోలే స్థానిక చిరునామాను ఎంచుకుంటాయి.
+
+#### 1.14.10
+
+* CCM, OCM సేవలు తొలగించబడ్డాయి **1**
+* డెస్క్‌టాప్ క్లయింట్‌ల 32-బిట్ బిల్డ్‌లు నిలిపివేయబడ్డాయి **2**
+* దోష పరిష్కారాలు, మెరుగుదలలు
+
+**1**:
+
+ఈ వినియోగానికి ఎటువంటి విలువ లేదు; బదులుగా ADE ఉపయోగించండి. రెండు సేవలూ చాలా కాలంగా సరిగ్గా పనిచేయలేకపోతున్నాయి మరియు ప్రమాదాలను కలిగి ఉన్నాయి.
+
+[ఉపసంహరించిన ఫీచర్లు](/deprecated/#ccm-మరియు-ocm-సేవలు) చూడండి.
+
+**2**:
+
+Electron రెండు ప్లాట్‌ఫామ్‌లకూ మద్దతును నిలిపివేసినందున, Windows x86, Linux armv7l కోసం డెస్క్‌టాప్ క్లయింట్ బిల్డ్‌లు ఇకపై అందించబడవు.
+
 #### 1.15.0-beta.1
 
 * IKEv2 క్లయింట్, సర్వర్‌లకు మద్దతు జోడించబడింది **1**
@@ -1055,9 +1137,9 @@ DNS నియమాల్లో `ip_version`, `query_type`తో పాటు �
 
 [OCM](/configuration/service/ocm) చూడండి.
 
-#### 1.12.24
+#### 1.12.25
 
-* దోష పరిష్కారాలు, మెరుగుదలలు
+* పరిష్కారాలు పాత వెర్షన్‌కు వర్తింపజేయబడ్డాయి
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ MAC చిరునామాతో TUN రూటింగ్‌ను కొన�
 
 * దోష పరిష్కారాలు, మెరుగుదలలు
 
-#### 1.12.14
+#### 1.12.24
 
 * పరిష్కారాలు పాత వెర్షన్‌కు వర్తింపజేయబడ్డాయి
 

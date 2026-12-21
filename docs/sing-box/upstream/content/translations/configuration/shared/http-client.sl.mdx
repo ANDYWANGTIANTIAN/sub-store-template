@@ -17,6 +17,7 @@ Kadar je objekt:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // Polja HTTP2
@@ -61,6 +62,7 @@ Nepodprta polja:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * Polja HTTP2
 * Polja QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ Nepodprta polja:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Kadar je vrednost `3`, se [Polja HTTP2](#http2-fields) nadomestijo s [Polja QUIC
 #### disable_version_fallback
 
 Onemogoči samodejni preklop na nižjo različico HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Po tem intervalu naslednja zahteva HTTP/2 ali HTTP/3 uporabi novo povezavo.
+
+Privzeto onemogočeno.
 
 #### headers
 

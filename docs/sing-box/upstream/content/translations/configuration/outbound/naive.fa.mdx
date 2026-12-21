@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="تغییرات در sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### ساختار [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // فیلدهای Dial
+
+  // منسوخ‌شده
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ title: Naive
 
 #### stream_receive_window
 
-پنجرهٔ کنترل جریان.
+پنجرهٔ دریافت اولیه برای هر جریان.
 
-وقتی `quic` فعال باشد، پنجرهٔ دریافت اولیهٔ جریان QUIC را تنظیم می‌کند و به‌طور پیش‌فرض از `6 MB` استفاده می‌شود.
+#### connection_receive_window
 
-در غیر این صورت، پنجرهٔ دریافت نشست HTTP/2 را تنظیم می‌کند، پنجرهٔ دریافت جریان روی نصف آن تنظیم می‌شود و به‌طور پیش‌فرض در iOS از `4 MB` و در سکوهای دیگر از `128 MB` استفاده می‌شود.
+پنجرهٔ دریافت اولیهٔ مشترک بین همهٔ جریان‌های یک اتصال.
+
+هنگام ارتقا به sing-box 1.15.0، [مهاجرت](/migration/#migrate-naive-receive-windows) را ببینید.
+
+#### connection_rotation_interval
+
+پس از این بازه، درخواست‌های جدید از یک اتصال HTTP/2 یا QUIC جدید استفاده می‌کنند.
+
+مقدار پیش‌فرض روی Android برابر `10m` و روی سکوهای دیگر برابر `30m` است.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ title: Naive
 
 به‌طور پیش‌فرض از `cubic` استفاده می‌شود (پیش‌فرض Chromium که NaiveProxy بر پایهٔ آن است).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-فقط وقتی `quic` فعال باشد استفاده می‌شود.
-
-</Callout>
-
-پنجرهٔ دریافت اولیهٔ نشست QUIC.
-
-به‌طور پیش‌فرض از `15 MB` استفاده می‌شود.
-
 #### tls
 
 **الزامی**
@@ -136,3 +145,14 @@ title: Naive
 ### فیلدهای Dial [#dial-fields]
 
 برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/) را ببینید.
+
+### فیلدهای منسوخ‌شده [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="منسوخ‌شده در sing-box 1.15.0">
+
+این فیلد تا زمان حذف در sing-box 1.17.0 همچنان پشتیبانی می‌شود.
+به‌جای آن از [`connection_receive_window`](#connection_receive_window) استفاده کنید.
+
+</Callout>

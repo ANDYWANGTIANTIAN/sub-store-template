@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="التغييرات في sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### الهيكل [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // حقول الاتصال
+
+  // مهمل
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ title: Naive
 
 #### stream_receive_window
 
-نافذة التحكم في التدفق.
+نافذة الاستقبال الأولية لكل تدفق.
 
-عند تفعيل `quic`، يعيّن نافذة الاستقبال الأولية لتدفق QUIC، ويُستخدم `6 MB` افتراضيًا.
+#### connection_receive_window
 
-وإلا فإنه يعيّن نافذة الاستقبال لجلسة HTTP/2، وتُعيَّن نافذة استقبال التدفق إلى نصفها، ويُستخدم `4 MB` افتراضيًا على iOS و`128 MB` على المنصات الأخرى.
+نافذة الاستقبال الأولية المشتركة بين جميع التدفقات على اتصال واحد.
+
+راجع [الترحيل](/migration/#migrate-naive-receive-windows) عند الترقية إلى sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+بعد انقضاء هذه المدة، تستخدم الطلبات الجديدة اتصال HTTP/2 أو QUIC جديدًا.
+
+القيمة الافتراضية هي `10m` على Android و`30m` على المنصات الأخرى.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ title: Naive
 
 يُستخدم `cubic` افتراضيًا (وهو الافتراضي في Chromium الذي يستند إليه NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-يُستخدم فقط عند تفعيل `quic`.
-
-</Callout>
-
-نافذة الاستقبال الأولية لجلسة QUIC.
-
-يُستخدم `15 MB` افتراضيًا.
-
 #### tls
 
 **مطلوب**
@@ -136,3 +145,14 @@ title: Naive
 ### حقول الاتصال [#dial-fields]
 
 راجع [حقول الاتصال](/configuration/shared/dial/) للتفاصيل.
+
+### الحقول المُهمَلة [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="مُهمَل في sing-box 1.15.0">
+
+يظل هذا الحقل مدعومًا حتى إزالته في sing-box 1.17.0.
+استخدم [`connection_receive_window`](#connection_receive_window) بدلًا منه.
+
+</Callout>

@@ -1,8 +1,6 @@
 # sing-box 官方文档快照
 
-这里保存了 [SagerNet/sing-box](https://github.com/SagerNet/sing-box) 仓库中
-`docs/` 目录的本地快照，目的是让开发者和无法联网的 agent 能直接搜索、阅读
-sing-box 的配置文档。
+这里保存了 [SagerNet/sing-box.sagernet.org](https://github.com/SagerNet/sing-box.sagernet.org)（sing-box 官方文档仓库）以及其固定版本 [SagerNet/sing-box](https://github.com/SagerNet/sing-box) 中 `docs/schema.json` 的本地快照，目的是让开发者和无法联网的 agent 能直接搜索、阅读 sing-box 的配置文档。
 
 ## 使用方式
 
@@ -28,9 +26,7 @@ rg 'auto_redirect' docs/sing-box/upstream/content/translations
 ./scripts/update-sing-box-docs.sh
 ```
 
-脚本通过浅克隆和 sparse checkout 只获取官方仓库的 `docs/` 目录，并同步
-上游许可证及准确的 commit SHA。`.github/workflows/update-sing-box-docs.yml`
-也会定期运行此脚本；有变更时自动提交到当前默认分支。
+脚本会从官方独立的文档仓库 `SagerNet/sing-box.sagernet.org` 浅克隆文档内容，并按其子模块记录的 commit 通过 sparse checkout 拉取 `SagerNet/sing-box` 中的 `docs/schema.json`，同时同步上游许可证及准确的 commit SHA。`.github/workflows/update-sing-box-docs.yml` 也会定期运行此脚本；有变更时自动提交到当前默认分支。
 
 `upstream/` 是生成的第三方内容，请勿手动修改。快照遵循上游项目许可证，
 许可证副本位于 [`LICENSE`](LICENSE)。

@@ -17,6 +17,7 @@ title: HTTP ਕਲਾਇੰਟ
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 ਫ਼ੀਲਡ
@@ -61,6 +62,7 @@ title: HTTP ਕਲਾਇੰਟ
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 ਫ਼ੀਲਡ
 * QUIC ਫ਼ੀਲਡ
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP ਕਲਾਇੰਟ
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP ਵਰਜਨ।
 #### disable_version_fallback
 
 ਹੇਠਲੇ HTTP ਵਰਜਨ 'ਤੇ ਆਪਣੇ ਆਪ ਫ਼ਾਲਬੈਕ ਨੂੰ ਅਸਮਰੱਥ ਕਰੋ।
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+ਇਸ ਅੰਤਰਾਲ ਤੋਂ ਬਾਅਦ, ਅਗਲੀ HTTP/2 ਜਾਂ HTTP/3 ਬੇਨਤੀ ਨਵਾਂ ਕਨੈਕਸ਼ਨ ਵਰਤਦੀ ਹੈ।
+
+ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਅਸਮਰੱਥ।
 
 #### headers
 

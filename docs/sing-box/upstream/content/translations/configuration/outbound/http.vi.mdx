@@ -19,6 +19,7 @@ Outbound `http` là ứng dụng khách proxy HTTP CONNECT.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Trường HTTP2 / Trường QUIC
@@ -75,6 +76,12 @@ Khi là `3`, [Trường HTTP2](#http2-fields) được thay thế bằng [Trư�
 <Callout type="info" title="Kể từ sing-box 1.15.0" />
 
 Tắt tự động quay về phiên bản HTTP thấp hơn.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Xem [Ứng dụng khách HTTP](/configuration/shared/http-client/#connection_rotation_interval) để biết về xoay vòng kết nối HTTP/2 và HTTP/3.
 
 #### tls
 

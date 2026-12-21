@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0 ରେ ପରିବର୍ତ୍ତନ">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### ଗଠନ
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ
+
+  // ଅପ୍ରଚଳିତ
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP ଅନୁରୋଧରେ ପଠାଇବାକୁ ଥିବା ଅତିର
 
 #### stream_receive_window
 
-ଫ୍ଲୋ କଣ୍ଟ୍ରୋଲ୍ ୱିଣ୍ଡୋ।
+ପ୍ରତ୍ୟେକ ଷ୍ଟ୍ରିମ୍ ପାଇଁ ପ୍ରାରମ୍ଭିକ ରିସିଭ୍ ୱିଣ୍ଡୋ।
 
-`quic` ସକ୍ଷମ ଥିଲେ, ଏହା ପ୍ରାରମ୍ଭିକ QUIC ଷ୍ଟ୍ରିମ୍ ରିସିଭ୍ ୱିଣ୍ଡୋ ସେଟ୍ କରେ, ଏବଂ ଡିଫଲ୍ଟ ଭାବରେ `6 MB` ବ୍ୟବହୃତ ହୁଏ।
+#### connection_receive_window
 
-ଅନ୍ୟଥା, ଏହା HTTP/2 ସେସନ୍ ରିସିଭ୍ ୱିଣ୍ଡୋ ସେଟ୍ କରେ, ଷ୍ଟ୍ରିମ୍ ରିସିଭ୍ ୱିଣ୍ଡୋ ଏହାର ଅଧା ସେଟ୍ ହୁଏ, ଏବଂ iOS ରେ ଡିଫଲ୍ଟ ଭାବରେ `4 MB`, ଅନ୍ୟ ପ୍ଲାଟଫର୍ମରେ `128 MB` ବ୍ୟବହୃତ ହୁଏ।
+ଏକ ସଂଯୋଗରେ ଥିବା ସମସ୍ତ ଷ୍ଟ୍ରିମ୍ ଦ୍ୱାରା ସହଭାଗୀ ପ୍ରାରମ୍ଭିକ ରିସିଭ୍ ୱିଣ୍ଡୋ।
+
+sing-box 1.15.0 କୁ ଅପଗ୍ରେଡ୍ କରିବା ସମୟରେ [ମାଇଗ୍ରେସନ୍](/migration/#migrate-naive-receive-windows) ଦେଖନ୍ତୁ।
+
+#### connection_rotation_interval
+
+ଏହି ଅନ୍ତରାଳ ପରେ, ନୂଆ ଅନୁରୋଧଗୁଡ଼ିକ ଏକ ନୂଆ HTTP/2 କିମ୍ବା QUIC ସଂଯୋଗ ବ୍ୟବହାର କରନ୍ତି।
+
+ଡିଫଲ୍ଟ ଭାବରେ Android ରେ `10m` ଏବଂ ଅନ୍ୟ ପ୍ଲାଟଫର୍ମରେ `30m`।
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC କଞ୍ଜେସନ୍ ନିୟନ୍ତ୍ରଣ ଆଲଗୋରିଦ�
 
 ଡିଫଲ୍ଟ ଭାବରେ `cubic` ବ୍ୟବହୃତ ହୁଏ (Chromium ର ଡିଫଲ୍ଟ, ଯାହା ଉପରେ NaiveProxy ଆଧାରିତ)।
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-କେବଳ `quic` ସକ୍ଷମ ଥିଲେ ବ୍ୟବହୃତ ହୁଏ।
-
-</Callout>
-
-ପ୍ରାରମ୍ଭିକ QUIC ସେସନ୍ ରିସିଭ୍ ୱିଣ୍ଡୋ।
-
-ଡିଫଲ୍ଟ ଭାବରେ `15 MB` ବ୍ୟବହୃତ ହୁଏ।
-
 #### tls
 
 **ଆବଶ୍ୟକ**
@@ -136,3 +145,14 @@ TLS କନଫିଗରେସନ୍, [TLS](/configuration/shared/tls/#ଆଉଟ�
 ### ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ
 
 ବିବରଣୀ ପାଇଁ [ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/dial/) ଦେଖନ୍ତୁ।
+
+### ଅପ୍ରଚଳିତ ଫିଲ୍ଡଗୁଡ଼ିକ
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0 ରେ ଅପ୍ରଚଳିତ">
+
+sing-box 1.17.0 ରେ ହଟାଯିବା ପର୍ଯ୍ୟନ୍ତ ଏହି ଫିଲ୍ଡ ସମର୍ଥିତ ରହିବ।
+ଏହା ବଦଳରେ [`connection_receive_window`](#connection_receive_window) ବ୍ୟବହାର କରନ୍ତୁ।
+
+</Callout>

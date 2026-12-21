@@ -22,6 +22,19 @@ namesto tega uporabite niz trajanja (na primer `"300ms"`).
 
 Stara oblika bo odstranjena v različici sing-box 1.17.0.
 
+#### Starejše možnosti razdrobitve TLS [#legacy-tls-fragmentation-options]
+
+Logične vrednosti za `fragment` in `tls_fragment` ter možnosti `record_fragment` in `tls_record_fragment`
+so opuščene; glejte [Selitev](/migration/#migrate-tls-fragmentation-options).
+
+Stare oblike bodo odstranjene v različici sing-box 1.17.0.
+
+#### Možnost `quic_session_receive_window` za Naive [#naive-quic_session_receive_window-option]
+
+Možnost `quic_session_receive_window` [odhodne povezave Naive](/configuration/outbound/naive/#quic_session_receive_window)
+je opuščena in bo odstranjena v različici sing-box 1.17.0.
+Namesto nje uporabite `connection_receive_window`. Glejte [Selitev](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### Storitvi CCM in OCM

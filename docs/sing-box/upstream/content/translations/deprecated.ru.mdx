@@ -22,6 +22,19 @@ title: Список устаревших функций
 
 Старый формат будет удален в sing-box 1.17.0.
 
+#### Устаревшие параметры фрагментации TLS [#legacy-tls-fragmentation-options]
+
+Логические значения `fragment` и `tls_fragment`, а также параметры `record_fragment` и `tls_record_fragment`
+устарели, см. [Миграция](/migration/#migrate-tls-fragmentation-options).
+
+Старые форматы будут удалены в sing-box 1.17.0.
+
+#### Параметр Naive `quic_session_receive_window` [#naive-quic_session_receive_window-option]
+
+Параметр `quic_session_receive_window` [исходящего Naive](/configuration/outbound/naive/#quic_session_receive_window)
+устарел и будет удален в sing-box 1.17.0.
+Используйте вместо него `connection_receive_window`, см. [Миграция](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### Службы CCM и OCM

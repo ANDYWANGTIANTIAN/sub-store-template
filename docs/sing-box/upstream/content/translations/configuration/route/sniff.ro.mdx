@@ -2,6 +2,12 @@
 title: Detectare protocol
 ---
 
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+- ➕ [WireGuard și Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Modificări în sing-box 1.10.0">
 
 ➕ Suport pentru detectarea tipului de client QUIC  
@@ -22,7 +28,9 @@ Acțiunea de regulă de rutare [`sniff`](/configuration/route/rule_action/#sniff
 | TCP | `http` | Host | / |
 | TCP | `tls` | Nume server | / |
 | UDP | `quic` | Nume server | Tip client QUIC |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

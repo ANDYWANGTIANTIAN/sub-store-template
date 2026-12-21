@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2 फ़ील्ड / QUIC फ़ील्ड
@@ -75,6 +76,12 @@ HTTP वर्शन।
 <Callout type="info" title="sing-box 1.15.0 से" />
 
 निचले HTTP वर्शन पर ऑटोमैटिक फ़ॉलबैक बंद करें।
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+HTTP/2 और HTTP/3 कनेक्शन रोटेशन के लिए [HTTP क्लाइंट](/configuration/shared/http-client/#connection_rotation_interval) देखें।
 
 #### tls
 

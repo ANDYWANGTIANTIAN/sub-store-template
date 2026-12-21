@@ -1,0 +1,140 @@
+---
+title: SSTP-asiakas
+---
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+`sstp-client`-päätepiste on [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-asiakas.
+
+## Rakenne [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT -kentät
+  ... // Dial-kentät
+}
+```
+
+## Kentät [#fields]
+
+### server
+
+**Pakollinen**
+
+SSTP-palvelimen osoite.
+
+### server_port
+
+SSTP-palvelimen portti.
+
+### host
+
+HTTP-otsake `Host`.
+
+### tls
+
+**Pakollinen**
+
+TLS-määritykset, katso [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Salasanapohjaisen PPP-todennuksen tunnistetiedot. Käyttäjänimi voi sisältää Windows-toimialueen.
+
+### identity
+
+Ulkoinen EAP-tunniste.
+
+### auth_methods
+
+PPP-todennusmenetelmät ensisijaisuusjärjestyksessä.
+
+| Arvo | Menetelmä |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 ja EAP-MSCHAPv2 tai EAP-TLS |
+
+### eap_tls
+
+EAP-TLS:n ja PEAP:n TLS-asetukset.
+
+#### server_name, insecure
+
+Sisemmän TLS-yhteyden palvelinnimi ja varmenteen tarkistusasetukset, katso [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Luotettujen varmentajien varmenteet PEM-muodossa tai PEM-tiedostojen polut.
+
+#### client_certificate, client_certificate_path
+
+Asiakkaan varmenneketju PEM-muodossa tai ketjun tiedostopolku. Pakollinen EAP-TLS:ssä.
+
+#### client_key, client_key_path
+
+Asiakkaan yksityinen avain PEM-muodossa tai avaimen tiedostopolku. Pakollinen EAP-TLS:ssä.
+
+### mppe
+
+Pyydä PPP-neuvottelun aikana Microsoftin pisteestä pisteeseen -salausta (MPPE).
+
+### system
+
+Käytä järjestelmän liitäntää.
+
+Edellyttää korotettuja oikeuksia.
+
+### name
+
+Järjestelmäliitännän mukautettu nimi.
+
+### mtu
+
+PPP-hyötykuorman enimmäiskoko tavuina.
+
+### on_demand
+
+Salli päätepisteen yhteyden katkaiseminen tarvittaessa.
+
+## UDP NAT -kentät [#udp-nat-fields]
+
+Katso lisätietoja kohdasta [UDP NAT -kentät](/configuration/shared/udp-nat/).
+
+## Dial-kentät [#dial-fields]
+
+Katso lisätietoja kohdasta [Dial-kentät](/configuration/shared/dial/).

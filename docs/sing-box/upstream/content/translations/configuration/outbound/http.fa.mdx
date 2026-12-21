@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // فیلدهای HTTP2 / فیلدهای QUIC
@@ -75,6 +76,12 @@ title: HTTP
 <Callout type="info" title="از sing-box 1.15.0" />
 
 غیرفعال کردن بازگشت خودکار به نسخهٔ پایین‌تر HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+برای چرخش اتصال HTTP/2 و HTTP/3، [کلاینت HTTP](/configuration/shared/http-client/#connection_rotation_interval) را ببینید.
 
 #### tls
 

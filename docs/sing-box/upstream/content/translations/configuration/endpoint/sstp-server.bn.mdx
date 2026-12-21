@@ -1,0 +1,129 @@
+---
+title: SSTP সার্ভার
+---
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+`sstp-server` এন্ডপয়েন্ট হলো একটি [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) সার্ভার।
+
+## গঠন [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // লিসেন ফিল্ড
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT ফিল্ড
+}
+```
+
+## লিসেন ফিল্ড [#listen-fields]
+
+বিস্তারিত জানতে [লিসেন ফিল্ড](/configuration/shared/listen/) দেখুন।
+
+`listen_port` হলো SSTP-এর জন্য TCP পোর্ট, ডিফল্ট `443`।
+
+## ফিল্ড [#fields]
+
+### tls
+
+**আবশ্যক**
+
+TLS কনফিগারেশন, দেখুন [TLS](/configuration/shared/tls/#inbound)।
+
+EAP-TLS ও PEAP, SSTP-এর মতো একই সার্ভার সার্টিফিকেট ব্যবহার করে।
+
+### address
+
+**আবশ্যক**
+
+প্রিফিক্স দৈর্ঘ্যসহ টানেল অ্যাড্রেস। সার্ভার প্রতিটি নির্দিষ্ট অ্যাড্রেস নিজে ব্যবহার করে এবং প্রিফিক্সের বাকি অংশ থেকে ক্লায়েন্টদের অ্যাড্রেস বরাদ্দ করে।
+
+### users
+
+PPP অথেনটিকেশনের জন্য ইউজারনেম ও পাসওয়ার্ড। অথেনটিকেটেড ইউজারনেম [auth_user](/configuration/route/rule/#auth_user) রাউট রুলে পাওয়া যায়।
+
+### users.address
+
+ব্যবহারকারীর জন্য সংরক্ষিত, [address](#address)-এর অন্তর্ভুক্ত IP প্রিফিক্সের তালিকা।
+
+### auth_methods
+
+পছন্দের ক্রমানুসারে [PPP অথেনটিকেশন পদ্ধতি](/configuration/endpoint/sstp-client/#auth_methods)।
+
+PPP অথেনটিকেশন আবশ্যক করতে [users](#users) বা [eap_tls](#eap_tls) কনফিগার করুন।
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS ক্লায়েন্ট অথেনটিকেশনের জন্য PEM ফরম্যাটে বিশ্বস্ত CA সার্টিফিকেট, অথবা PEM ফাইলগুলির পাথ।
+
+`eap_tls` সেট থাকলে আবশ্যক।
+
+### mppe
+
+PPP নেগোশিয়েশনের সময় Microsoft Point-to-Point Encryption (MPPE) অনুরোধ করে।
+
+### advertise_routes
+
+DHCPv4 ক্লাসলেস স্ট্যাটিক রাউট ও IPv6 রাউটার অ্যাডভার্টাইজমেন্টের মাধ্যমে ক্লায়েন্টদের কাছে বিজ্ঞাপিত করার জন্য IP প্রিফিক্সের তালিকা।
+
+### dns
+
+ক্লায়েন্টদের কাছে বিজ্ঞাপিত করার জন্য DNS সার্ভার অ্যাড্রেস।
+
+### search_domains
+
+ক্লায়েন্টদের কাছে বিজ্ঞাপিত করার জন্য DNS সার্চ ডোমেইন।
+
+### wins
+
+ক্লায়েন্টদের কাছে বিজ্ঞাপিত করার জন্য Windows Internet Name Service (WINS) সার্ভারের IPv4 অ্যাড্রেস।
+
+### system
+
+সিস্টেম ইন্টারফেস ব্যবহার করে।
+
+প্রিভিলেজ আবশ্যক।
+
+### name
+
+সিস্টেম ইন্টারফেসের জন্য কাস্টম ইন্টারফেসের নাম।
+
+### mtu
+
+বাইটে সর্বোচ্চ PPP পেলোডের আকার।
+
+## UDP NAT ফিল্ড [#udp-nat-fields]
+
+বিস্তারিত জানতে [UDP NAT ফিল্ড](/configuration/shared/udp-nat/) দেখুন।

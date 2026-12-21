@@ -2,6 +2,12 @@
 title: プロトコルスニッフィング
 ---
 
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+- ➕ [WireGuardとTailscale](#対応プロトコル)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0での変更">
 
 ➕ QUICのQUICクライアントタイプ検出のサポート  
@@ -17,18 +23,20 @@ title: プロトコルスニッフィング
 
 #### 対応プロトコル
 
-| ネットワーク |   プロトコル   | ドメイン名 |      クライアント      |
-|:-------:|:------------:|:-----------:|:----------------:|
-|   TCP   |    `http`    |    Host     |        /         |
-|   TCP   |    `tls`     | サーバ名 |        /         |
-|   UDP   |    `quic`    | サーバ名 | QUICクライアントタイプ |
-|   UDP   |    `stun`    |      /      |        /         |
-| TCP/UDP |    `dns`     |      /      |        /         |
-| TCP/UDP | `bittorrent` |      /      |        /         |
-|   UDP   |    `dtls`    |      /      |        /         |
-|   TCP   |    `ssh`     |      /      | SSHクライアント名  |
-|   TCP   |    `rdp`     |      /      |        /         |
-|   UDP   |    `ntp`     |      /      |        /         |
+| ネットワーク |       プロトコル       | ドメイン名 |      クライアント      |
+|:-------:|:-----------------:|:-----------:|:----------------:|
+|   TCP   |      `http`       |    Host     |        /         |
+|   TCP   |       `tls`       | サーバ名 |        /         |
+|   UDP   |      `quic`       | サーバ名 | QUICクライアントタイプ |
+|   UDP   |      `stun`       |      /      |   `tailscale`    |
+|   UDP   |    `wireguard`    |      /      |        /         |
+|   UDP   | `tailscale-disco` |      /      |   `tailscale`    |
+| TCP/UDP |       `dns`       |      /      |        /         |
+| TCP/UDP |   `bittorrent`    |      /      |        /         |
+|   UDP   |      `dtls`       |      /      |        /         |
+|   TCP   |       `ssh`       |      /      | SSHクライアント名  |
+|   TCP   |       `rdp`       |      /      |        /         |
+|   UDP   |       `ntp`       |      /      |        /         |
 
 |       QUICクライアント        |    タイプ    |
 |:------------------------:|:----------:|

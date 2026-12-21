@@ -1,0 +1,129 @@
+---
+title: SSTP-server
+---
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Slutpunktet `sstp-server` er en [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-server.
+
+## Struktur [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Listen-felter
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT-felter
+}
+```
+
+## Listen-felter [#listen-fields]
+
+Se [Listen-felter](/configuration/shared/listen/) for flere oplysninger.
+
+`listen_port` er TCP-porten til SSTP. Standardværdien er `443`.
+
+## Felter [#fields]
+
+### tls
+
+**Påkrævet**
+
+TLS-konfiguration, se [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS og PEAP bruger samme servercertifikat som SSTP.
+
+### address
+
+**Påkrævet**
+
+Tunneladresser med præfikslængder. Serveren bruger selv hver angivet adresse og tildeler klienterne adresser fra resten af præfikset.
+
+### users
+
+Brugernavne og adgangskoder til PPP-godkendelse. Det godkendte brugernavn kan bruges i routingreglen [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+Liste over IP-præfikser inden for [address](#address), der er reserveret til brugeren.
+
+### auth_methods
+
+[PPP-godkendelsesmetoder](/configuration/endpoint/sstp-client/#auth_methods) i prioriteret rækkefølge.
+
+Konfigurer [users](#users) eller [eap_tls](#eap_tls) for at kræve PPP-godkendelse.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Certifikater fra betroede nøglecentre til EAP-TLS-klientgodkendelse i PEM-format eller stier til PEM-filerne.
+
+Påkrævet, når `eap_tls` er angivet.
+
+### mppe
+
+Anmod om Microsoft Point-to-Point Encryption (MPPE) under PPP-forhandlingen.
+
+### advertise_routes
+
+Liste over IP-præfikser, der annonceres til klienter via klasseløse statiske DHCPv4-ruter og IPv6-routerannonceringer.
+
+### dns
+
+DNS-serveradresser, der annonceres til klienter.
+
+### search_domains
+
+DNS-søgedomæner, der annonceres til klienter.
+
+### wins
+
+IPv4-adresser på Windows Internet Name Service-servere (WINS), der annonceres til klienter.
+
+### system
+
+Brug systemgrænsefladen.
+
+Kræver udvidede rettigheder.
+
+### name
+
+Brugerdefineret navn på systemgrænsefladen.
+
+### mtu
+
+Maksimal størrelse af PPP-nyttelasten i byte.
+
+## UDP NAT-felter [#udp-nat-fields]
+
+Se [UDP NAT-felter](/configuration/shared/udp-nat/) for flere oplysninger.

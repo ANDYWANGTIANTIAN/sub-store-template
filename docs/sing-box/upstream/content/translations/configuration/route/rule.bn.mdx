@@ -4,6 +4,7 @@ title: রাউট রুল
 
 <Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: রাউট রুল
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Clash মোড ম্যাচ করে।
 
 ডিফল্ট ইন্টারফেসের অ্যাড্রেস ম্যাচ করে।
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+ডিফল্ট গেটওয়ের MAC অ্যাড্রেস ম্যাচ করে।
+
 #### wifi_ssid
 
 WiFi SSID ম্যাচ করে।
@@ -513,7 +523,9 @@ WiFi BSSID ম্যাচ করে।
 | `masque-client` | সার্ভারের ঘোষিত রাউট ম্যাচ করে |
 | `masque-server` | ক্লায়েন্টদের বরাদ্দকৃত অ্যাড্রেস ও ক্লায়েন্টদের ঘোষিত রাউট ম্যাচ করে |
 | `ikev2-client` | নেগোশিয়েটেড রাউট ও স্প্লিট DNS ডোমেইন ম্যাচ করে                                                        |
+| `sstp-client`  | নেগোশিয়েটেড রাউট, পিয়ার ও DNS অ্যাড্রেস এবং সার্চ ডোমেইন ম্যাচ করে |
 | `ikev2-server` | ক্লায়েন্টদের বরাদ্দকৃত অ্যাড্রেস ম্যাচ করে                                                             |
+| `sstp-server`  | ক্লায়েন্টদের বরাদ্দকৃত অ্যাড্রেস ম্যাচ করে |
 | `bridge`       | মেশিনের লোকাল অ্যাড্রেস ছাড়া সমস্ত অ্যাড্রেস ম্যাচ করে, শুধুমাত্র [প্রি-ম্যাচ](/configuration/shared/pre-match/)-এ |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ WiFi BSSID ম্যাচ করে।
 | `openvpn`     | VPN সার্ভার কর্তৃক পুশ করা DNS সার্ভার ম্যাচ করে    |
 | `openconnect` | VPN সার্ভার কর্তৃক পুশ করা DNS সার্ভার ম্যাচ করে    |
 | `ikev2`       | VPN সার্ভার কর্তৃক পুশ করা DNS সার্ভার ম্যাচ করে    |
+| `sstp`        | SSTP-এর মাধ্যমে নেগোশিয়েট করা DNS সার্ভার ম্যাচ করে |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ WiFi BSSID ম্যাচ করে।
 | `openvpn`     | VPN সার্ভার কর্তৃক পুশ করা সার্চ ডোমেইন ম্যাচ করে          |
 | `openconnect` | VPN সার্ভার কর্তৃক পুশ করা সার্চ ডোমেইন ম্যাচ করে          |
 | `ikev2`       | VPN সার্ভার কর্তৃক পুশ করা স্প্লিট DNS ডোমেইন ম্যাচ করে    |
+| `sstp`        | VPN সার্ভার কর্তৃক বিজ্ঞাপিত সার্চ ডোমেইন ম্যাচ করে |
 
 #### source_mac_address
 

@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### โครงสร้าง [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // ฟิลด์ Dial
+
+  // เลิกใช้แล้ว
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ title: Naive
 
 #### stream_receive_window
 
-หน้าต่างควบคุมการไหล
+หน้าต่างการรับเริ่มต้นสำหรับแต่ละสตรีม
 
-เมื่อเปิดใช้งาน `quic` จะตั้งค่าหน้าต่างการรับสตรีม QUIC เริ่มต้น โดยมีค่าเริ่มต้นคือ `6 MB`
+#### connection_receive_window
 
-มิฉะนั้นจะตั้งค่าหน้าต่างการรับเซสชัน HTTP/2 และตั้งค่าหน้าต่างการรับสตรีมเป็นครึ่งหนึ่งของค่านั้น โดยมีค่าเริ่มต้นคือ `4 MB` บน iOS และ `128 MB` บนแพลตฟอร์มอื่น
+หน้าต่างการรับเริ่มต้นที่สตรีมทั้งหมดบนการเชื่อมต่อใช้ร่วมกัน
+
+ดู[การย้ายระบบ](/migration/#migrate-naive-receive-windows) เมื่ออัปเกรดเป็น sing-box 1.15.0
+
+#### connection_rotation_interval
+
+หลังจากครบช่วงเวลานี้ คำขอใหม่จะใช้การเชื่อมต่อ HTTP/2 หรือ QUIC ใหม่
+
+ค่าเริ่มต้นคือ `10m` บน Android และ `30m` บนแพลตฟอร์มอื่น
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ title: Naive
 
 ค่าเริ่มต้นคือ `cubic` (ค่าเริ่มต้นของ Chromium ซึ่งเป็นพื้นฐานของ NaiveProxy)
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-ใช้เฉพาะเมื่อเปิดใช้งาน `quic`
-
-</Callout>
-
-หน้าต่างการรับเซสชัน QUIC เริ่มต้น
-
-ค่าเริ่มต้นคือ `15 MB`
-
 #### tls
 
 **จำเป็น**
@@ -136,3 +145,14 @@ title: Naive
 ### ฟิลด์ Dial [#dial-fields]
 
 ดูรายละเอียดที่[ฟิลด์ Dial](/configuration/shared/dial/)
+
+### ฟิลด์ที่เลิกใช้แล้ว [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="เลิกใช้ใน sing-box 1.15.0">
+
+ฟิลด์นี้ยังคงรองรับจนกว่าจะถูกลบออกใน sing-box 1.17.0
+ให้ใช้ [`connection_receive_window`](#connection_receive_window) แทน
+
+</Callout>

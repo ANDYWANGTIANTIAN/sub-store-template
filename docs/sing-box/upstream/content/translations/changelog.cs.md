@@ -2,6 +2,88 @@
 title: Seznam změn
 ---
 
+#### 1.15.0-beta.4
+
+* [Rotace spojení](/configuration/shared/http-client/#connection_rotation_interval) pro klienty HTTP/2 a HTTP/3 **1**
+* Sjednocené nastavení oken příjmu HTTP/2 a QUIC pro odchozí spojení NaiveProxy **2**
+* Rozpoznávání protokolů WireGuard a Tailscale
+* Nová volba `route_only` pro akci pravidla `resolve` **3**
+* Opravy a vylepšení
+
+**1**:
+
+U [odchozího spojení NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval) má `connection_rotation_interval` výchozí hodnotu `10m` v systému Android a `30m` na ostatních platformách.
+
+**2**:
+
+U HTTP/2 se `stream_receive_window` nyní uplatňuje na každý proud zvlášť. Pro okno celého spojení použijte `connection_receive_window`.
+
+Volba `quic_session_receive_window` je zastaralá a v sing-box 1.17.0 bude odstraněna. Viz [Migrace](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) umožňuje sing-boxu směrovat podle IP adresy a zároveň předávat cílovou doménu proxy serverům, které to podporují.
+
+#### 1.15.0-beta.3
+
+* Opravy a vylepšení
+
+#### 1.15.0-beta.2
+
+* Představujeme našeho nového nativního klienta pro Windows **1**
+* Podpora klienta a serveru SSTP **2**
+* Fondy adres pro jednotlivé uživatele na VPN serverech **3**
+* Nová položka pravidel `gateway_mac_address` **4**
+* Nová metoda fragmentace TLS `disorder` **5**
+* Podpora prefixů CIDR v adresách pro navázání **6**
+* Opravy a vylepšení
+
+**1**:
+
+Náš nový nativní [klient pro Windows](/clients/desktop/) se vyvíjí ve vlastním [repozitáři](https://github.com/SagerNet/sing-box-for-windows) a distribuuje se spolu se sing-box na stránce [vydání na GitHubu](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Viz [Klient SSTP](/configuration/endpoint/sstp-client/), [Server SSTP](/configuration/endpoint/sstp-server/) a [DNS server SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` vyhrazuje v adresním fondu serveru IP prefixy pro jednotlivé uživatele.
+
+Viz [Server OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Server IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Server MASQUE](/configuration/endpoint/masque-server/#usersaddress) a [Server SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Viz [Pravidlo směrování](/configuration/route/rule/#gateway_mac_address) a [Pravidlo DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` rozděluje handshake TLS do více TCP segmentů doručovaných v přeházeném pořadí.
+
+[`fragment`](/configuration/shared/tls/#fragment) a [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) nyní přijímají `segment`, `disorder` nebo `record`.
+
+Logické hodnoty pro `fragment` a `tls_fragment`, stejně jako `record_fragment` a `tls_record_fragment`, jsou zastaralé a v sing-box 1.17.0 budou odstraněny. Viz [Migrace](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) a [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) nyní přijímají prefixy CIDR, podle kterých se vybere odpovídající místní adresa.
+
+#### 1.14.10
+
+* Odstraněny služby CCM a OCM **1**
+* Ukončena 32bitová sestavení desktopových klientů **2**
+* Opravy a vylepšení
+
+**1**:
+
+Toto použití nemá žádnou hodnotu; místo něj použijte ADE. Obě služby již delší dobu nemohou správně fungovat a představují rizika.
+
+Viz [Seznam zastaralých funkcí](/deprecated/#služby-ccm-a-ocm).
+
+**2**:
+
+Sestavení desktopového klienta pro Windows x86 a Linux armv7l se již neposkytují, protože Electron ukončil podporu obou platforem.
+
 #### 1.15.0-beta.1
 
 * Podpora klienta a serveru IKEv2 **1**
@@ -1055,9 +1137,9 @@ Binární soubory pro starší verze macOS (s příponou `-legacy-macos-10.13`) 
 
 Viz [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Opravy a vylepšení
+* Přenos oprav z novějších verzí
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Tuto aktualizaci zdrojového kódu Chromia spravuje Project S. Nejde o oficiál
 
 * Opravy a vylepšení
 
-#### 1.12.14
+#### 1.12.24
 
 * Přenos oprav z novějších verzí
 

@@ -4,6 +4,7 @@ title: Regla de enrutamiento
 
 <Callout type="info" title="Cambios en sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Regla de enrutamiento
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Solo compatible con Linux, Windows y macOS.
 
 Coincide con la dirección de la interfaz predeterminada.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Desde sing-box 1.15.0" />
+
+Coincide con la dirección MAC de la puerta de enlace predeterminada.
+
 #### wifi_ssid
 
 Coincide con el SSID de la red Wi-Fi.
@@ -513,7 +523,9 @@ Coincide con las rutas preferidas de los salientes especificados.
 | `masque-client` | Coincide con las rutas anunciadas por el servidor |
 | `masque-server` | Coincide con las direcciones asignadas a los clientes y las rutas anunciadas por los clientes |
 | `ikev2-client` | Coincide con las rutas negociadas y los dominios de DNS dividido |
+| `sstp-client`  | Coincide con las rutas negociadas, las direcciones del par y de los servidores DNS y los dominios de búsqueda |
 | `ikev2-server` | Coincide con las direcciones asignadas a los clientes |
+| `sstp-server`  | Coincide con las direcciones asignadas a los clientes |
 | `bridge`    | Coincide con todas las direcciones excepto las direcciones locales de la máquina; solo en [precoincidencia](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Coincide con las direcciones de los servidores DNS especificados.
 | `openvpn`     | Coincide con los servidores DNS enviados por el servidor VPN    |
 | `openconnect` | Coincide con los servidores DNS enviados por el servidor VPN    |
 | `ikev2`       | Coincide con los servidores DNS enviados por el servidor VPN    |
+| `sstp`        | Coincide con los servidores DNS negociados mediante SSTP |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Coincide con los dominios de búsqueda de los servidores DNS especificados.
 | `openvpn`     | Coincide con los dominios de búsqueda enviados por el servidor VPN    |
 | `openconnect` | Coincide con los dominios de búsqueda enviados por el servidor VPN    |
 | `ikev2`       | Coincide con los dominios de DNS dividido enviados por el servidor VPN |
+| `sstp`        | Coincide con los dominios de búsqueda anunciados por el servidor VPN |
 
 #### source_mac_address
 

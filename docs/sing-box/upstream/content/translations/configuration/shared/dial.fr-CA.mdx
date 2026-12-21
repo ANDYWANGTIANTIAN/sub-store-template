@@ -2,6 +2,13 @@
 title: Champs de connexion
 ---
 
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Modifications dans sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Interface réseau à laquelle se lier.
 
 #### inet4_bind_address
 
-Adresse IPv4 à laquelle se lier.
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+Vous pouvez désormais spécifier un préfixe CIDR pour sélectionner une adresse locale correspondante.
+
+</Callout>
+
+Adresse ou préfixe IPv4 à utiliser pour la liaison.
 
 #### inet6_bind_address
 
-Adresse IPv6 à laquelle se lier.
+<Callout type="info" title="Modifications dans sing-box 1.15.0">
+
+Vous pouvez désormais spécifier un préfixe CIDR pour sélectionner une adresse locale correspondante.
+
+</Callout>
+
+Adresse ou préfixe IPv6 à utiliser pour la liaison.
 
 #### bind_address_no_port
 

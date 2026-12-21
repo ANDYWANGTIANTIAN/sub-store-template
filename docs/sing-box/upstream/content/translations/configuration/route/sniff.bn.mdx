@@ -2,6 +2,12 @@
 title: প্রোটোকল স্নিফ
 ---
 
+<Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
+
+- ➕ [WireGuard এবং Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0-এ পরিবর্তন">
 
 ➕ QUIC-এর জন্য QUIC ক্লায়েন্টের ধরন শনাক্তকরণ সমর্থন  
@@ -17,18 +23,20 @@ title: প্রোটোকল স্নিফ
 
 #### সমর্থিত প্রোটোকল [#supported-protocols]
 
-| নেটওয়ার্ক |   প্রোটোকল   | ডোমেইন নেম  |     ক্লায়েন্ট     |
-|:----------:|:------------:|:-----------:|:------------------:|
-|    TCP     |    `http`    |    Host     |         /          |
-|    TCP     |    `tls`     | সার্ভারের নাম |         /          |
-|    UDP     |    `quic`    | সার্ভারের নাম | QUIC ক্লায়েন্ট ধরন |
-|    UDP     |    `stun`    |      /      |         /          |
-|  TCP/UDP   |    `dns`     |      /      |         /          |
-|  TCP/UDP   | `bittorrent` |      /      |         /          |
-|    UDP     |    `dtls`    |      /      |         /          |
-|    TCP     |    `ssh`     |      /      | SSH ক্লায়েন্ট নাম |
-|    TCP     |    `rdp`     |      /      |         /          |
-|    UDP     |    `ntp`     |      /      |         /          |
+| নেটওয়ার্ক |     প্রোটোকল      | ডোমেইন নেম  |     ক্লায়েন্ট     |
+|:----------:|:-----------------:|:-----------:|:------------------:|
+|    TCP     |      `http`       |    Host     |         /          |
+|    TCP     |       `tls`       | সার্ভারের নাম |         /          |
+|    UDP     |      `quic`       | সার্ভারের নাম | QUIC ক্লায়েন্ট ধরন |
+|    UDP     |      `stun`       |      /      |    `tailscale`     |
+|    UDP     |    `wireguard`    |      /      |         /          |
+|    UDP     | `tailscale-disco` |      /      |    `tailscale`     |
+|  TCP/UDP   |       `dns`       |      /      |         /          |
+|  TCP/UDP   |   `bittorrent`    |      /      |         /          |
+|    UDP     |      `dtls`       |      /      |         /          |
+|    TCP     |       `ssh`       |      /      | SSH ক্লায়েন্ট নাম |
+|    TCP     |       `rdp`       |      /      |         /          |
+|    UDP     |       `ntp`       |      /      |         /          |
 
 |       QUIC ক্লায়েন্ট      |    ধরন     |
 |:--------------------------:|:----------:|

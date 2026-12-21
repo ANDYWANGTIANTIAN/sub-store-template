@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+### Structură [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Câmpuri [#fields]
+
+#### endpoint
+
+**Obligatoriu**
+
+Eticheta [punctului final client SSTP](/configuration/endpoint/sstp-client/).
+
+Interogările DNS sunt trimise prin punctul final către serverele DNS anunțate de serverul SSTP.
+
+#### accept_default_resolvers
+
+Folosește serverele DNS ale VPN-ului pentru interogările din afara domeniilor de căutare anunțate.
+
+#### accept_search_domain
+
+Încearcă pe rând fiecare domeniu de căutare anunțat la rezolvarea unui nume cu o singură etichetă.
+
+### Exemplu [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

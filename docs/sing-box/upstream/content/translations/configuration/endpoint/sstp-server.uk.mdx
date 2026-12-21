@@ -1,0 +1,129 @@
+---
+title: Сервер SSTP
+---
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+Кінцева точка `sstp-server` — сервер [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Структура [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Поля прослуховування
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Поля UDP NAT
+}
+```
+
+## Поля прослуховування [#listen-fields]
+
+Докладніше див. у розділі [Поля прослуховування](/configuration/shared/listen/).
+
+`listen_port` — TCP-порт для SSTP, за замовчуванням `443`.
+
+## Поля [#fields]
+
+### tls
+
+**Обов’язково**
+
+Конфігурація TLS, див. [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS і PEAP використовують той самий сертифікат сервера, що й SSTP.
+
+### address
+
+**Обов’язково**
+
+Адреси тунелю з довжинами префіксів. Сервер використовує кожну вказану адресу та призначає адреси клієнтам з решти префікса.
+
+### users
+
+Імена користувачів і паролі для автентифікації PPP. Імʼя автентифікованого користувача доступне правилу маршрутизації [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+Список IP-префіксів у межах [address](#address), зарезервованих за користувачем.
+
+### auth_methods
+
+[Методи автентифікації PPP](/configuration/endpoint/sstp-client/#auth_methods) у порядку пріоритету.
+
+Налаштуйте [users](#users) або [eap_tls](#eap_tls), щоб вимагати автентифікацію PPP.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Довірені сертифікати CA для автентифікації клієнтів EAP-TLS у форматі PEM або шляхи до PEM-файлів.
+
+Обов’язково, якщо задано `eap_tls`.
+
+### mppe
+
+Запитувати Microsoft Point-to-Point Encryption (MPPE) під час узгодження PPP.
+
+### advertise_routes
+
+Список IP-префіксів, що оголошуються клієнтам через безкласові статичні маршрути DHCPv4 та оголошення маршрутизаторів IPv6 (Router Advertisements).
+
+### dns
+
+Адреси DNS-серверів, що оголошуються клієнтам.
+
+### search_domains
+
+Домени пошуку DNS, що оголошуються клієнтам.
+
+### wins
+
+IPv4-адреси серверів Windows Internet Name Service (WINS), що оголошуються клієнтам.
+
+### system
+
+Використовувати системний інтерфейс.
+
+Потрібні привілеї.
+
+### name
+
+Користувацьке імʼя системного інтерфейсу.
+
+### mtu
+
+Максимальний розмір корисного навантаження PPP у байтах.
+
+## Поля UDP NAT [#udp-nat-fields]
+
+Докладніше див. у розділі [Поля UDP NAT](/configuration/shared/udp-nat/).

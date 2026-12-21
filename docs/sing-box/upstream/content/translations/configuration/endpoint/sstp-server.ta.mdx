@@ -1,0 +1,129 @@
+---
+title: SSTP சர்வர்
+---
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+`sstp-server` எண்ட்பாயின்ட் என்பது ஒரு [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) சர்வர் ஆகும்.
+
+## கட்டமைப்பு [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // கேட்டல் புலங்கள்
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT புலங்கள்
+}
+```
+
+## கேட்டல் புலங்கள் [#listen-fields]
+
+விவரங்களுக்கு [கேட்டல் புலங்கள்](/configuration/shared/listen/) ஐப் பார்க்கவும்.
+
+`listen_port` என்பது SSTP க்கான TCP போர்ட் ஆகும்; இயல்புநிலையாக `443`.
+
+## புலங்கள் [#fields]
+
+### tls
+
+**அவசியம்**
+
+TLS உள்ளமைவு; [TLS](/configuration/shared/tls/#inbound) ஐப் பார்க்கவும்.
+
+EAP-TLS மற்றும் PEAP ஆகியவை SSTP பயன்படுத்தும் அதே சர்வர் சான்றிதழைப் பயன்படுத்தும்.
+
+### address
+
+**அவசியம்**
+
+முன்னொட்டு நீளங்களுடன் கூடிய சுரங்கப்பாதை முகவரிகள். குறிப்பிடப்பட்ட ஒவ்வொரு முகவரியையும் சர்வர் பயன்படுத்தும், முன்னொட்டின் மீதமுள்ள பகுதியிலிருந்து கிளையன்ட் முகவரிகளை ஒதுக்கும்.
+
+### users
+
+PPP அங்கீகாரத்திற்கான பயனர்பெயர்கள் மற்றும் கடவுச்சொற்கள். அங்கீகரிக்கப்பட்ட பயனர்பெயர் [auth_user](/configuration/route/rule/#auth_user) வழித்தட விதிக்குக் கிடைக்கும்.
+
+### users.address
+
+பயனருக்காக ஒதுக்கப்பட்ட, [address](#address) க்குள் உள்ள IP முன்னொட்டுகளின் பட்டியல்.
+
+### auth_methods
+
+முன்னுரிமை வரிசையில் [PPP அங்கீகார முறைகள்](/configuration/endpoint/sstp-client/#auth_methods).
+
+PPP அங்கீகாரத்தைக் கட்டாயமாக்க [users](#users) அல்லது [eap_tls](#eap_tls) ஐ உள்ளமைக்கவும்.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS கிளையன்ட் அங்கீகாரத்திற்கான நம்பகமான CA சான்றிதழ்கள், PEM வடிவத்தில் அல்லது PEM கோப்புகளுக்கான பாதைகளாக.
+
+`eap_tls` அமைக்கப்படும்போது தேவை.
+
+### mppe
+
+PPP பேச்சுவார்த்தையின்போது Microsoft Point-to-Point Encryption (MPPE) ஐக் கோரு.
+
+### advertise_routes
+
+DHCPv4 வகுப்பற்ற நிலையான வழித்தடங்கள் (classless static routes) மற்றும் IPv6 Router Advertisements மூலம் கிளையன்ட்களுக்கு விளம்பரப்படுத்த வேண்டிய IP முன்னொட்டுகளின் பட்டியல்.
+
+### dns
+
+கிளையன்ட்களுக்கு விளம்பரப்படுத்த வேண்டிய DNS சர்வர் முகவரிகள்.
+
+### search_domains
+
+கிளையன்ட்களுக்கு விளம்பரப்படுத்த வேண்டிய DNS search domain கள்.
+
+### wins
+
+கிளையன்ட்களுக்கு விளம்பரப்படுத்த வேண்டிய Windows Internet Name Service (WINS) சர்வர்களின் IPv4 முகவரிகள்.
+
+### system
+
+கணினி இடைமுகத்தைப் பயன்படுத்து.
+
+சிறப்புரிமை தேவை.
+
+### name
+
+கணினி இடைமுகத்திற்கான தனிப்பயன் இடைமுகப் பெயர்.
+
+### mtu
+
+பைட்டுகளில் அதிகபட்ச PPP payload அளவு.
+
+## UDP NAT புலங்கள் [#udp-nat-fields]
+
+விவரங்களுக்கு [UDP NAT புலங்கள்](/configuration/shared/udp-nat/) ஐப் பார்க்கவும்.

@@ -4,6 +4,7 @@ title: DNS नियम
 
 <Callout type="info" title="sing-box 1.15.0 में बदलाव">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS नियम
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -543,6 +547,12 @@ Clash मोड से मैच करें।
 
 डिफ़ॉल्ट इंटरफ़ेस एड्रेस से मैच करें।
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+डिफ़ॉल्ट गेटवे के MAC एड्रेस से मैच करें।
+
 #### source_mac_address
 
 <Callout type="info" title="sing-box 1.14.0 से" />
@@ -582,6 +592,7 @@ DHCP लीज़ से सोर्स डिवाइस के होस्�
 | `openvpn`     | VPN सर्वर द्वारा पुश किए गए split DNS और सर्च डोमेन से मैच करें |
 | `openconnect` | VPN सर्वर द्वारा पुश किए गए split DNS और सर्च डोमेन से मैच करें |
 | `ikev2`       | VPN सर्वर द्वारा पुश किए गए split DNS डोमेन से मैच करें |
+| `sstp`        | VPN सर्वर द्वारा विज्ञापित सर्च डोमेन से मैच करें |
 | `resolved`    | systemd-resolved लिंक के split DNS और सर्च डोमेन से मैच करें |
 
 #### dns_server_address
@@ -599,6 +610,7 @@ DHCP लीज़ से सोर्स डिवाइस के होस्�
 | `openvpn`     | VPN सर्वर द्वारा पुश किए गए DNS सर्वर से मैच करें |
 | `openconnect` | VPN सर्वर द्वारा पुश किए गए DNS सर्वर से मैच करें |
 | `ikev2`       | VPN सर्वर द्वारा पुश किए गए DNS सर्वर से मैच करें |
+| `sstp`        | SSTP पर नेगोशिएट किए गए DNS सर्वर से मैच करें |
 
 #### dns_search_domain
 
@@ -615,6 +627,7 @@ DHCP लीज़ से सोर्स डिवाइस के होस्�
 | `openvpn`     | VPN सर्वर द्वारा पुश किए गए सर्च डोमेन से मैच करें |
 | `openconnect` | VPN सर्वर द्वारा पुश किए गए सर्च डोमेन से मैच करें |
 | `ikev2`       | VPN सर्वर द्वारा पुश किए गए split DNS डोमेन से मैच करें |
+| `sstp`        | VPN सर्वर द्वारा विज्ञापित सर्च डोमेन से मैच करें |
 
 #### wifi_ssid
 

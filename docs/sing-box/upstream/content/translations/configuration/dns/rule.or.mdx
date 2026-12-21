@@ -4,6 +4,7 @@ title: DNS ନିୟମ
 
 <Callout type="info" title="sing-box 1.15.0 ରେ ପରିବର୍ତ୍ତନ">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS ନିୟମ
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -543,6 +547,12 @@ Clash ମୋଡ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 ଡିଫଲ୍ଟ ଇଣ୍ଟରଫେସ୍ ଠିକଣା ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
+
+ଡିଫଲ୍ଟ ଗେଟୱେର MAC ଠିକଣା ମ୍ୟାଚ୍ କରନ୍ତୁ।
+
 #### source_mac_address
 
 <Callout type="info" title="sing-box 1.14.0 ଠାରୁ" />
@@ -582,6 +592,7 @@ DHCP ଲିଜ୍‌ରୁ ଉତ୍ସ ଡିଭାଇସ୍‌ର ହୋଷ୍
 | `openvpn`     | VPN ସର୍ଭର ଦ୍ୱାରା ପଠାଯାଇଥିବା ସ୍ପ୍ଲିଟ୍ DNS ଓ ସନ୍ଧାନ ଡୋମେନ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ                   |
 | `openconnect` | VPN ସର୍ଭର ଦ୍ୱାରା ପଠାଯାଇଥିବା ସ୍ପ୍ଲିଟ୍ DNS ଓ ସନ୍ଧାନ ଡୋମେନ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ                   |
 | `ikev2`       | VPN ସର୍ଭର ଦ୍ୱାରା ପଠାଯାଇଥିବା ସ୍ପ୍ଲିଟ୍ DNS ଡୋମେନ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ                            |
+| `sstp`        | VPN ସର୍ଭର ଦ୍ୱାରା ଘୋଷିତ ସନ୍ଧାନ ଡୋମେନ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ |
 | `resolved`    | systemd-resolved ଲିଙ୍କ୍‌ରୁ ସ୍ପ୍ଲିଟ୍ DNS ଓ ସନ୍ଧାନ ଡୋମେନ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ                    |
 
 #### dns_server_address
@@ -599,6 +610,7 @@ DHCP ଲିଜ୍‌ରୁ ଉତ୍ସ ଡିଭାଇସ୍‌ର ହୋଷ୍
 | `openvpn`     | VPN ସର୍ଭର ଦ୍ୱାରା ପଠାଯାଇଥିବା DNS ସର୍ଭର ମ୍ୟାଚ୍ କରନ୍ତୁ   |
 | `openconnect` | VPN ସର୍ଭର ଦ୍ୱାରା ପଠାଯାଇଥିବା DNS ସର୍ଭର ମ୍ୟାଚ୍ କରନ୍ତୁ   |
 | `ikev2`       | VPN ସର୍ଭର ଦ୍ୱାରା ପଠାଯାଇଥିବା DNS ସର୍ଭର ମ୍ୟାଚ୍ କରନ୍ତୁ   |
+| `sstp`        | SSTP ମାଧ୍ୟମରେ ନିର୍ଦ୍ଧାରିତ DNS ସର୍ଭର ମ୍ୟାଚ୍ କରନ୍ତୁ |
 
 #### dns_search_domain
 
@@ -615,6 +627,7 @@ DHCP ଲିଜ୍‌ରୁ ଉତ୍ସ ଡିଭାଇସ୍‌ର ହୋଷ୍
 | `openvpn`     | VPN ସର୍ଭର ଦ୍ୱାରା ପଠାଯାଇଥିବା ସନ୍ଧାନ ଡୋମେନ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ     |
 | `openconnect` | VPN ସର୍ଭର ଦ୍ୱାରା ପଠାଯାଇଥିବା ସନ୍ଧାନ ଡୋମେନ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ     |
 | `ikev2`       | VPN ସର୍ଭର ଦ୍ୱାରା ପଠାଯାଇଥିବା ସ୍ପ୍ଲିଟ୍ DNS ଡୋମେନ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ |
+| `sstp`        | VPN ସର୍ଭର ଦ୍ୱାରା ଘୋଷିତ ସନ୍ଧାନ ଡୋମେନ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ |
 
 #### wifi_ssid
 

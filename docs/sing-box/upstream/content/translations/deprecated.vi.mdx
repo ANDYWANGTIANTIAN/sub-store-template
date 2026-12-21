@@ -22,6 +22,19 @@ hãy dùng chuỗi thời lượng (chẳng hạn `"300ms"`) thay thế.
 
 Định dạng cũ sẽ bị xóa trong sing-box 1.17.0.
 
+#### Các tùy chọn phân mảnh TLS cũ
+
+Giá trị boolean của `fragment` và `tls_fragment`, cũng như các tùy chọn `record_fragment` và `tls_record_fragment`,
+đã ngừng hỗ trợ, xem [Di chuyển](/migration/#migrate-tls-fragmentation-options).
+
+Các định dạng cũ sẽ bị xóa trong sing-box 1.17.0.
+
+#### Tùy chọn `quic_session_receive_window` của Naive
+
+Tùy chọn `quic_session_receive_window` của [đầu ra Naive](/configuration/outbound/naive/#quic_session_receive_window)
+đã ngừng hỗ trợ và sẽ bị xóa trong sing-box 1.17.0.
+Hãy dùng `connection_receive_window` thay thế, xem [Di chuyển](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### Dịch vụ CCM và OCM

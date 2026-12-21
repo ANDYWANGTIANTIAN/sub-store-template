@@ -4,6 +4,7 @@ title: Peraturan DNS
 
 <Callout type="info" title="Perubahan dalam sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Peraturan DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -545,6 +549,12 @@ Hanya disokong pada Linux, Windows dan macOS.
 
 Padankan alamat antara muka lalai.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Padankan alamat MAC get laluan lalai.
+
 #### source_mac_address
 
 <Callout type="info" title="Sejak sing-box 1.14.0" />
@@ -584,6 +594,7 @@ Padankan domain pilihan pelayan DNS yang ditentukan.
 | `openvpn`     | Padankan split DNS dan domain carian yang ditolak oleh pelayan VPN                   |
 | `openconnect` | Padankan split DNS dan domain carian yang ditolak oleh pelayan VPN                   |
 | `ikev2`       | Padankan domain split DNS yang ditolak oleh pelayan VPN                              |
+| `sstp`        | Padankan domain carian yang diiklankan oleh pelayan VPN                              |
 | `resolved`    | Padankan split DNS dan domain carian daripada pautan systemd-resolved                |
 
 #### dns_server_address
@@ -601,6 +612,7 @@ Padankan alamat pelayan bagi pelayan DNS yang ditentukan.
 | `openvpn`     | Padankan pelayan DNS yang ditolak oleh pelayan VPN    |
 | `openconnect` | Padankan pelayan DNS yang ditolak oleh pelayan VPN    |
 | `ikev2`       | Padankan pelayan DNS yang ditolak oleh pelayan VPN    |
+| `sstp`        | Padankan pelayan DNS yang dirundingkan melalui SSTP   |
 
 #### dns_search_domain
 
@@ -617,6 +629,7 @@ Padankan domain carian bagi pelayan DNS yang ditentukan.
 | `openvpn`     | Padankan domain carian yang ditolak oleh pelayan VPN      |
 | `openconnect` | Padankan domain carian yang ditolak oleh pelayan VPN      |
 | `ikev2`       | Padankan domain split DNS yang ditolak oleh pelayan VPN   |
+| `sstp`        | Padankan domain carian yang diiklankan oleh pelayan VPN   |
 
 #### wifi_ssid
 

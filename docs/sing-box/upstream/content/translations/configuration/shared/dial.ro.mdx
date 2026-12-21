@@ -2,6 +2,13 @@
 title: Câmpuri de conectare
 ---
 
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Modificări în sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Interfața de rețea de care se face legarea.
 
 #### inet4_bind_address
 
-Adresa IPv4 de care se face legarea.
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+Acum puteți specifica un prefix CIDR pentru a selecta o adresă locală care corespunde acestuia.
+
+</Callout>
+
+Adresa sau prefixul IPv4 de care se face legarea.
 
 #### inet6_bind_address
 
-Adresa IPv6 de care se face legarea.
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+Acum puteți specifica un prefix CIDR pentru a selecta o adresă locală care corespunde acestuia.
+
+</Callout>
+
+Adresa sau prefixul IPv6 de care se face legarea.
 
 #### bind_address_no_port
 

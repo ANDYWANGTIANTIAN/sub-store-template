@@ -19,6 +19,18 @@ TUN `stack` опциясы ескірді және sing-box 1.17.0 нұсқас�
 
 Ескі пішім sing-box 1.17.0 нұсқасында жойылады.
 
+#### Ескі TLS фрагменттеу опциялары [#legacy-tls-fragmentation-options]
+
+`fragment` және `tls_fragment` үшін логикалық мәндер, сондай-ақ `record_fragment` және `tls_record_fragment` опциялары ескірді; қараңыз: [Көшіру](/migration/#migrate-tls-fragmentation-options).
+
+Ескі пішімдер sing-box 1.17.0 нұсқасында жойылады.
+
+#### Naive `quic_session_receive_window` опциясы [#naive-quic_session_receive_window-option]
+
+[Naive шығыс қосылымының](/configuration/outbound/naive/#quic_session_receive_window) `quic_session_receive_window` опциясы
+ескірді және sing-box 1.17.0 нұсқасында жойылады.
+Оның орнына `connection_receive_window` пайдаланыңыз. [Көшіру](/migration/#migrate-naive-receive-windows) бөлімін қараңыз.
+
 ## 1.14.10
 
 #### CCM және OCM қызметтері

@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Endringer i sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Struktur [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Dial-felt
+
+  // Utgått
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Ekstra headere som sendes i HTTP-forespørsler.
 
 #### stream_receive_window
 
-Flytkontrollvinduet.
+Innledende mottaksvindu for hver strøm.
 
-Når `quic` er aktivert, angir det det opprinnelige mottaksvinduet for QUIC-strømmer, og `6 MB` brukes som standard.
+#### connection_receive_window
 
-Ellers angir det mottaksvinduet for HTTP/2-økten, strømmens mottaksvindu settes til halvparten av det, og `4 MB` brukes som standard på iOS og `128 MB` på andre plattformer.
+Innledende mottaksvindu som deles av alle strømmer på en tilkobling.
+
+Se [Migrering](/migration/#migrate-naive-receive-windows) ved oppgradering til sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Etter dette intervallet bruker nye forespørsler en ny HTTP/2- eller QUIC-tilkobling.
+
+Standard er `10m` på Android og `30m` på andre plattformer.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algoritme for QUIC-overbelastningskontroll.
 
 `cubic` brukes som standard (standarden i Chromium, som NaiveProxy bygger på).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Brukes bare når `quic` er aktivert.
-
-</Callout>
-
-Det opprinnelige mottaksvinduet for QUIC-økter.
-
-`15 MB` brukes som standard.
-
 #### tls
 
 **Påkrevd**
@@ -136,3 +145,14 @@ Selvsignerte sertifikater endrer trafikkoppførselen betydelig, noe som undergra
 ### Dial-felt [#dial-fields]
 
 Se [Dial-felt](/configuration/shared/dial/) for detaljer.
+
+### Avviklede felt [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Avviklet i sing-box 1.15.0">
+
+Dette feltet støttes fortsatt til det fjernes i sing-box 1.17.0.
+Bruk [`connection_receive_window`](#connection_receive_window) i stedet.
+
+</Callout>

@@ -22,6 +22,7 @@ Le point de terminaison `masque-client` est un client de proxy IP sur HTTP ([RFC
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
   "capsule_include_context_id": true,
   "tls": {},
@@ -95,6 +96,10 @@ Avec `2`, les [champs QUIC](#quic-fields) sont remplacés par les [champs HTTP2]
 ### disable_version_fallback
 
 Désactive le repli automatique vers une version HTTP inférieure.
+
+### connection_rotation_interval
+
+Voir [Client HTTP](/configuration/shared/http-client/#connection_rotation_interval) pour la rotation des connexions HTTP/2 et HTTP/3.
 
 ### http2_connect_mode
 

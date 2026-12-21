@@ -22,6 +22,7 @@ Endpoint `masque-client` adalah klien proxy IP melalui HTTP ([RFC 9484](https://
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
   "capsule_include_context_id": true,
   "tls": {},
@@ -95,6 +96,10 @@ Jika `2`, [Field QUIC](#quic-fields) digantikan oleh [Field HTTP2](#http2-fields
 ### disable_version_fallback
 
 Menonaktifkan fallback otomatis ke versi HTTP yang lebih rendah.
+
+### connection_rotation_interval
+
+Lihat [Klien HTTP](/configuration/shared/http-client/#connection_rotation_interval) untuk rotasi koneksi HTTP/2 dan HTTP/3.
 
 ### http2_connect_mode
 

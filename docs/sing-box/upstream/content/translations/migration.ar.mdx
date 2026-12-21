@@ -47,6 +47,85 @@ title: الترحيل
 </Tab>
 </Tabs>
 
+### ترحيل خيارات تجزئة TLS [#migrate-tls-fragmentation-options]
+
+منذ sing-box 1.15.0، تُحدَّد طرق تجزئة TLS عبر [`fragment`](/configuration/shared/tls/#fragment)
+و[`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
+
+<Tabs items={["مُهمَل", "بعد الترحيل"]}>
+<Tab value="مُهمَل">
+
+```json
+{
+  "tls": {
+    "fragment": true
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "record_fragment": true
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": true
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_record_fragment": true
+}
+```
+
+</Tab>
+<Tab value="بعد الترحيل">
+
+```json
+{
+  "tls": {
+    "fragment": "segment"
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "fragment": "record"
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "segment"
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "record"
+}
+```
+
+</Tab>
+</Tabs>
+
+### ترحيل نوافذ الاستقبال في Naive [#migrate-naive-receive-windows]
+
+- بالنسبة إلى HTTP/2، انسخ قيمة `stream_receive_window` إلى `connection_receive_window`، ثم اقسم `stream_receive_window` على اثنين.
+- بالنسبة إلى QUIC، أعد تسمية `quic_session_receive_window` إلى `connection_receive_window`.
+
 ## 1.14.0
 
 ### ترحيل بيانات عميل macOS المستقل [#migrate-the-macos-standalone-client-data]

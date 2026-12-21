@@ -2,6 +2,13 @@
 title: ഡയൽ ഫീൽഡുകൾ
 ---
 
+<Callout type="info" title="sing-box 1.15.0-ലെ മാറ്റങ്ങൾ">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.14.0-ലെ മാറ്റങ്ങൾ">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: ഡയൽ ഫീൽഡുകൾ
 
 #### inet4_bind_address
 
-ബൈൻഡ് ചെയ്യേണ്ട IPv4 വിലാസം.
+<Callout type="info" title="sing-box 1.15.0-ലെ മാറ്റങ്ങൾ">
+
+പൊരുത്തപ്പെടുന്ന ലോക്കൽ വിലാസം തിരഞ്ഞെടുക്കാൻ ഇപ്പോൾ നിങ്ങൾക്ക് ഒരു CIDR പ്രിഫിക്സ് വ്യക്തമാക്കാം.
+
+</Callout>
+
+ബൈൻഡ് ചെയ്യേണ്ട IPv4 വിലാസം അല്ലെങ്കിൽ പ്രിഫിക്സ്.
 
 #### inet6_bind_address
 
-ബൈൻഡ് ചെയ്യേണ്ട IPv6 വിലാസം.
+<Callout type="info" title="sing-box 1.15.0-ലെ മാറ്റങ്ങൾ">
+
+പൊരുത്തപ്പെടുന്ന ലോക്കൽ വിലാസം തിരഞ്ഞെടുക്കാൻ ഇപ്പോൾ നിങ്ങൾക്ക് ഒരു CIDR പ്രിഫിക്സ് വ്യക്തമാക്കാം.
+
+</Callout>
+
+ബൈൻഡ് ചെയ്യേണ്ട IPv6 വിലാസം അല്ലെങ്കിൽ പ്രിഫിക്സ്.
 
 #### bind_address_no_port
 

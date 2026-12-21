@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2 laukai / QUIC laukai
@@ -75,6 +76,12 @@ Kai `3`, [HTTP2 laukai](#http2-fields) pakeičiami [QUIC laukais](#quic-fields).
 <Callout type="info" title="Nuo sing-box 1.15.0" />
 
 Išjungti automatinį grįžimą prie žemesnės HTTP versijos.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Apie HTTP/2 ir HTTP/3 ryšių rotaciją žr. [HTTP klientas](/configuration/shared/http-client/#connection_rotation_interval).
 
 #### tls
 

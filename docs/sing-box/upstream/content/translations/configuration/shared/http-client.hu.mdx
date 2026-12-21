@@ -17,6 +17,7 @@ Objektum esetén:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2-mezők
@@ -61,6 +62,7 @@ Nem támogatott mezők:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2-mezők
 * QUIC-mezők
 * `tls.engine`
@@ -69,7 +71,7 @@ Nem támogatott mezők:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Alapértelmezés szerint `2`.
 #### disable_version_fallback
 
 Az alacsonyabb HTTP-verzióra való automatikus visszaesés letiltása.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+Ezen időköz után a következő HTTP/2- vagy HTTP/3-kérés új kapcsolatot használ.
+
+Alapértelmezés szerint le van tiltva.
 
 #### headers
 

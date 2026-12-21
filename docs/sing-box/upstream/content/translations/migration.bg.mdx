@@ -47,6 +47,85 @@ title: Миграция
 </Tab>
 </Tabs>
 
+### Мигриране на опциите за TLS фрагментиране [#migrate-tls-fragmentation-options]
+
+От версия sing-box 1.15.0 методите за TLS фрагментиране се задават чрез [`fragment`](/configuration/shared/tls/#fragment)
+и [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
+
+<Tabs items={["Отхвърлено", "Мигрирано"]}>
+<Tab value="Отхвърлено">
+
+```json
+{
+  "tls": {
+    "fragment": true
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "record_fragment": true
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": true
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_record_fragment": true
+}
+```
+
+</Tab>
+<Tab value="Мигрирано">
+
+```json
+{
+  "tls": {
+    "fragment": "segment"
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "fragment": "record"
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "segment"
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "record"
+}
+```
+
+</Tab>
+</Tabs>
+
+### Мигриране на приемните прозорци на Naive [#migrate-naive-receive-windows]
+
+- За HTTP/2 копирайте стойността на `stream_receive_window` в `connection_receive_window`, след което намалете `stream_receive_window` наполовина.
+- За QUIC преименувайте `quic_session_receive_window` на `connection_receive_window`.
+
 ## 1.14.0
 
 ### Мигриране на данните на самостоятелния клиент за macOS [#migrate-the-macos-standalone-client-data]

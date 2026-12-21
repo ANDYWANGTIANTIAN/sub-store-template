@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Änderungen in sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Struktur [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Dial-Felder
+
+  // Veraltet
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Zusätzliche Header, die in HTTP-Anfragen gesendet werden.
 
 #### stream_receive_window
 
-Das Flusskontrollfenster.
+Anfängliches Empfangsfenster für jeden Stream.
 
-Wenn `quic` aktiviert ist, legt dies das anfängliche Empfangsfenster für QUIC-Streams fest; standardmäßig wird `6 MB` verwendet.
+#### connection_receive_window
 
-Andernfalls legt es das Empfangsfenster der HTTP/2-Sitzung fest, wobei das Empfangsfenster der Streams auf die Hälfte gesetzt wird; standardmäßig wird unter iOS `4 MB` und auf anderen Plattformen `128 MB` verwendet.
+Anfängliches Empfangsfenster, das sich alle Streams einer Verbindung teilen.
+
+Siehe [Migration](/migration/#migrate-naive-receive-windows) beim Upgrade auf sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Nach Ablauf dieses Intervalls verwenden neue Anfragen eine neue HTTP/2- oder QUIC-Verbindung.
+
+Standardmäßig `10m` unter Android und `30m` auf anderen Plattformen.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC-Algorithmus zur Überlastkontrolle.
 
 Standardmäßig wird `cubic` verwendet (der Standard von Chromium, auf dem NaiveProxy basiert).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Wird nur verwendet, wenn `quic` aktiviert ist.
-
-</Callout>
-
-Das anfängliche Empfangsfenster der QUIC-Sitzung.
-
-Standardmäßig wird `15 MB` verwendet.
-
 #### tls
 
 **Erforderlich**
@@ -136,3 +145,14 @@ Selbstsignierte Zertifikate verändern das Datenverkehrsverhalten erheblich, was
 ### Dial-Felder [#dial-fields]
 
 Details findest du unter [Dial-Felder](/configuration/shared/dial/).
+
+### Veraltete Felder [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Veraltet seit sing-box 1.15.0">
+
+Dieses Feld wird bis zu seiner Entfernung in sing-box 1.17.0 weiterhin unterstützt.
+Verwende stattdessen [`connection_receive_window`](#connection_receive_window).
+
+</Callout>

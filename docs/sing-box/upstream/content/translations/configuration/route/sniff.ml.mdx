@@ -2,6 +2,12 @@
 title: പ്രോട്ടോക്കോൾ സ്നിഫ്
 ---
 
+<Callout type="info" title="sing-box 1.15.0-ലെ മാറ്റങ്ങൾ">
+
+- ➕ [WireGuard, Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0-ലെ മാറ്റങ്ങൾ">
 
 ➕ QUIC-നുള്ള QUIC ക്ലയന്റ് തര കണ്ടെത്തൽ പിന്തുണ  
@@ -22,7 +28,9 @@ title: പ്രോട്ടോക്കോൾ സ്നിഫ്
 | TCP | `http` | Host | / |
 | TCP | `tls` | സെർവറിന്റെ പേര് | / |
 | UDP | `quic` | സെർവറിന്റെ പേര് | QUIC ക്ലയന്റ് തരം |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2フィールド / QUICフィールド
@@ -75,6 +76,12 @@ HTTPバージョン。
 <Callout type="info" title="sing-box 1.15.0以降" />
 
 下位のHTTPバージョンへの自動フォールバックを無効にします。
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+HTTP/2およびHTTP/3の接続ローテーションについては、[HTTPクライアント](/configuration/shared/http-client/#connection_rotation_interval)を参照してください。
 
 #### tls
 

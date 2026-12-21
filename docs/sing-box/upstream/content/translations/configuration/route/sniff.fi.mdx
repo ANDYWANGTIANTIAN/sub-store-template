@@ -2,6 +2,12 @@
 title: Protokollan tunnistus
 ---
 
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+- ➕ [WireGuard ja Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Muutokset sing-box 1.10.0:ssa">
 
 ➕ QUIC-asiakastyypin tunnistustuki QUIC:lle  
@@ -18,11 +24,13 @@ Reitityssäännön toiminto [`sniff`](/configuration/route/rule_action/#sniff) t
 #### Tuetut protokollat [#supported-protocols]
 
 | Verkko | Protokolla | Verkkotunnus | Asiakas |
-|:-------:|:------------:|:-----------:|:----------------:|
+|:-------:|:-----------------:|:-----------:|:----------------:|
 | TCP | `http` | Host | / |
 | TCP | `tls` | Palvelinnimi | / |
 | UDP | `quic` | Palvelinnimi | QUIC-asiakastyyppi |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

@@ -17,6 +17,7 @@ Nesne olduğunda:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 alanları
@@ -61,6 +62,7 @@ Desteklenmeyen alanlar:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 alanları
 * QUIC alanları
 * `tls.engine`
@@ -69,7 +71,7 @@ Desteklenmeyen alanlar:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Varsayılan olarak `2` kullanılır.
 #### disable_version_fallback
 
 Daha düşük HTTP sürümüne otomatik geri dönüşü devre dışı bırakır.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Bu süreden sonra bir sonraki HTTP/2 veya HTTP/3 isteği yeni bir bağlantı kullanır.
+
+Varsayılan olarak devre dışıdır.
 
 #### headers
 

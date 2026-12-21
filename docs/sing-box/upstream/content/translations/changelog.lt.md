@@ -2,6 +2,88 @@
 title: Pakeitimų žurnalas
 ---
 
+#### 1.15.0-beta.4
+
+* Pridėta [ryšių rotacija](/configuration/shared/http-client/#connection_rotation_interval) HTTP/2 ir HTTP/3 klientams **1**
+* Suvienodinti išeinančio NaiveProxy ryšio HTTP/2 ir QUIC priėmimo lango nustatymai **2**
+* Pridėtas WireGuard ir Tailscale protokolų atpažinimas
+* Pridėta parinktis `route_only` taisyklės veiksmui `resolve` **3**
+* Pataisymai ir patobulinimai
+
+**1**:
+
+[Išeinančiam NaiveProxy ryšiui](/configuration/outbound/naive/#connection_rotation_interval) numatytoji `connection_rotation_interval` reikšmė yra `10m` Android sistemoje ir `30m` kitose platformose.
+
+**2**:
+
+Naudojant HTTP/2, `stream_receive_window` dabar taikomas kiekvienam srautui atskirai. Ryšio langui naudokite `connection_receive_window`.
+
+Parinktis `quic_session_receive_window` pasenusi ir bus pašalinta iš sing-box 1.17.0. Žr. [Perkėlimas](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) leidžia sing-box maršrutizuoti pagal IP adresą ir kartu perduoti paskirties domeną tai palaikantiems tarpiniams serveriams.
+
+#### 1.15.0-beta.3
+
+* Pataisymai ir patobulinimai
+
+#### 1.15.0-beta.2
+
+* Pristatome naują savąją Windows programą **1**
+* Pridėtas SSTP kliento ir serverio palaikymas **2**
+* Pridėtas VPN serverių adresų telkinių kiekvienam naudotojui palaikymas **3**
+* Pridėtas taisyklės elementas `gateway_mac_address` **4**
+* Pridėtas TLS fragmentavimo metodas `disorder` **5**
+* Pridėtas CIDR prefiksų palaikymas susiejimo adresuose **6**
+* Pataisymai ir patobulinimai
+
+**1**:
+
+Naujoji savoji [Windows programa](/clients/desktop/) kuriama atskiroje [saugykloje](https://github.com/SagerNet/sing-box-for-windows) ir platinama kartu su sing-box per [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Žr. [SSTP klientas](/configuration/endpoint/sstp-client/), [SSTP serveris](/configuration/endpoint/sstp-server/) ir [SSTP DNS serveris](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` serverio adresų telkinyje rezervuoja IP prefiksus atskiriems naudotojams.
+
+Žr. [OpenVPN serveris](/configuration/endpoint/openvpn-server/#usersaddress), [IKEv2 serveris](/configuration/endpoint/ikev2-server/#usersaddress), [MASQUE serveris](/configuration/endpoint/masque-server/#usersaddress) ir [SSTP serveris](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Žr. [Maršrutizavimo taisyklė](/configuration/route/rule/#gateway_mac_address) ir [DNS taisyklė](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` suskaido TLS ryšio užmezgimo duomenis į kelis TCP segmentus, kurie pristatomi ne iš eilės.
+
+[`fragment`](/configuration/shared/tls/#fragment) ir [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) dabar priima `segment`, `disorder` arba `record`.
+
+Loginės `fragment` ir `tls_fragment` reikšmės, taip pat `record_fragment` ir `tls_record_fragment` yra pasenę ir bus pašalinti iš sing-box 1.17.0. Žr. [Perkėlimas](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) ir [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) dabar priima CIDR prefiksus, pagal kuriuos parenkamas atitinkamas vietinis adresas.
+
+#### 1.14.10
+
+* Pašalintos CCM ir OCM paslaugos **1**
+* Nutrauktos 32 bitų darbalaukio programų versijos **2**
+* Pataisymai ir patobulinimai
+
+**1**:
+
+Toks naudojimas neturi jokios vertės; vietoj jo naudokite ADE. Abi paslaugos jau seniai negali tinkamai veikti ir kelia riziką.
+
+Žr. [Nebenaudotinų funkcijų sąrašas](/deprecated/#ccm-ir-ocm-paslaugos).
+
+**2**:
+
+Darbalaukio programų versijos, skirtos Windows x86 ir Linux armv7l, nebeteikiamos, nes Electron nutraukė abiejų platformų palaikymą.
+
 #### 1.15.0-beta.1
 
 * Pridėtas IKEv2 kliento ir serverio palaikymas **1**
@@ -1055,9 +1137,9 @@ Senesnėms macOS versijoms skirti vykdomieji failai (su priesaga `-legacy-macos-
 
 Žr. [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Pataisymai ir patobulinimai
+* Pataisos perkeltos į ankstesnę versiją
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Tai projekto „Project S“ prižiūrimas Chromium kodo bazės atnaujinimas. Ji
 
 * Pataisymai ir patobulinimai
 
-#### 1.12.14
+#### 1.12.24
 
 * Pataisos perkeltos į ankstesnę versiją
 

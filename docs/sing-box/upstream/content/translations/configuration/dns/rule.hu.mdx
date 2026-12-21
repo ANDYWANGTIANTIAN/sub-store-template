@@ -4,6 +4,7 @@ title: DNS-szabály
 
 <Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS-szabály
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Csak Linuxon, Windowson és macOS-en támogatott.
 
 Az alapértelmezett interfész címének egyeztetése.
 
+#### gateway_mac_address
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+Az alapértelmezett átjáró MAC-címének illesztése.
+
 #### source_mac_address
 
 <Callout type="info" title="A sing-box 1.14.0 verziója óta" />
@@ -588,6 +598,7 @@ A megadott DNS-kiszolgálók előnyben részesített tartományainak egyeztetés
 | `openvpn`     | A VPN-kiszolgáló által küldött split DNS- és keresési tartományok            |
 | `openconnect` | A VPN-kiszolgáló által küldött split DNS- és keresési tartományok            |
 | `ikev2`       | A VPN-kiszolgáló által küldött split DNS-tartományok                         |
+| `sstp`        | A VPN-kiszolgáló által hirdetett keresési tartományok                        |
 | `resolved`    | A systemd-resolved kapcsolatokból származó split DNS- és keresési tartományok |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ A megadott DNS-kiszolgálók kiszolgálócímeinek egyeztetése.
 | `openvpn`     | A VPN-kiszolgáló által küldött DNS-kiszolgálók |
 | `openconnect` | A VPN-kiszolgáló által küldött DNS-kiszolgálók |
 | `ikev2`       | A VPN-kiszolgáló által küldött DNS-kiszolgálók |
+| `sstp`        | Az SSTP-n keresztül egyeztetett DNS-kiszolgálók |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ A megadott DNS-kiszolgálók keresési tartományainak egyeztetése.
 | `openvpn`     | A VPN-kiszolgáló által küldött keresési tartományok |
 | `openconnect` | A VPN-kiszolgáló által küldött keresési tartományok |
 | `ikev2`       | A VPN-kiszolgáló által küldött split DNS-tartományok |
+| `sstp`        | A VPN-kiszolgáló által hirdetett keresési tartományok |
 
 #### wifi_ssid
 

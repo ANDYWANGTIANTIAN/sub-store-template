@@ -2,6 +2,12 @@
 title: ਪ੍ਰੋਟੋਕੋਲ ਸਨਿਫ਼
 ---
 
+<Callout type="info" title="sing-box 1.15.0 ਵਿੱਚ ਬਦਲਾਅ">
+
+- ➕ [WireGuard ਅਤੇ Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0 ਵਿੱਚ ਬਦਲਾਅ">
 
 ➕ QUIC ਲਈ QUIC ਕਲਾਇੰਟ ਕਿਸਮ ਪਛਾਣ ਸਮਰਥਨ  
@@ -17,18 +23,20 @@ title: ਪ੍ਰੋਟੋਕੋਲ ਸਨਿਫ਼
 
 #### ਸਮਰਥਿਤ ਪ੍ਰੋਟੋਕੋਲ [#supported-protocols]
 
-| ਨੈੱਟਵਰਕ |   ਪ੍ਰੋਟੋਕੋਲ    | ਡੋਮੇਨ ਨਾਮ    |      ਕਲਾਇੰਟ       |
-|:-------:|:------------:|:-----------:|:----------------:|
-|   TCP   |    `http`    |    ਹੋਸਟ     |        /         |
-|   TCP   |    `tls`     | ਸਰਵਰ ਨਾਮ    |        /         |
-|   UDP   |    `quic`    | ਸਰਵਰ ਨਾਮ    | QUIC ਕਲਾਇੰਟ ਕਿਸਮ |
-|   UDP   |    `stun`    |      /      |        /         |
-| TCP/UDP |    `dns`     |      /      |        /         |
-| TCP/UDP | `bittorrent` |      /      |        /         |
-|   UDP   |    `dtls`    |      /      |        /         |
-|   TCP   |    `ssh`     |      /      | SSH ਕਲਾਇੰਟ ਨਾਮ   |
-|   TCP   |    `rdp`     |      /      |        /         |
-|   UDP   |    `ntp`     |      /      |        /         |
+| ਨੈੱਟਵਰਕ |     ਪ੍ਰੋਟੋਕੋਲ     | ਡੋਮੇਨ ਨਾਮ    |      ਕਲਾਇੰਟ       |
+|:-------:|:-----------------:|:-----------:|:----------------:|
+|   TCP   |      `http`       |    ਹੋਸਟ     |        /         |
+|   TCP   |       `tls`       | ਸਰਵਰ ਨਾਮ    |        /         |
+|   UDP   |      `quic`       | ਸਰਵਰ ਨਾਮ    | QUIC ਕਲਾਇੰਟ ਕਿਸਮ |
+|   UDP   |      `stun`       |      /      |   `tailscale`    |
+|   UDP   |    `wireguard`    |      /      |        /         |
+|   UDP   | `tailscale-disco` |      /      |   `tailscale`    |
+| TCP/UDP |       `dns`       |      /      |        /         |
+| TCP/UDP |   `bittorrent`    |      /      |        /         |
+|   UDP   |      `dtls`       |      /      |        /         |
+|   TCP   |       `ssh`       |      /      | SSH ਕਲਾਇੰਟ ਨਾਮ   |
+|   TCP   |       `rdp`       |      /      |        /         |
+|   UDP   |       `ntp`       |      /      |        /         |
 
 |       QUIC ਕਲਾਇੰਟ        |    ਕਿਸਮ    |
 |:------------------------:|:----------:|

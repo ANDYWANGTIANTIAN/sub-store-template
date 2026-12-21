@@ -1,0 +1,140 @@
+---
+title: SSTPクライアント
+---
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+`sstp-client`エンドポイントは、[SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)クライアントです。
+
+## 構造
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NATフィールド
+  ... // ダイヤルフィールド
+}
+```
+
+## フィールド
+
+### server
+
+**必須**
+
+SSTPサーバのアドレス。
+
+### server_port
+
+SSTPサーバのポート。
+
+### host
+
+HTTPの`Host`ヘッダ。
+
+### tls
+
+**必須**
+
+TLS設定。[TLS](/configuration/shared/tls/#アウトバウンド)を参照してください。
+
+### username, password
+
+パスワードベースのPPP認証に使用する資格情報。ユーザ名にはWindowsドメインを含めることができます。
+
+### identity
+
+外側のEAP ID。
+
+### auth_methods
+
+優先順に並べたPPP認証方式。
+
+| 値 | 方式 |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | EAP-MSCHAPv2またはEAP-TLSを使用するPEAPv0 |
+
+### eap_tls
+
+EAP-TLSおよびPEAP用のTLS設定。
+
+#### server_name, insecure
+
+内側のTLS接続のサーバ名と証明書検証の設定。[TLS](/configuration/shared/tls/#アウトバウンド)を参照してください。
+
+#### certificate, certificate_path
+
+信頼されたCA証明書（PEM形式）、またはPEMファイルへのパス。
+
+#### client_certificate, client_certificate_path
+
+クライアント証明書チェーン（PEM形式）、またはチェーンへのパス。EAP-TLSでは必須です。
+
+#### client_key, client_key_path
+
+クライアント秘密鍵（PEM形式）、または鍵へのパス。EAP-TLSでは必須です。
+
+### mppe
+
+PPPネゴシエーション中にMicrosoft Point-to-Point Encryption（MPPE）を要求します。
+
+### system
+
+システムインターフェイスを使用します。
+
+特権が必要です。
+
+### name
+
+システムインターフェイスのカスタムインターフェイス名。
+
+### mtu
+
+PPPペイロードの最大サイズ（バイト）。
+
+### on_demand
+
+必要に応じてエンドポイントの切断を許可します。
+
+## UDP NATフィールド
+
+詳細は[UDP NATフィールド](/configuration/shared/udp-nat/)を参照してください。
+
+## ダイヤルフィールド
+
+詳細は[ダイヤルフィールド](/configuration/shared/dial/)を参照してください。

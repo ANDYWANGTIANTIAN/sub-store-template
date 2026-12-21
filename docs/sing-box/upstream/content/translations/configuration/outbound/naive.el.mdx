@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Δομή [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Πεδία Dial
+
+  // Παρωχημένο
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ title: Naive
 
 #### stream_receive_window
 
-Το παράθυρο ελέγχου ροής.
+Αρχικό παράθυρο λήψης για κάθε ροή.
 
-Όταν είναι ενεργοποιημένο το `quic`, ορίζει το αρχικό παράθυρο λήψης ροής QUIC και από προεπιλογή χρησιμοποιείται `6 MB`.
+#### connection_receive_window
 
-Διαφορετικά, ορίζει το παράθυρο λήψης συνεδρίας HTTP/2, το παράθυρο λήψης ροής ορίζεται στο μισό αυτού και από προεπιλογή χρησιμοποιείται `4 MB` σε iOS και `128 MB` σε άλλες πλατφόρμες.
+Αρχικό παράθυρο λήψης που μοιράζονται όλες οι ροές μιας σύνδεσης.
+
+Δείτε [Μετεγκατάσταση](/migration/#migrate-naive-receive-windows) κατά την αναβάθμιση στο sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Μετά από αυτό το διάστημα, τα νέα αιτήματα χρησιμοποιούν νέα σύνδεση HTTP/2 ή QUIC.
+
+Η προεπιλογή είναι `10m` στο Android και `30m` στις άλλες πλατφόρμες.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ title: Naive
 
 Από προεπιλογή χρησιμοποιείται `cubic` (η προεπιλογή του Chromium, στο οποίο βασίζεται το NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Χρησιμοποιείται μόνο όταν είναι ενεργοποιημένο το `quic`.
-
-</Callout>
-
-Το αρχικό παράθυρο λήψης συνεδρίας QUIC.
-
-Από προεπιλογή χρησιμοποιείται `15 MB`.
-
 #### tls
 
 **Υποχρεωτικό**
@@ -136,3 +145,13 @@ title: Naive
 ### Πεδία Dial [#dial-fields]
 
 Για λεπτομέρειες, ανατρέξτε στα [Πεδία Dial](/configuration/shared/dial/).
+
+### Παρωχημένα πεδία [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Παρωχημένο στο sing-box 1.15.0">
+
+Αυτό το πεδίο παραμένει υποστηριζόμενο μέχρι την αφαίρεσή του στο sing-box 1.17.0. Χρησιμοποιήστε το [`connection_receive_window`](#connection_receive_window) στη θέση του.
+
+</Callout>

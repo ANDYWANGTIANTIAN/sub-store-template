@@ -22,6 +22,7 @@ title: Ứng dụng khách MASQUE
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
   "capsule_include_context_id": true,
   "tls": {},
@@ -95,6 +96,10 @@ Khi là `2`, [Trường QUIC](#quic-fields) được thay thế bằng [Trườn
 ### disable_version_fallback
 
 Tắt tự động quay về phiên bản HTTP thấp hơn.
+
+### connection_rotation_interval
+
+Xem [Ứng dụng khách HTTP](/configuration/shared/http-client/#connection_rotation_interval) để biết về xoay vòng kết nối HTTP/2 và HTTP/3.
 
 ### http2_connect_mode
 

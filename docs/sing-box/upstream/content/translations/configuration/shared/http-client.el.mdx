@@ -17,6 +17,7 @@ title: Πρόγραμμα-πελάτης HTTP
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // Πεδία HTTP2
@@ -61,6 +62,7 @@ title: Πρόγραμμα-πελάτης HTTP
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * Πεδία HTTP2
 * Πεδία QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ title: Πρόγραμμα-πελάτης HTTP
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ title: Πρόγραμμα-πελάτης HTTP
 #### disable_version_fallback
 
 Απενεργοποίηση αυτόματης υποβάθμισης σε παλαιότερη έκδοση HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Μετά από αυτό το διάστημα, το επόμενο αίτημα HTTP/2 ή HTTP/3 χρησιμοποιεί νέα σύνδεση.
+
+Απενεργοποιημένο από προεπιλογή.
 
 #### headers
 

@@ -22,6 +22,19 @@ használjon helyette időtartam-karakterláncot (például `"300ms"`).
 
 A régi formátum a sing-box 1.17.0 verziójában eltávolításra kerül.
 
+#### Régi TLS-darabolási beállítások [#legacy-tls-fragmentation-options]
+
+A `fragment` és a `tls_fragment` logikai értékei, valamint a `record_fragment` és a `tls_record_fragment`
+beállítások elavultak; lásd: [Migráció](/migration/#migrate-tls-fragmentation-options).
+
+A régi formátumok a sing-box 1.17.0 verziójában eltávolításra kerülnek.
+
+#### Naive `quic_session_receive_window` beállítás [#naive-quic_session_receive_window-option]
+
+A [Naive outbound](/configuration/outbound/naive/#quic_session_receive_window) `quic_session_receive_window` beállítása
+elavult, és a sing-box 1.17.0 verziójában eltávolításra kerül.
+Helyette használja a `connection_receive_window` beállítást. Lásd: [Migráció](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### CCM és OCM szolgáltatások

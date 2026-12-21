@@ -9,10 +9,10 @@ import {
   MonitorSmartphone,
   Route,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "fumadocs-core/link";
 import type { Label } from "@/lib/labels";
 import { appName } from "@/lib/shared";
-import { pageUrl } from "@/lib/source";
+import { pageUrl } from "@/lib/navigation";
 
 const links = [
   ["Installation", "installation/package-manager", Download],

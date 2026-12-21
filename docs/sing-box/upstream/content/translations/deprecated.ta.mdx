@@ -18,6 +18,16 @@ TUN `stack` விருப்பம் வழக்கொழிந்தது,
 
 பழைய வடிவம் sing-box 1.17.0 இல் அகற்றப்படும்.
 
+#### பழைய TLS துண்டாக்கல் விருப்பங்கள் [#legacy-tls-fragmentation-options]
+
+`fragment`, `tls_fragment` ஆகியவற்றின் பூலியன் மதிப்புகளும் `record_fragment`, `tls_record_fragment` விருப்பங்களும் வழக்கொழிந்தன; [இடம்பெயர்வு](/migration/#migrate-tls-fragmentation-options) ஐப் பார்க்கவும்.
+
+பழைய வடிவங்கள் sing-box 1.17.0 இல் அகற்றப்படும்.
+
+#### Naive `quic_session_receive_window` விருப்பம் [#naive-quic_session_receive_window-option]
+
+[Naive வெளிச்செல்லும் இணைப்பின்](/configuration/outbound/naive/#quic_session_receive_window) `quic_session_receive_window` விருப்பம் வழக்கொழிந்தது, sing-box 1.17.0 இல் அகற்றப்படும். இதற்குப் பதிலாக `connection_receive_window` ஐப் பயன்படுத்தவும்; [இடம்பெயர்வு](/migration/#migrate-naive-receive-windows) ஐப் பார்க்கவும்.
+
 ## 1.14.10
 
 #### CCM மற்றும் OCM சேவைகள்
