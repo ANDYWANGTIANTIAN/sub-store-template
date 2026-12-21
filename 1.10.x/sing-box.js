@@ -4,7 +4,7 @@ const compatible_outbound = {
   type: 'direct',
 }
 
-const INFO_NODE_REGEX = /剩余|到期|流量|官网|重置|过期|套餐|订阅|网址|客服|通知|群组|频道|Traffic|Expire|Reset/i
+const INFO_NODE_REGEX = /剩余|到期|流量|官网|重置|过期|套餐|订阅|网址|客服|通知|群组|频道|公告|维护|失联|最新域名|Traffic|Expire|Reset/i
 const REGION_RULES = [
   {
     tags: ['hk', 'hk-auto'],
@@ -12,7 +12,7 @@ const REGION_RULES = [
   },
   {
     tags: ['tw', 'tw-auto'],
-    regex: /台|臺|🇹🇼|(?:^|[^a-z])(?:tw|taiwan)(?:[^a-z]|$)/i,
+    regex: /台|臺|新北|高雄|彰化|🇹🇼|(?:^|[^a-z])(?:tw|taiwan|taipei)(?:[^a-z]|$)/i,
   },
   {
     tags: ['jp', 'jp-auto'],

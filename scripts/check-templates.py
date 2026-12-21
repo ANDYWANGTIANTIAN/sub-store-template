@@ -33,6 +33,7 @@ PINNED_VERSIONS: dict[str, str] = {
     "1.12": "1.12.24",
     "1.13": "1.13.21",
     "1.14": "1.14.10",
+    "1.15": "1.15.0-beta.4",
 }
 
 VERSION_DIR_RE = re.compile(r"^(\d+)\.(\d+)\.x$")
@@ -258,7 +259,10 @@ def audit_template(rel: str, minor_ver: str, name: str, data: dict[str, Any]) ->
             errors.append(f"{rel}: missing tun inbound")
         else:
             tun = tuns[0]
-            if tun.get("stack") != "system":
+            if minor_tuple >= (1, 15):
+                if "stack" in tun:
+                    errors.append(f"{rel}: 1.15+ must omit deprecated tun.stack to use sing-tun stack")
+            elif tun.get("stack") != "system":
                 errors.append(f"{rel}: expected tun.stack == 'system', got {tun.get('stack')!r}")
             if "strict_route" in tun:
                 errors.append(f"{rel}: strict_route is unimplemented on Apple NE and should be omitted")
@@ -272,7 +276,12 @@ def audit_template(rel: str, minor_ver: str, name: str, data: dict[str, Any]) ->
             errors.append(f"{rel}: missing tun inbound")
         else:
             tun = tuns[0]
-            if tun.get("stack") != "system":
+            if minor_tuple >= (1, 15):
+                if "stack" in tun:
+                    errors.append(f"{rel}: 1.15+ must omit deprecated tun.stack to use sing-tun stack")
+                if tun.get("multi_queue") is not True:
+                    errors.append(f"{rel}: 1.15+ router.json requires tun.multi_queue == true")
+            elif tun.get("stack") != "system":
                 errors.append(f"{rel}: expected tun.stack == 'system', got {tun.get('stack')!r}")
             if tun.get("auto_redirect") is not True:
                 errors.append(f"{rel}: router.json requires tun.auto_redirect == true")
@@ -296,9 +305,19 @@ def audit_template(rel: str, minor_ver: str, name: str, data: dict[str, Any]) ->
         if idx_sniff is None or any(i >= idx_sniff for i in bypass_idxs):
             errors.append(f"{rel}: all bypass rules must appear before sniff")
 
-    if name == "sing-box.json" and tuple(map(int, minor_ver.split("."))) >= (1, 11):
-        if tuns and tuns[0].get("stack") != "system":
-            errors.append(f"{rel}: expected tun.stack == 'system', got {tuns[0].get('stack')!r}")
+    if name == "sing-box.json" and minor_tuple >= (1, 11):
+        if tuns:
+            if minor_tuple >= (1, 15):
+                if "stack" in tuns[0]:
+                    errors.append(f"{rel}: 1.15+ must omit deprecated tun.stack to use sing-tun stack")
+            elif tuns[0].get("stack") != "system":
+                errors.append(f"{rel}: expected tun.stack == 'system', got {tuns[0].get('stack')!r}")
+
+    if minor_tuple >= (1, 15):
+        rules = data.get("route", {}).get("rules", [])
+        mixed_resolves = [r for r in rules if r.get("action") == "resolve" and r.get("inbound") == "mixed-in"]
+        if not mixed_resolves or any(r.get("route_only") is not True for r in mixed_resolves):
+            errors.append(f"{rel}: 1.15+ mixed-in resolve rule must set route_only == true")
 
     return errors
 
@@ -350,9 +369,11 @@ def assert_rendered_full(rel: str, rendered: dict[str, Any]) -> list[str]:
         members = set(obj.get("outbounds", [])) if isinstance(obj.get("outbounds"), list) else set()
         if not members:
             continue
-        if "台湾" in tag or "TW" in tag:
+        if "台湾" in tag or "TW" in tag or tag in ("tw", "tw-auto"):
             if "US-Network 美国 01" in members:
                 errors.append(f"{rel} (full): 'US-Network 美国 01' misclassified into '{tag}'")
+            if "新北 01" not in members:
+                errors.append(f"{rel} (full): '新北 01' missing from '{tag}'")
         if "美国" in tag or "US" in tag:
             for bad in ("Russia RU 01", "Australia AU 01", "HK Plus 02"):
                 if bad in members:
@@ -380,6 +401,11 @@ def assert_rendered_partial(rel: str, rendered: dict[str, Any]) -> list[str]:
     return errors
 
 
+def is_prerelease_minor(minor_ver: str) -> bool:
+    pinned = PINNED_VERSIONS.get(minor_ver, "")
+    return "-" in pinned
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate all sing-box templates and Sub-Store JS scripts.")
     parser.add_argument(
@@ -395,15 +421,16 @@ def main() -> int:
         print("ERROR: No <major>.<minor>.x directories found.", file=sys.stderr)
         return 1
 
-    highest_ver, highest_dir = version_dirs[-1]
+    stable_dirs = [(ver, path) for ver, path in version_dirs if not is_prerelease_minor(ver)]
+    highest_ver, highest_dir = stable_dirs[-1] if stable_dirs else version_dirs[-1]
     errors: list[str] = []
 
-    # 1. Root sync check
+    # 1. Root sync check (against highest stable release directory)
     root_errors = check_root_sync(highest_dir)
     if root_errors:
         errors.extend(root_errors)
     else:
-        print(f"PASS: Root template copies match {highest_dir.name}/ byte-for-byte as regular files.")
+        print(f"PASS: Root template copies match highest stable {highest_dir.name}/ byte-for-byte as regular files.")
 
     # Collect all targets: versioned directories + root copies
     targets: list[tuple[str, Path, Path | None]] = []

@@ -2,10 +2,8 @@
   "dns": {
     "servers": [
       {
-        "tag": "google",
-        "type": "https",
-        "server": "8.8.8.8",
-        "detour": "🚀 默认代理"
+        "tag": "system",
+        "type": "local"
       },
       {
         "tag": "ali",
@@ -13,9 +11,10 @@
         "server": "223.5.5.5"
       },
       {
-        "tag": "ali-udp",
-        "type": "udp",
-        "server": "223.5.5.5"
+        "tag": "google",
+        "type": "https",
+        "server": "8.8.8.8",
+        "detour": "🚀 默认代理"
       },
       {
         "tag": "cloudflare",
@@ -65,6 +64,32 @@
         "server": "cloudflare"
       },
       {
+        "domain_suffix": [
+          ".local",
+          ".lan"
+        ],
+        "action": "route",
+        "server": "system"
+      },
+      {
+        "rule_set": "bilibili_domain",
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "rule_set": "bilibili_domain",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
         "rule_set": [
           "cn_domain",
           "steamcn_domain"
@@ -79,6 +104,47 @@
         ],
         "action": "predefined",
         "rcode": "NOERROR"
+      },
+      {
+        "rule_set": [
+          "proxy_domain",
+          "ai_domain",
+          "youtube_domain",
+          "google_domain",
+          "github_domain",
+          "tiktok_domain",
+          "paypal_domain",
+          "onedrive_domain",
+          "microsoft_domain",
+          "steam_domain",
+          "telegram_domain",
+          "netflix_domain",
+          "bahamut_domain"
+        ],
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "rule_set": "cn_ip",
+        "action": "route",
+        "server": "ali"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "ip_is_private": true,
+        "action": "route",
+        "server": "ali"
       },
       {
         "query_type": [
@@ -96,7 +162,7 @@
   },
   "route": {
     "default_domain_resolver": {
-      "server": "ali-udp",
+      "server": "ali",
       "strategy": "prefer_ipv4"
     },
     "rules": [
@@ -212,48 +278,12 @@
         "outbound": "🎮 Steam"
       },
       {
-        "type": "logical",
-        "mode": "and",
-        "rules": [
-          {
-            "rule_set": "proxy_domain"
-          },
-          {
-            "invert": true,
-            "rule_set": [
-              "cn_domain",
-              "apple_domain",
-              "google_domain",
-              "telegram_domain",
-              "netflix_domain",
-              "github_domain",
-              "tiktok_domain",
-              "paypal_domain",
-              "onedrive_domain",
-              "microsoft_domain",
-              "steam_domain"
-            ]
-          }
-        ],
-        "action": "route",
-        "outbound": "🚀 默认代理"
-      },
-      {
-        "action": "resolve"
-      },
-      {
-        "rule_set": [
-          "telegram_ip",
-          "telegram_domain"
-        ],
+        "rule_set": "telegram_domain",
         "action": "route",
         "outbound": "📲 Telegram"
       },
       {
-        "rule_set": [
-          "google_ip",
-          "google_domain"
-        ],
+        "rule_set": "google_domain",
         "action": "route",
         "outbound": "🍀 Google"
       },
@@ -263,18 +293,41 @@
         "outbound": "🍏 Apple"
       },
       {
-        "rule_set": [
-          "netflix_ip",
-          "netflix_domain"
-        ],
+        "rule_set": "netflix_domain",
         "action": "route",
         "outbound": "🎥 Netflix"
       },
       {
-        "rule_set": [
-          "cn_ip",
-          "cn_domain"
-        ],
+        "rule_set": "proxy_domain",
+        "action": "route",
+        "outbound": "🚀 默认代理"
+      },
+      {
+        "rule_set": "cn_domain",
+        "action": "route",
+        "outbound": "🇨🇳 国内"
+      },
+      {
+        "inbound": "mixed-in",
+        "action": "resolve"
+      },
+      {
+        "rule_set": "telegram_ip",
+        "action": "route",
+        "outbound": "📲 Telegram"
+      },
+      {
+        "rule_set": "google_ip",
+        "action": "route",
+        "outbound": "🍀 Google"
+      },
+      {
+        "rule_set": "netflix_ip",
+        "action": "route",
+        "outbound": "🎥 Netflix"
+      },
+      {
+        "rule_set": "cn_ip",
         "action": "route",
         "outbound": "🇨🇳 国内"
       }
@@ -436,7 +489,8 @@
       }
     ],
     "final": "🐠 漏网之鱼",
-    "auto_detect_interface": true
+    "auto_detect_interface": true,
+    "find_process": true
   },
   "outbounds": [
     {
@@ -916,6 +970,7 @@
   "inbounds": [
     {
       "type": "tun",
+      "tag": "tun-in",
       "address": [
         "172.19.0.1/30",
         "fdfe:dcba:9876::1/126"
@@ -928,7 +983,8 @@
         "169.254.0.0/16",
         "172.16.0.0/12",
         "192.0.0.0/24",
-        "192.168.0.0/16"
+        "192.168.0.0/16",
+        "fc00::/7"
       ],
       "platform": {
         "http_proxy": {
@@ -936,10 +992,12 @@
           "server": "127.0.0.1",
           "server_port": 7890
         }
-      }
+      },
+      "strict_route": true
     },
     {
       "type": "mixed",
+      "tag": "mixed-in",
       "listen": "127.0.0.1",
       "listen_port": 7890
     }
@@ -953,7 +1011,8 @@
     },
     "cache_file": {
       "enabled": true,
-      "store_fakeip": true
+      "store_fakeip": true,
+      "store_rdrc": true
     }
   },
   "log": {

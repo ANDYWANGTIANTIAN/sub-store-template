@@ -10,20 +10,20 @@
 2. **基础安全边界**：私有地址、BitTorrent 和 1.13 新支持的 `icmp` 网络直连。ICMP 不再依赖旧版本无法表达的旁路行为。
 3. **用户模式与 Apple TV+ 策略**：Clash `Global` / `Direct` 模式优先接管；在 `Rule` 模式下，`apple_tvplus_domain`（`geosite/apple-tvplus.srs`，覆盖 `tv.apple.com` 及 `hls.itunes.apple.com` 等视频流域名）先经代理使用 `1.1.1.1` DoH（`cloudflare`）执行 `resolve`，再显式走“🎯 全球直连”，确保在 TUN 与混合代理入站下均通过抗劫持的 `1.1.1.1` DoH 获取近源 CDN IP 并走国内网络直连。
 4. **域名优先分流**：广告直接拒绝；流媒体、AI、开发、支付等服务进入独立选择器；Steam 中国区优先直连；其后依次处理非中国域名和中国域名。域名命中后不必等待 DNS，既快又能避免仅凭 CDN IP 误判。
-5. **按需解析与 IP 兜底**：只有前述域名规则未命中时才执行 `resolve`，随后匹配 Telegram、Google、Netflix 和中国 IP。最后交给“漏网之鱼”，不使用不可见的隐式直连。
+5. **按需解析与 IP 兜底**：`resolve` 动作限定在 `mixed-in` 入站执行，随后匹配 Telegram、Google、Netflix 和中国 IP；TUN 侧冷门国内/私网域名已由 DNS 层过滤直连，冷门海外域名保留原始域名交给“漏网之鱼”远端解析。
 
 > 软路由模板 `router.json` 在上述 `sniff` 步骤之前额外插入了 `port: 53` 的 `hijack-dns` 以及 `ip_is_private`、`icmp`、`Direct` 模式、`Rule` 模式下 `cn_ip` 的内核态 `bypass` 预匹配，让直连流量绕过用户态转发；同时在 DNS 层将 `bilibili_domain` 置于 `cn_domain` 之前返回 FakeIP，避免独立策略组被 `cn_ip` 预匹配旁路。
 
-没有继续沿用“禁用全部 QUIC/UDP 443”的规则：现代代理可以承载 UDP，强制回退 TCP 会损失 HTTP/3 能力。也移除了 TUN 层的中国 IP 排除；否则数据包会在进入 sing-box 路由器之前被内核旁路，使服务选择器和 Global 模式无法接管。TUN 接口使用标准主机地址（`172.19.0.1/30`、`fdfe:dcba:9876::1/126`）并启用 `strict_route`（防止 Windows 多宿主 DNS 泄漏并使 Linux 下的 ICMP 路由生效；若与 VirtualBox 等虚拟网卡冲突，可按需关闭）。
+没有继续沿用“禁用全部 QUIC/UDP 443”的规则：现代代理可以承载 UDP，强制回退 TCP 会损失 HTTP/3 能力。也移除了 TUN 层的中国 IP 排除；否则数据包会在进入 sing-box 路由器之前被内核旁路，使服务选择器和 Global 模式无法接管。TUN 接口使用标准主机地址（`172.19.0.1/30`、`fdfe:dcba:9876::1/126`）、在 `route_exclude_address` 中补充 IPv6 私网 `fc00::/7`，桌面与软路由启用 `strict_route`（防止 Windows 多宿主 DNS 泄漏并使 Linux 下的 ICMP 路由生效；若与 VirtualBox 等虚拟网卡冲突，可按需关闭）；桌面端同时开启 `route.find_process: true`，iPhone 端启用 `default_network_strategy: "fallback"`（`500ms`）提升移动网络切换体验。
 
 ## DNS 设计
 
-* `local`（AliDNS UDP `223.5.5.5`）作为默认出站域名解析器；`system`（`type: local`）负责 `.local` / `.lan` 局域网域名解析。
+* `domestic`（`https://223.5.5.5`）兼任 `route.default_domain_resolver`，避免出站域名解析走明文 UDP 53；`system`（`type: local`）负责 `.local` / `.lan` 局域网域名解析。
 * `domestic`（`https://223.5.5.5`）和 `foreign`（`https://8.8.8.8`，经默认代理）均直接使用 IP 形式 DoH，避免在国内直连解析 `dns.google` 时遭遇 DNS 污染。
 * `apple_tvplus_domain`（`geosite/apple-tvplus.srs`）路由至 `cloudflare`（经默认代理的 `https://1.1.1.1` DoH），规避大陆直连 `1.1.1.1` 的 UDP 53 劫持与丢包；实际视频与连接在路由层走“🎯 全球直连”。
 * `Global` 模式在 DNS 层优先接管，A/AAAA 走 FakeIP、非地址记录走 `foreign`，避免切到全局模式后国内域名仍泄露至国内 DNS。
-* 中国域名与 Steam 中国区域名由 `domestic` 解析并返回真实 IP，保留完整 `HTTPS`/`SVCB` 记录。
-* 其余域名的 `HTTPS`/`SVCB` 查询返回空 `NOERROR`（`predefined`），防止 Safari / WebKit 通过 `ipv4hint`/`ipv6hint` 绕过 FakeIP，同时避免旧版 `reject`（`REFUSED`）带来的客户端报错；A/AAAA 查询走 FakeIP（IPv6 网段采用官方推荐的 `2001:2::/48`），其余记录经 `foreign` 解析。
+* `bilibili_domain` 在桌面与软路由的 DNS 层均置于 `cn_domain` 前走 FakeIP，确保切港台节点时由代理端远端解析；其余中国域名与 Steam 中国区域名由 `domestic` 解析并返回真实 IP，保留完整 `HTTPS`/`SVCB` 记录。
+* 其余域名的 `HTTPS`/`SVCB` 查询返回空 `NOERROR`（`predefined`），防止 Safari / WebKit 通过 `ipv4hint`/`ipv6hint` 绕过 FakeIP；已知海外规则集直接 0ms 返回 FakeIP（IPv6 网段 `2001:2::/48`）；未收录域名经 1.13 支持的地址筛选规则（`cn_ip` / `ip_is_private` + `cache_file.store_rdrc: true`）优先识别冷门国内与私网地址，其余走 FakeIP，非地址记录经 `foreign` 解析。
 * 广告域名在 DNS 和连接路由两层拒绝；`independent_cache` 隔离不同上游。PC / 软路由 DNS 缓存容量设为 `8192`，iPhone 设为 `2048`。
 
 ## 规则集与更新

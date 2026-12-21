@@ -3,11 +3,6 @@
   "dns": {
     "servers": [
       {
-        "tag": "local",
-        "type": "udp",
-        "server": "223.5.5.5"
-      },
-      {
         "tag": "system",
         "type": "local"
       },
@@ -15,6 +10,11 @@
         "tag": "domestic",
         "type": "https",
         "server": "223.5.5.5"
+      },
+      {
+        "tag": "domestic_backup",
+        "type": "https",
+        "server": "1.12.12.12"
       },
       {
         "tag": "foreign",
@@ -66,6 +66,34 @@
       },
       {
         "clash_mode": "Direct",
+        "action": "evaluate",
+        "server": "domestic",
+        "tag": "direct_ali",
+        "timeout": "1500ms"
+      },
+      {
+        "clash_mode": "Direct",
+        "action": "evaluate",
+        "server": "domestic_backup",
+        "tag": "direct_dnspod",
+        "timeout": "1500ms"
+      },
+      {
+        "clash_mode": "Direct",
+        "match_response": "direct_ali",
+        "response_rcode": "NOERROR",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "clash_mode": "Direct",
+        "match_response": "direct_dnspod",
+        "response_rcode": "NOERROR",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "clash_mode": "Direct",
         "action": "route",
         "server": "domestic"
       },
@@ -86,6 +114,64 @@
         ],
         "action": "route",
         "server": "system"
+      },
+      {
+        "rule_set": "bilibili_domain",
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "rule_set": "bilibili_domain",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "action": "evaluate",
+        "server": "domestic",
+        "tag": "cn_ali",
+        "timeout": "1500ms"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "action": "evaluate",
+        "server": "domestic_backup",
+        "tag": "cn_dnspod",
+        "timeout": "1500ms"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "match_response": "cn_ali",
+        "response_rcode": "NOERROR",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "match_response": "cn_dnspod",
+        "response_rcode": "NOERROR",
+        "race": true,
+        "action": "respond"
       },
       {
         "rule_set": [
@@ -133,15 +219,58 @@
           "AAAA"
         ],
         "action": "evaluate",
-        "server": "domestic"
+        "server": "domestic",
+        "tag": "unlisted_ali",
+        "timeout": "1500ms"
       },
       {
-        "match_response": true,
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "evaluate",
+        "server": "domestic_backup",
+        "tag": "unlisted_dnspod",
+        "timeout": "1500ms"
+      },
+      {
+        "match_response": "unlisted_ali",
         "query_type": [
           "A",
           "AAAA"
         ],
         "rule_set": "cn_ip",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "match_response": "unlisted_ali",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "ip_is_private": true,
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "match_response": "unlisted_dnspod",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "rule_set": "cn_ip",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "match_response": "unlisted_dnspod",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "ip_is_private": true,
+        "race": true,
         "action": "respond"
       },
       {
@@ -161,7 +290,7 @@
   },
   "route": {
     "default_domain_resolver": {
-      "server": "local",
+      "server": "domestic",
       "strategy": "prefer_ipv4"
     },
     "rules": [
@@ -312,6 +441,7 @@
         "outbound": "🇨🇳 国内"
       },
       {
+        "inbound": "mixed-in",
         "action": "resolve"
       },
       {
@@ -988,6 +1118,7 @@
   "inbounds": [
     {
       "type": "tun",
+      "tag": "tun-in",
       "address": [
         "172.19.0.1/30",
         "fdfe:dcba:9876::1/126"
@@ -1001,7 +1132,8 @@
         "169.254.0.0/16",
         "172.16.0.0/12",
         "192.0.0.0/24",
-        "192.168.0.0/16"
+        "192.168.0.0/16",
+        "fc00::/7"
       ],
       "platform": {
         "http_proxy": {
@@ -1013,6 +1145,7 @@
     },
     {
       "type": "mixed",
+      "tag": "mixed-in",
       "listen": "127.0.0.1",
       "listen_port": 7890
     }

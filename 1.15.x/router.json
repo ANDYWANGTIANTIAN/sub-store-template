@@ -1,0 +1,1200 @@
+{
+  "$schema": "https://sing-box.sagernet.org/schema.json",
+  "dns": {
+    "servers": [
+      {
+        "tag": "system",
+        "type": "local",
+        "neighbor_domain": [
+          ".",
+          ".lan"
+        ]
+      },
+      {
+        "tag": "domestic",
+        "type": "https",
+        "server": "223.5.5.5"
+      },
+      {
+        "tag": "domestic_backup",
+        "type": "https",
+        "server": "1.12.12.12"
+      },
+      {
+        "tag": "foreign",
+        "type": "https",
+        "server": "8.8.8.8",
+        "detour": "🚀 默认代理"
+      },
+      {
+        "tag": "cloudflare",
+        "type": "https",
+        "server": "1.1.1.1",
+        "detour": "🚀 默认代理"
+      },
+      {
+        "tag": "fakeip",
+        "type": "fakeip",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "2001:2::/48"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "ads_domain",
+        "action": "reject",
+        "method": "default"
+      },
+      {
+        "clash_mode": "Global",
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "clash_mode": "Global",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "clash_mode": "Global",
+        "action": "route",
+        "server": "foreign"
+      },
+      {
+        "clash_mode": "Direct",
+        "action": "evaluate",
+        "server": "domestic",
+        "tag": "direct_ali",
+        "timeout": "1500ms"
+      },
+      {
+        "clash_mode": "Direct",
+        "action": "evaluate",
+        "server": "domestic_backup",
+        "tag": "direct_dnspod",
+        "timeout": "1500ms"
+      },
+      {
+        "clash_mode": "Direct",
+        "match_response": "direct_ali",
+        "response_rcode": "NOERROR",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "clash_mode": "Direct",
+        "match_response": "direct_dnspod",
+        "response_rcode": "NOERROR",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "clash_mode": "Direct",
+        "action": "route",
+        "server": "domestic"
+      },
+      {
+        "rule_set": "apple_tvplus_domain",
+        "action": "route",
+        "server": "cloudflare"
+      },
+      {
+        "preferred_by": "system",
+        "action": "route",
+        "server": "system"
+      },
+      {
+        "domain_suffix": [
+          ".local",
+          ".lan"
+        ],
+        "action": "route",
+        "server": "system"
+      },
+      {
+        "rule_set": "bilibili_domain",
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "rule_set": "bilibili_domain",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "action": "evaluate",
+        "server": "domestic",
+        "tag": "cn_ali",
+        "timeout": "1500ms"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "action": "evaluate",
+        "server": "domestic_backup",
+        "tag": "cn_dnspod",
+        "timeout": "1500ms"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "match_response": "cn_ali",
+        "response_rcode": "NOERROR",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "match_response": "cn_dnspod",
+        "response_rcode": "NOERROR",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "action": "route",
+        "server": "domestic"
+      },
+      {
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "rule_set": [
+          "proxy_domain",
+          "ai_domain",
+          "apple_intelligence_domain",
+          "youtube_domain",
+          "google_domain",
+          "github_domain",
+          "tiktok_domain",
+          "paypal_domain",
+          "onedrive_domain",
+          "microsoft_domain",
+          "steam_domain",
+          "telegram_domain",
+          "netflix_domain",
+          "bahamut_domain"
+        ],
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "evaluate",
+        "server": "domestic",
+        "tag": "unlisted_ali",
+        "timeout": "1500ms"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "evaluate",
+        "server": "domestic_backup",
+        "tag": "unlisted_dnspod",
+        "timeout": "1500ms"
+      },
+      {
+        "match_response": "unlisted_ali",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "rule_set": "cn_ip",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "match_response": "unlisted_ali",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "ip_is_private": true,
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "match_response": "unlisted_dnspod",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "rule_set": "cn_ip",
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "match_response": "unlisted_dnspod",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "ip_is_private": true,
+        "race": true,
+        "action": "respond"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      }
+    ],
+    "final": "foreign",
+    "strategy": "prefer_ipv4",
+    "cache_capacity": 8192,
+    "optimistic": true,
+    "timeout": "5s"
+  },
+  "route": {
+    "default_domain_resolver": {
+      "server": "domestic",
+      "strategy": "prefer_ipv4"
+    },
+    "rules": [
+      {
+        "port": 53,
+        "action": "hijack-dns"
+      },
+      {
+        "ip_is_private": true,
+        "action": "bypass",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "network": "icmp",
+        "action": "bypass",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "clash_mode": "Direct",
+        "action": "bypass",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "clash_mode": "Rule",
+        "rule_set": "cn_ip",
+        "action": "bypass",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "protocol": "bittorrent",
+        "action": "route",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "clash_mode": "Global",
+        "action": "route",
+        "outbound": "GLOBAL"
+      },
+      {
+        "rule_set": "ads_domain",
+        "action": "reject",
+        "method": "default"
+      },
+      {
+        "rule_set": "apple_tvplus_domain",
+        "action": "resolve",
+        "server": "cloudflare"
+      },
+      {
+        "rule_set": "apple_tvplus_domain",
+        "action": "route",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "rule_set": "bilibili_domain",
+        "action": "route",
+        "outbound": "📺 Bilibili"
+      },
+      {
+        "rule_set": "bahamut_domain",
+        "action": "route",
+        "outbound": "🎭 Bahamut"
+      },
+      {
+        "rule_set": "youtube_domain",
+        "action": "route",
+        "outbound": "📹 YouTube"
+      },
+      {
+        "rule_set": "apple_intelligence_domain",
+        "action": "route",
+        "outbound": "🧠 AI"
+      },
+      {
+        "rule_set": "ai_domain",
+        "action": "route",
+        "outbound": "🧠 AI"
+      },
+      {
+        "rule_set": "github_domain",
+        "action": "route",
+        "outbound": "👨‍💻 Github"
+      },
+      {
+        "rule_set": "tiktok_domain",
+        "action": "route",
+        "outbound": "🎵 TikTok"
+      },
+      {
+        "rule_set": "paypal_domain",
+        "action": "route",
+        "outbound": "💶 PayPal"
+      },
+      {
+        "rule_set": "onedrive_domain",
+        "action": "route",
+        "outbound": "🐬 OneDrive"
+      },
+      {
+        "rule_set": "microsoft_domain",
+        "action": "route",
+        "outbound": "🪟 Microsoft"
+      },
+      {
+        "rule_set": "steamcn_domain",
+        "action": "route",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "rule_set": "steam_domain",
+        "action": "route",
+        "outbound": "🎮 Steam"
+      },
+      {
+        "rule_set": "telegram_domain",
+        "action": "route",
+        "outbound": "📲 Telegram"
+      },
+      {
+        "rule_set": "google_domain",
+        "action": "route",
+        "outbound": "🍀 Google"
+      },
+      {
+        "rule_set": "apple_domain",
+        "action": "route",
+        "outbound": "🍏 Apple"
+      },
+      {
+        "rule_set": "netflix_domain",
+        "action": "route",
+        "outbound": "🎥 Netflix"
+      },
+      {
+        "rule_set": "proxy_domain",
+        "action": "route",
+        "outbound": "🚀 默认代理"
+      },
+      {
+        "rule_set": "cn_domain",
+        "action": "route",
+        "outbound": "🇨🇳 国内"
+      },
+      {
+        "inbound": "mixed-in",
+        "action": "resolve",
+        "route_only": true
+      },
+      {
+        "rule_set": "telegram_ip",
+        "action": "route",
+        "outbound": "📲 Telegram"
+      },
+      {
+        "rule_set": "google_ip",
+        "action": "route",
+        "outbound": "🍀 Google"
+      },
+      {
+        "rule_set": "netflix_ip",
+        "action": "route",
+        "outbound": "🎥 Netflix"
+      },
+      {
+        "rule_set": "cn_ip",
+        "action": "route",
+        "outbound": "🇨🇳 国内"
+      }
+    ],
+    "rule_set": [
+      {
+        "tag": "ads_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/category-ads-all.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "apple_intelligence_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/apple-intelligence.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "apple_tvplus_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/apple-tvplus.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "apple_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/apple.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "bahamut_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/bahamut.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "bilibili_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/bilibili.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "cn_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geoip/cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "cn_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "github_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/github.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "google_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geoip/google.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "google_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/google.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "microsoft_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/microsoft.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "netflix_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geoip/netflix.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "netflix_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/netflix.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "onedrive_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/onedrive.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "paypal_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/paypal.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "steam_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/steam.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "steamcn_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/steam@cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "ai_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/category-ai-!cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "proxy_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/geolocation-!cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "telegram_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geoip/telegram.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "telegram_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/telegram.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "tiktok_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/tiktok.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "youtube_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/youtube.srs",
+        "update_interval": "1d"
+      }
+    ],
+    "final": "🐠 漏网之鱼",
+    "auto_detect_interface": true,
+    "default_http_client": "direct",
+    "find_neighbor": true
+  },
+  "outbounds": [
+    {
+      "tag": "🚀 默认代理",
+      "type": "selector",
+      "outbounds": [
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择",
+        "🎯 全球直连"
+      ],
+      "default": "♻️ 自动选择"
+    },
+    {
+      "tag": "🍀 Google",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "🍏 Apple",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🎯 全球直连"
+    },
+    {
+      "tag": "📲 Telegram",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "📺 Bilibili",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🎯 全球直连"
+    },
+    {
+      "tag": "🎥 Netflix",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "🎭 Bahamut",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "📹 YouTube",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "🧠 AI",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "👨‍💻 Github",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "🎵 TikTok",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "💶 PayPal",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "🎮 Steam",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "🪟 Microsoft",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "🐬 OneDrive",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "🇨🇳 国内",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🎯 全球直连"
+    },
+    {
+      "tag": "🐠 漏网之鱼",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "🇭🇰 香港手动",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "🇨🇳 台湾手动",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "🇯🇵 日本手动",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "🇸🇬 狮城手动",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "🇺🇲 美国手动",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "🐸 手动选择",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "🇭🇰 香港自动",
+      "type": "urltest",
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 100
+    },
+    {
+      "tag": "🇨🇳 台湾自动",
+      "type": "urltest",
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 100
+    },
+    {
+      "tag": "🇯🇵 日本自动",
+      "type": "urltest",
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 100
+    },
+    {
+      "tag": "🇸🇬 狮城自动",
+      "type": "urltest",
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 100
+    },
+    {
+      "tag": "🇺🇲 美国自动",
+      "type": "urltest",
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 100
+    },
+    {
+      "tag": "♻️ 自动选择",
+      "type": "urltest",
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 100
+    },
+    {
+      "tag": "GLOBAL",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🍀 Google",
+        "🍏 Apple",
+        "📲 Telegram",
+        "📺 Bilibili",
+        "🎥 Netflix",
+        "🎭 Bahamut",
+        "📹 YouTube",
+        "🧠 AI",
+        "👨‍💻 Github",
+        "🎵 TikTok",
+        "💶 PayPal",
+        "🎮 Steam",
+        "🪟 Microsoft",
+        "🐬 OneDrive",
+        "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
+        "🇨🇳 台湾手动",
+        "🇨🇳 台湾自动",
+        "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
+        "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "tag": "🎯 全球直连",
+      "type": "direct"
+    }
+  ],
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "auto_route": true,
+      "auto_redirect": true,
+      "exclude_mptcp": true,
+      "strict_route": true,
+      "route_exclude_address": [
+        "10.0.0.0/8",
+        "100.64.0.0/10",
+        "169.254.0.0/16",
+        "172.16.0.0/12",
+        "192.0.0.0/24",
+        "192.168.0.0/16",
+        "fc00::/7"
+      ],
+      "multi_queue": true
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "0.0.0.0",
+      "listen_port": 7890
+    }
+  ],
+  "experimental": {
+    "clash_api": {
+      "external_controller": "0.0.0.0:9090",
+      "external_ui": "ui",
+      "external_ui_download_url": "https://ghfast.top/https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip",
+      "external_ui_download_detour": "🎯 全球直连",
+      "secret": "change-me",
+      "default_mode": "Rule",
+      "access_control_allow_private_network": true
+    },
+    "cache_file": {
+      "enabled": true,
+      "store_fakeip": true,
+      "store_dns": true,
+      "buffer_size": "2MB",
+      "flush_interval": "5m"
+    }
+  },
+  "log": {
+    "disabled": false,
+    "level": "info",
+    "timestamp": true
+  },
+  "http_clients": [
+    {
+      "tag": "direct"
+    },
+    {
+      "tag": "proxy",
+      "detour": "🚀 默认代理"
+    }
+  ],
+  "services": [
+    {
+      "type": "api",
+      "tag": "api",
+      "listen": "0.0.0.0",
+      "listen_port": 9091,
+      "secret": "change-me",
+      "access_control_allow_private_network": true,
+      "dashboard": {
+        "enabled": true,
+        "http_client": "proxy"
+      }
+    }
+  ]
+}

@@ -2,9 +2,8 @@
   "dns": {
     "servers": [
       {
-        "tag": "local",
-        "type": "udp",
-        "server": "223.5.5.5"
+        "tag": "system",
+        "type": "local"
       },
       {
         "tag": "public",
@@ -65,6 +64,14 @@
         "server": "cloudflare"
       },
       {
+        "domain_suffix": [
+          ".local",
+          ".lan"
+        ],
+        "action": "route",
+        "server": "system"
+      },
+      {
         "rule_set": "geosite-cn",
         "action": "route",
         "server": "public"
@@ -76,6 +83,42 @@
         ],
         "action": "predefined",
         "rcode": "NOERROR"
+      },
+      {
+        "rule_set": [
+          "geosite-!cn",
+          "geosite-ai",
+          "geosite-youtube",
+          "geosite-google",
+          "geosite-microsoft",
+          "geosite-telegram",
+          "geosite-tiktok",
+          "geosite-netflix"
+        ],
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "rule_set": "geoip-cn",
+        "action": "route",
+        "server": "public"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "ip_is_private": true,
+        "action": "route",
+        "server": "public"
       },
       {
         "query_type": [
@@ -93,7 +136,7 @@
   },
   "route": {
     "default_domain_resolver": {
-      "server": "local",
+      "server": "public",
       "strategy": "prefer_ipv4"
     },
     "rules": [
@@ -204,6 +247,7 @@
         "outbound": "🎯 全球直连"
       },
       {
+        "inbound": "mixed-in",
         "action": "resolve"
       },
       {
@@ -324,7 +368,9 @@
       }
     ],
     "final": "🐠 漏网之鱼",
-    "auto_detect_interface": true
+    "auto_detect_interface": true,
+    "default_network_strategy": "fallback",
+    "default_fallback_delay": "500ms"
   },
   "outbounds": [
     {
@@ -485,6 +531,7 @@
   "inbounds": [
     {
       "type": "tun",
+      "tag": "tun-in",
       "address": [
         "172.19.0.1/30",
         "fdfe:dcba:9876::1/126"
@@ -497,7 +544,8 @@
         "169.254.0.0/16",
         "172.16.0.0/12",
         "192.0.0.0/24",
-        "192.168.0.0/16"
+        "192.168.0.0/16",
+        "fc00::/7"
       ],
       "platform": {
         "http_proxy": {
@@ -509,6 +557,7 @@
     },
     {
       "type": "mixed",
+      "tag": "mixed-in",
       "listen": "127.0.0.1",
       "listen_port": 7890
     }
@@ -516,7 +565,8 @@
   "experimental": {
     "cache_file": {
       "enabled": true,
-      "store_fakeip": true
+      "store_fakeip": true,
+      "store_rdrc": true
     }
   },
   "log": {

@@ -4,7 +4,7 @@ const compatible_outbound = {
   type: 'direct',
 }
 
-const INFO_NODE_REGEX = /剩余|到期|流量|官网|重置|过期|套餐|订阅|网址|客服|通知|群组|频道|Traffic|Expire|Reset/i
+const INFO_NODE_REGEX = /剩余|到期|流量|官网|重置|过期|套餐|订阅|网址|客服|通知|群组|频道|公告|维护|失联|最新域名|Traffic|Expire|Reset/i
 const REGION_RULES = [
   {
     tags: ['🇭🇰 香港手动'],

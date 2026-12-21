@@ -26,33 +26,45 @@ organized into three device tiers:
 
 - **`sing-box.{json,js}` (PC desktop — Windows / macOS)**
   - Full service selector groups and `urltest` auto-selection groups.
-  - `tun.stack: "system"` and `dns.cache_capacity: 8192` on `1.11.x+`.
-  - `1.14.x` adds `route.find_process: true`, `evaluate` / `match_response` /
-    `respond` DNS splitting for unlisted domains (0ms FakeIP for known overseas
-    rule sets), a `proxy` HTTP client, and a loopback-only `services` API
-    (`127.0.0.1:9091`).
-  - Do **not** enable Linux-only `auto_redirect` or `action: "bypass"` here, as
-    they break Windows / macOS startup.
+  - `tun.stack: "system"` on `1.11.x`–`1.14.x` (omitted on `1.15.x+` to use
+    sing-tun's new self-written TCP/IP stack) and `dns.cache_capacity: 8192` on
+    `1.11.x+`.
+  - `1.14.x+` adds `route.find_process: true` (also enabled on `1.11.x`–`1.13.x`),
+    dual-domestic DoH (`223.5.5.5` + `1.12.12.12`) `evaluate` / `race` /
+    `match_response` / `respond` DNS splitting (`cn_ip` + `ip_is_private`,
+    `1500ms` timeout, 0ms FakeIP for known overseas sets and `bilibili_domain`),
+    unified DoH `default_domain_resolver`, `mixed-in`-scoped `resolve`
+    (`route_only: true` on `1.15.x+`), a `proxy` HTTP client, and a
+    loopback-only `services` API (`127.0.0.1:9091`).
+  - Do **not** enable Linux-only `auto_redirect`, `multi_queue`, or
+    `action: "bypass"` here, as they break Windows / macOS startup.
 - **`router.{json,js}` (`1.13.x+` & root, Linux / OpenWrt soft-router)**
-  - `tun.stack: "system"`, `auto_redirect: true`, `exclude_mptcp: true`,
+  - `tun.stack: "system"` on `1.13.x`–`1.14.x` (omitted on `1.15.x+` with
+    `multi_queue: true`), `auto_redirect: true`, `exclude_mptcp: true`,
     `strict_route: true`, and no `tun.platform` block.
   - Pre-match kernel-level `bypass` rules must stay **before** `action: "sniff"`,
     and `port: 53` `hijack-dns` must stay **before** `ip_is_private` `bypass`.
   - Keep `bilibili_domain` routed to FakeIP (with `HTTPS`/`SVCB` empty
     `NOERROR`) **before** `cn_domain` in `dns.rules` so the Bilibili selector is
     not bypassed by `cn_ip` pre-match.
-  - Listeners (`mixed: 7890`, `clash_api: 9090`, and `1.14.x` `services` API
+  - Listeners (`mixed: 7890`, `clash_api: 9090`, and `1.14.x+` `services` API
     `9091`) bind `0.0.0.0` with `access_control_allow_private_network: true` and
     placeholder `"secret": "change-me"`.
-  - `1.14.x` adds `route.find_neighbor: true` and `evaluate` / `match_response`
-    / `respond` DNS splitting. Do not backport 1.14-only fields to `1.13.x`.
+  - `1.14.x+` adds `route.find_neighbor: true`, `system.neighbor_domain: [".", ".lan"]`,
+    and dual-domestic DoH `evaluate` / `race` / `match_response` / `respond` DNS
+    splitting. `1.15.x` additionally enables `multi_queue: true`,
+    `resolve.route_only: true`, and `cache_file` write buffering. Do not
+    backport newer-version fields to older directories.
 - **`iphone.{json,js}` (`1.11.x+` & root, iOS / Apple mobile)**
   - Designed to stay lightweight, battery-efficient, and comfortably within the
     iOS NetworkExtension 50 MiB memory ceiling.
-  - `tun.stack: "system"`, omit `strict_route` (unimplemented on Apple NE), omit
-    `experimental.clash_api`, zero `urltest` groups, `log.disabled: true`,
-    `dns.cache_capacity: 2048`, `update_interval: "3d"`, slimmed core rule sets
-    and groups, while keeping `platform.http_proxy` + local `mixed` (`127.0.0.1:7890`).
+  - `tun.stack: "system"` on `1.11.x`–`1.14.x` (omitted on `1.15.x+`), omit
+    `strict_route` (unimplemented on Apple NE), omit `experimental.clash_api`,
+    zero `urltest` groups, `log.disabled: true`, `dns.cache_capacity: 2048`,
+    `update_interval: "3d"`, `default_network_strategy: "fallback"` (`500ms`),
+    slimmed core rule sets and groups, while keeping `platform.http_proxy` +
+    local `mixed` (`127.0.0.1:7890`). `1.14.x+` reuses the already-loaded
+    `cn_ip` rule set for zero-extra-RAM `evaluate` / `match_response` splitting.
 
 Shared invariants across templates:
 
@@ -62,8 +74,9 @@ Shared invariants across templates:
   versions.
 - **Root copies**: Root `sing-box.{json,js}`, `router.{json,js}`, and
   `iphone.{json,js}` must remain **regular files** (never symlinks, for
-  jsDelivr) and stay byte-for-byte identical to the highest `<major>.<minor>.x`
-  directory (currently `1.14.x`).
+  jsDelivr) and stay byte-for-byte identical to the highest **stable**
+  `<major>.<minor>.x` directory (currently `1.14.x`; prerelease preview
+  directories like `1.15.x` do not replace root copies until GA).
 - **Sub-Store JS scripts**: Keep airport info-node filtering, lookbehind-free
   strict-boundary region regexes, and empty region group pruning (do not let
   empty region groups silently fall back to `COMPATIBLE`).
