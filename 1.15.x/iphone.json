@@ -37,6 +37,22 @@
         "method": "default"
       },
       {
+        "preferred_by": "system",
+        "action": "route",
+        "server": "system",
+        "disable_optimistic_cache": true
+      },
+      {
+        "domain_suffix": [
+          ".local",
+          ".lan",
+          ".home.arpa"
+        ],
+        "action": "route",
+        "server": "system",
+        "disable_optimistic_cache": true
+      },
+      {
         "clash_mode": "Global",
         "query_type": [
           "HTTPS",
@@ -68,19 +84,6 @@
         "rule_set": "apple_tvplus_domain",
         "action": "route",
         "server": "cloudflare"
-      },
-      {
-        "preferred_by": "system",
-        "action": "route",
-        "server": "system"
-      },
-      {
-        "domain_suffix": [
-          ".local",
-          ".lan"
-        ],
-        "action": "route",
-        "server": "system"
       },
       {
         "rule_set": "cn_domain",
@@ -142,6 +145,26 @@
         "action": "respond"
       },
       {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "query_type": "AAAA"
+          },
+          {
+            "match_response": true,
+            "response_rcode": "NOERROR"
+          },
+          {
+            "match_response": true,
+            "ip_accept_any": true,
+            "invert": true
+          }
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
         "query_type": [
           "A",
           "AAAA"
@@ -163,19 +186,7 @@
     },
     "rules": [
       {
-        "action": "sniff"
-      },
-      {
-        "type": "logical",
-        "mode": "or",
-        "rules": [
-          {
-            "port": 53
-          },
-          {
-            "protocol": "dns"
-          }
-        ],
+        "port": 53,
         "action": "hijack-dns"
       },
       {
@@ -184,12 +195,19 @@
         "outbound": "🎯 全球直连"
       },
       {
-        "protocol": "bittorrent",
+        "network": "icmp",
         "action": "route",
         "outbound": "🎯 全球直连"
       },
       {
-        "network": "icmp",
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "protocol": "bittorrent",
         "action": "route",
         "outbound": "🎯 全球直连"
       },

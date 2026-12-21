@@ -8,9 +8,9 @@
 
 | 模板 | 目标设备 | 设计定位与关键特性 |
 | --- | --- | --- |
-| `sing-box.json` + `sing-box.js` | PC 桌面端（Windows / macOS） | 高性能与完整功能：17 个服务策略组 + 6 个 `urltest` 自动测速、`tun.stack: "system"`（`1.11–1.14`；`1.15.x` 启用全新自研 `sing-tun` 协议栈）、`dns.cache_capacity: 8192`（1.11+）、`route.find_process: true`、Zashboard 面板；`1.14.x+` 启用双国内 DoH（AliDNS + DNSPod）并行 `evaluate` + `race` 竞速分流、`mixed-in` 范围收敛 `resolve`（`1.15.x` 启用 `route_only: true`）、`proxy` HTTP 客户端及回环 `services` API（`127.0.0.1:9091`）。不启用仅 Linux 支持的 `auto_redirect` / `bypass`。 |
-| `router.json` + `router.js` | Linux / OpenWrt 软路由（1.13+） | 满血透明代理：启用 `auto_redirect: true`、`exclude_mptcp: true`、`strict_route: true` 与 `sniff` 前的内核态 `bypass` 预匹配（`port: 53` 劫持优先于私网旁路，`bilibili_domain` 在 DNS 层优先返回 FakeIP）；监听 `0.0.0.0` 并开启 `access_control_allow_private_network: true`；`1.14.x+` 启用双国内 DoH 竞速、`find_neighbor: true`、`system.neighbor_domain: [".", ".lan"]` 与 `services` API（`0.0.0.0:9091`）；`1.15.x` 启用自研 `sing-tun` 协议栈、`multi_queue: true` 与 `cache_file` 写缓冲保护闪存。**部署前请务必将占位密钥 `"secret": "change-me"` 替换为强密码。** |
-| `iphone.json` + `iphone.js` | iOS / Apple 移动端（1.11+） | 极致轻量、精简、省电、低内存（适配 iOS NetworkExtension 50 MiB 上限）：`1.11–1.14` 使用 `tun.stack: "system"`（`1.15.x` 启用自研 `sing-tun` 协议栈）、移除 iOS 未实现的 `strict_route` 与不必要的 `clash_api`、零 `urltest` 后台测速、`log.disabled: true`、`dns.cache_capacity: 2048`、规则集 `update_interval: "3d"`、启用移动网络 `default_network_strategy: "fallback"`（`500ms`）；`1.14.x+` 复用已有 `cn_ip` 实现 0 额外内存的 `evaluate` 本地分流，同时保留 `platform.http_proxy` + 本地 `mixed`（`127.0.0.1:7890`）。 |
+| `sing-box.json` + `sing-box.js` | PC 桌面端（Windows / macOS） | 高性能与完整功能：17 个服务策略组 + 6 个 `urltest` 自动测速（AI/TikTok 默认日本自动、Bahamut 默认台湾自动，缺区自动回退）、`tun.stack: "system"`（`1.11–1.14`；`1.15.x` 启用全新自研 `sing-tun` 协议栈）、`dns.cache_capacity: 8192`（1.11+）、`route.find_process: true`、Zashboard 面板；`1.14.x+` 启用双国内 DoH（AliDNS + DNSPod）并行 `evaluate` + `race` 竞速分流（含后置 `NXDOMAIN` 响应与空 `AAAA` `NOERROR` 防 FakeIPv6 劫持）、局域网 DNS 优先于 `Global`/`Direct` 且禁用乐观缓存、`port: 53`/私网/ICMP 置于 `sniff` 之前、`mixed-in` 范围收敛 `resolve`（`1.15.x` 启用 `route_only: true`）、`proxy` HTTP 客户端及回环 `services` API（`127.0.0.1:9091`）。不启用仅 Linux 支持的 `auto_redirect` / `bypass`。 |
+| `router.json` + `router.js` | Linux / OpenWrt 软路由（1.13+） | 满血透明代理：启用 `auto_redirect: true`、`exclude_mptcp: true`、`strict_route: true` 与 `sniff` 前的内核态 `bypass` 预匹配（`port: 53` 劫持优先于私网旁路，`bilibili_domain` 在 DNS 层优先返回 FakeIP）；监听 `0.0.0.0` 并开启 `access_control_allow_private_network: true`；`1.14.x+` 启用双国内 DoH 竞速（含 `NXDOMAIN` 响应与空 `AAAA` 保护）、`find_neighbor: true`、`system.neighbor_domain: [".", ".lan", ".home.arpa"]` 与 `services` API（`0.0.0.0:9091`）；`1.15.x` 启用自研 `sing-tun` 协议栈、`multi_queue: true` 与 `cache_file` 写缓冲保护闪存。**部署前请务必将占位密钥 `"secret": "change-me"` 替换为强密码。** |
+| `iphone.json` + `iphone.js` | iOS / Apple 移动端（1.11+） | 极致轻量、精简、省电、低内存（适配 iOS NetworkExtension 50 MiB 上限）：`1.11–1.14` 使用 `tun.stack: "system"`（`1.15.x` 启用自研 `sing-tun` 协议栈）、移除 iOS 未实现的 `strict_route` 与不必要的 `clash_api`、零 `urltest` 后台测速、`log.disabled: true`、`dns.cache_capacity: 2048`、规则集 `update_interval: "3d"`、启用移动网络 `default_network_strategy: "fallback"`（`500ms`）；`1.14.x+` 复用已有 `cn_ip` 实现 0 额外内存的 `evaluate` 本地分流（含空 `AAAA` `NOERROR` 保护），同时保留 `platform.http_proxy` + 本地 `mixed`（`127.0.0.1:7890`）。 |
 
 ## 根目录模板与引用方式
 
@@ -31,7 +31,7 @@ https://cdn.jsdelivr.net/gh/ANDYWANGTIANTIAN/sub-store-template@main/iphone.json
 | 目录 | 包含模板 | 目标版本要点与说明文档 |
 | --- | --- | --- |
 | `1.15.x/` | `sing-box`、`router`、`iphone`（各含 `.json` + `.js`） | **Beta 尝鲜**（`1.15.0-beta.4`）：移除 `tun.stack` 启用自研 `sing-tun` 协议栈、软路由 `multi_queue: true`、`resolve.route_only: true`、`cache_file` 写缓冲（`buffer_size` / `flush_interval`）。[查看说明](1.15.x/README.md) |
-| `1.14.x/` | `sing-box`、`router`、`iphone`（各含 `.json` + `.js`） | **最新稳定版**（根目录同步源）：`$schema`、`optimistic`、`timeout: "5s"`、`store_dns`、双国内 DoH `evaluate`+`race` 竞速、`preferred_by: "system"`、`neighbor_domain`、`find_neighbor`、`http_clients`、`services` API。[查看说明](1.14.x/README.md) |
+| `1.14.x/` | `sing-box`、`router`、`iphone`（各含 `.json` + `.js`） | **最新稳定版**（根目录同步源）：`$schema`、`optimistic`、`timeout: "5s"`、`store_dns`、双国内 DoH `evaluate`+`race` 竞速（含 `NXDOMAIN` 与空 `AAAA` `NOERROR`）、`preferred_by: "system"`、`neighbor_domain`、`find_neighbor`、`http_clients`、`services` API。[查看说明](1.14.x/README.md) |
 | `1.13.x/` | `sing-box`、`router`、`iphone`（各含 `.json` + `.js`） | 结构化 DNS、全协议 `sniff`、`icmp` 路由、DNS `cn_ip`+`store_rdrc` 分流、软路由 `auto_redirect`+`bypass`。[查看说明](1.13.x/README.md) |
 | `1.12.x/` | `sing-box`、`iphone`（各含 `.json` + `.js`） | 新版 DNS 服务器格式、`predefined` 空 `NOERROR`、`default_domain_resolver`（DoH）、`store_rdrc` 与 `mixed-in` `resolve`。 |
 | `1.11.x/` | `sing-box`、`iphone`（各含 `.json` + `.js`） | 规则动作迁移（`sniff`、`hijack-dns`、`resolve`）、`cache_capacity`、`rcode://success`、`store_rdrc`。 |
@@ -41,8 +41,8 @@ https://cdn.jsdelivr.net/gh/ANDYWANGTIANTIAN/sub-store-template@main/iphone.json
 ## 核心路由与 DNS 策略
 
 * **Apple TV+ 策略（全版本）**：使用完整域名集 `geosite/apple-tvplus.srs`，DNS 层经默认代理走 `https://1.1.1.1` DoH（`cloudflare`）获取抗劫持的近源 CDN IP，路由层走国内直连（`🎯 全球直连` / `direct`）。
-* **防污染、加密引导与 FakeIP 隔离**：`default_domain_resolver` 直接复用 IP 形式 DoH（`223.5.5.5`）避免明文 UDP 53 泄露并共享传输缓存；`foreign` / `cloudflare` 同样采用 IP 形式 DoH；`Global` 模式在 DNS 层优先接管防泄露；FakeIP 域名（含 `2001:2::/48` IPv6 网段）的 `HTTPS`/`SVCB` 返回空 `NOERROR`；路由层 `resolve` 仅作用于 `mixed-in`（`1.15.x` 加 `route_only: true`），避免破坏 TUN/FakeIP 的远端域名解析与就近 CDN 调度；`1.14.x+` 的 PC / 软路由通过双国内 DoH（AliDNS + DNSPod）并行 `evaluate` + `race` 竞速压低长尾延迟，响应匹配覆盖 `cn_ip` 与 `ip_is_private`。
-* **Sub-Store JS 脚本**：内置机场信息节点过滤、无后行断言的严格边界地区正则（避免 `US-Network`、`Russia`、`Australia`、`HK Plus`、`新北` 等误判，且正确识别 `台北`/`新北`/`高雄`/`彰化` 归入台湾），并在缺少某地区节点时自动裁剪空地区组。
+* **防污染、加密引导与 FakeIP 隔离**：`default_domain_resolver` 直接复用 IP 形式 DoH（`223.5.5.5`）避免明文 UDP 53 泄露并共享传输缓存；`foreign` / `cloudflare` 同样采用 IP 形式 DoH；局域网/mDNS/hosts 规则（`.local` / `.lan` / `.home.arpa` 与 `preferred_by: "system"`）优先于 `Global` / `Direct` 模式且在 `1.14+` 关闭乐观缓存；`Global` 模式在 DNS 层优先接管防泄露；FakeIP 域名（含 `2001:2::/48` IPv6 网段）的 `HTTPS`/`SVCB` 返回空 `NOERROR`；路由层 `port: 53` / 私网 / ICMP 优先于 `sniff` 消除服务端先发包卡顿，`resolve` 仅作用于 `mixed-in`（`1.15.x` 加 `route_only: true`）；`1.14.x+` 的 PC / 软路由通过双国内 DoH（AliDNS + DNSPod）并行 `evaluate` + `race` 竞速压低长尾延迟，响应匹配覆盖 `cn_ip`、`ip_is_private` 与空 `AAAA` `NOERROR`（防止 IPv4-only 国内/私网站点被 FakeIPv6 劫持）。
+* **Sub-Store JS 脚本**：内置繁简体机场信息节点过滤、无后行断言的严格边界地区正则（避免 `US-Network`、`Russia`、`Australia`、`HK Plus`、`新北`、`吉隆坡` 等误判，并覆盖 `HKT`/`東京`/`台北`/`新北`/`高雄`/`彰化` 等常见命名），并在缺少某地区节点时自动裁剪空地区组。
 
 ## sing-box 文档快照
 

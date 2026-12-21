@@ -31,6 +31,15 @@
     ],
     "rules": [
       {
+        "domain_suffix": [
+          ".local",
+          ".lan",
+          ".home.arpa"
+        ],
+        "action": "route",
+        "server": "system"
+      },
+      {
         "clash_mode": "Global",
         "query_type": [
           "HTTPS",
@@ -64,14 +73,6 @@
         "server": "cloudflare"
       },
       {
-        "domain_suffix": [
-          ".local",
-          ".lan"
-        ],
-        "action": "route",
-        "server": "system"
-      },
-      {
         "rule_set": "geosite-cn",
         "action": "route",
         "server": "public"
@@ -103,13 +104,17 @@
         "server": "fakeip"
       },
       {
-        "query_type": [
-          "A",
-          "AAAA"
-        ],
+        "query_type": "A",
         "rule_set": "geoip-cn",
         "action": "route",
         "server": "public"
+      },
+      {
+        "query_type": "AAAA",
+        "rule_set": "geoip-cn",
+        "action": "route",
+        "server": "public",
+        "rule_set_ip_cidr_accept_empty": true
       },
       {
         "query_type": [
@@ -141,25 +146,20 @@
     },
     "rules": [
       {
-        "action": "sniff"
-      },
-      {
-        "type": "logical",
-        "mode": "or",
-        "rules": [
-          {
-            "port": 53
-          },
-          {
-            "protocol": "dns"
-          }
-        ],
+        "port": 53,
         "action": "hijack-dns"
       },
       {
         "ip_is_private": true,
         "action": "route",
         "outbound": "🎯 全球直连"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
       },
       {
         "protocol": "bittorrent",

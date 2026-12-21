@@ -4,23 +4,23 @@ const compatible_outbound = {
   type: 'direct',
 }
 
-const INFO_NODE_REGEX = /剩余|到期|流量|官网|重置|过期|套餐|订阅|网址|客服|通知|群组|频道|公告|维护|失联|最新域名|Traffic|Expire|Reset/i
+const INFO_NODE_REGEX = /剩余|剩餘|到期|流量|官网|官網|重置|过期|過期|套餐|订阅|訂閱|网址|網址|客服|通知|群组|群組|频道|頻道|公告|维护|維護|失联|失聯|最新域名|续费|續費|Traffic|Expire|Reset/i
 const REGION_RULES = [
   {
     tags: ['🇭🇰 香港手动'],
-    regex: /港|🇭🇰|(?:^|[^a-z])(?:hk|hong\s*kong)(?:[^a-z]|$)/i,
+    regex: /港|🇭🇰|(?:^|[^a-z])(?:hk|hkt|hkbn|hong\s*kong)(?:[^a-z]|$)/i,
   },
   {
     tags: ['🇯🇵 日本手动'],
-    regex: /日本|东京|大阪|埼玉|🇯🇵|(?:^|[^a-z])(?:jp|japan|tokyo|osaka)(?:[^a-z]|$)/i,
+    regex: /日本|东京|東京|大阪|埼玉|名古屋|福冈|福岡|🇯🇵|(?:^|[^a-z])(?:jp|japan|tokyo|osaka)(?:[^a-z]|$)/i,
   },
   {
     tags: ['🇸🇬 狮城手动'],
-    regex: /新加坡|狮城|獅城|坡|🇸🇬|(?:^|[^a-z])(?:sg|singapore)(?:[^a-z]|$)/i,
+    regex: /新加坡|狮城|獅城|(?:^|[^隆])坡|🇸🇬|(?:^|[^a-z])(?:sg|singapore)(?:[^a-z]|$)/i,
   },
   {
     tags: ['🇺🇲 美国手动'],
-    regex: /(?:^|[^南拉北])美(?!洲)|洛杉矶|硅谷|西雅图|圣何塞|达拉斯|芝加哥|纽约|🇺🇸|🇺🇲|(?:^|[^a-z])(?:us|usa|united\s*states)(?:[^a-z]|$)/i,
+    regex: /(?:^|[^南拉北])美(?!洲)|洛杉矶|洛杉磯|硅谷|矽谷|西雅图|西雅圖|圣何塞|圣荷西|聖荷西|达拉斯|達拉斯|芝加哥|纽约|紐約|旧金山|舊金山|凤凰城|鳳凰城|🇺🇸|🇺🇲|(?:^|[^a-z])(?:us|usa|united\s*states|los\s*angeles|san\s*jose|silicon\s*valley|seattle|dallas|chicago|new\s*york)(?:[^a-z]|$)/i,
   },
 ]
 const REGION_TAGS = new Set(REGION_RULES.flatMap(rule => rule.tags))

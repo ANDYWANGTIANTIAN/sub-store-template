@@ -36,6 +36,15 @@
         "method": "default"
       },
       {
+        "domain_suffix": [
+          ".local",
+          ".lan",
+          ".home.arpa"
+        ],
+        "action": "route",
+        "server": "system"
+      },
+      {
         "clash_mode": "Global",
         "query_type": [
           "HTTPS",
@@ -67,14 +76,6 @@
         "rule_set": "apple_tvplus_domain",
         "action": "route",
         "server": "cloudflare"
-      },
-      {
-        "domain_suffix": [
-          ".local",
-          ".lan"
-        ],
-        "action": "route",
-        "server": "system"
       },
       {
         "rule_set": "bilibili_domain",
@@ -135,13 +136,17 @@
         "server": "fakeip"
       },
       {
-        "query_type": [
-          "A",
-          "AAAA"
-        ],
+        "query_type": "A",
         "rule_set": "cn_ip",
         "action": "route",
         "server": "domestic"
+      },
+      {
+        "query_type": "AAAA",
+        "rule_set": "cn_ip",
+        "action": "route",
+        "server": "domestic",
+        "rule_set_ip_cidr_accept_empty": true
       },
       {
         "query_type": [
@@ -686,7 +691,7 @@
         "🐸 手动选择",
         "♻️ 自动选择"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇨🇳 台湾自动"
     },
     {
       "tag": "📹 YouTube",
@@ -728,7 +733,7 @@
         "🐸 手动选择",
         "♻️ 自动选择"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇯🇵 日本自动"
     },
     {
       "tag": "👨‍💻 Github",
@@ -770,7 +775,7 @@
         "🐸 手动选择",
         "♻️ 自动选择"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇯🇵 日本自动"
     },
     {
       "tag": "💶 PayPal",

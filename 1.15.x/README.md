@@ -16,7 +16,7 @@
 * **软路由多核多队列（`router.json`）**：在 `tun` 入站启用 Linux 专属的 `multi_queue: true`（基于 `IFF_MULTI_QUEUE`，需配合新自研协议栈），让转发吞吐随多核 CPU 核心数扩展。
 * **`resolve` 动作启用 `route_only: true`（全三端）**：对 `mixed-in` 的按需解析启用 1.15.0 新增的 `route_only: true`——仅使用解析出的 IP 匹配 `telegram_ip` / `google_ip` / `netflix_ip` / `cn_ip` 路由规则，同时向代理出站保留原始目标域名，确保远端代理侧就近 CDN 解析与基于域名的上游策略不受破坏。
 * **缓存文件写缓冲（全三端）**：配置 1.15.0 新增的 `experimental.cache_file.buffer_size` 与 `flush_interval`（桌面端 `2MB` / `1m`、软路由 `2MB` / `5m`、iPhone `512KB` / `1m`），在同时开启 `store_fakeip` 与 `store_dns` 时显著减少磁盘随机写入与软路由闪存擦写损耗。
-* **其余 1.14.x 核心特性完整保留**：包括统一 DoH `default_domain_resolver`（`domestic`）、PC/软路由双国内 DoH（AliDNS + DNSPod）并行 `race` 竞速、`evaluate` `1500ms` 超时与 `cn_ip` + `ip_is_private` 响应匹配、软路由 `neighbor_domain: [".", ".lan"]` + `find_neighbor: true`、iPhone 0 内存增量 `evaluate` 与 `default_network_strategy: "fallback"`（`500ms`）、`fc00::/7` 排除以及 `services` 原生 API 仪表板。
+* **其余 1.14.x 核心特性完整保留**：包括统一 DoH `default_domain_resolver`（`domestic`）、PC/软路由双国内 DoH（AliDNS + DNSPod）并行 `race` 竞速与后置 `NXDOMAIN` 响应、`evaluate` `1500ms` 超时与 `cn_ip` / `ip_is_private` / 空 `AAAA` `NOERROR` 响应匹配、局域网/mDNS（`.local`/`.lan`/`.home.arpa` + `preferred_by: "system"`）优先于 `Global`/`Direct` 且禁用乐观缓存、`port: 53`/私网/ICMP 置于 `sniff` 之前、软路由 `neighbor_domain: [".", ".lan", ".home.arpa"]` + `find_neighbor: true`、iPhone 0 内存增量 `evaluate` 与 `default_network_strategy: "fallback"`（`500ms`）、AI/TikTok/Bahamut 智能地区默认值、`fc00::/7` 排除以及 `services` 原生 API 仪表板。
 * **按需扩展提示**：1.15.0 另新增 `dns_search_domain`、`dns_server_address`、`gateway_mac_address` 规则项以及 `wireguard` / `tailscale-disco` 协议嗅探，适合有企业 VPN 分域或按网关 MAC 分流需求的用户在规则中自行按需追加。
 
 ## 集成验证

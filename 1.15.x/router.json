@@ -7,7 +7,8 @@
         "type": "local",
         "neighbor_domain": [
           ".",
-          ".lan"
+          ".lan",
+          ".home.arpa"
         ]
       },
       {
@@ -44,6 +45,22 @@
         "rule_set": "ads_domain",
         "action": "reject",
         "method": "default"
+      },
+      {
+        "preferred_by": "system",
+        "action": "route",
+        "server": "system",
+        "disable_optimistic_cache": true
+      },
+      {
+        "domain_suffix": [
+          ".local",
+          ".lan",
+          ".home.arpa"
+        ],
+        "action": "route",
+        "server": "system",
+        "disable_optimistic_cache": true
       },
       {
         "clash_mode": "Global",
@@ -98,6 +115,18 @@
       },
       {
         "clash_mode": "Direct",
+        "match_response": "direct_ali",
+        "response_rcode": "NXDOMAIN",
+        "action": "respond"
+      },
+      {
+        "clash_mode": "Direct",
+        "match_response": "direct_dnspod",
+        "response_rcode": "NXDOMAIN",
+        "action": "respond"
+      },
+      {
+        "clash_mode": "Direct",
         "action": "route",
         "server": "domestic"
       },
@@ -105,19 +134,6 @@
         "rule_set": "apple_tvplus_domain",
         "action": "route",
         "server": "cloudflare"
-      },
-      {
-        "preferred_by": "system",
-        "action": "route",
-        "server": "system"
-      },
-      {
-        "domain_suffix": [
-          ".local",
-          ".lan"
-        ],
-        "action": "route",
-        "server": "system"
       },
       {
         "rule_set": "bilibili_domain",
@@ -175,6 +191,24 @@
         "match_response": "cn_dnspod",
         "response_rcode": "NOERROR",
         "race": true,
+        "action": "respond"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "match_response": "cn_ali",
+        "response_rcode": "NXDOMAIN",
+        "action": "respond"
+      },
+      {
+        "rule_set": [
+          "cn_domain",
+          "steamcn_domain"
+        ],
+        "match_response": "cn_dnspod",
+        "response_rcode": "NXDOMAIN",
         "action": "respond"
       },
       {
@@ -276,6 +310,48 @@
         "ip_is_private": true,
         "race": true,
         "action": "respond"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "query_type": "AAAA"
+          },
+          {
+            "match_response": "unlisted_ali",
+            "response_rcode": "NOERROR"
+          },
+          {
+            "match_response": "unlisted_ali",
+            "ip_accept_any": true,
+            "invert": true
+          }
+        ],
+        "race": true,
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "query_type": "AAAA"
+          },
+          {
+            "match_response": "unlisted_dnspod",
+            "response_rcode": "NOERROR"
+          },
+          {
+            "match_response": "unlisted_dnspod",
+            "ip_accept_any": true,
+            "invert": true
+          }
+        ],
+        "race": true,
+        "action": "predefined",
+        "rcode": "NOERROR"
       },
       {
         "query_type": [
@@ -791,7 +867,7 @@
         "🐸 手动选择",
         "♻️ 自动选择"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇨🇳 台湾自动"
     },
     {
       "tag": "📹 YouTube",
@@ -833,7 +909,7 @@
         "🐸 手动选择",
         "♻️ 自动选择"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇯🇵 日本自动"
     },
     {
       "tag": "👨‍💻 Github",
@@ -875,7 +951,7 @@
         "🐸 手动选择",
         "♻️ 自动选择"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇯🇵 日本自动"
     },
     {
       "tag": "💶 PayPal",

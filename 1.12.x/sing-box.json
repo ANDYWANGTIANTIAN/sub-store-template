@@ -31,6 +31,15 @@
     ],
     "rules": [
       {
+        "domain_suffix": [
+          ".local",
+          ".lan",
+          ".home.arpa"
+        ],
+        "action": "route",
+        "server": "system"
+      },
+      {
         "clash_mode": "Global",
         "query_type": [
           "HTTPS",
@@ -62,14 +71,6 @@
         "rule_set": "apple_tvplus_domain",
         "action": "route",
         "server": "cloudflare"
-      },
-      {
-        "domain_suffix": [
-          ".local",
-          ".lan"
-        ],
-        "action": "route",
-        "server": "system"
       },
       {
         "rule_set": "bilibili_domain",
@@ -129,13 +130,17 @@
         "server": "fakeip"
       },
       {
-        "query_type": [
-          "A",
-          "AAAA"
-        ],
+        "query_type": "A",
         "rule_set": "cn_ip",
         "action": "route",
         "server": "ali"
+      },
+      {
+        "query_type": "AAAA",
+        "rule_set": "cn_ip",
+        "action": "route",
+        "server": "ali",
+        "rule_set_ip_cidr_accept_empty": true
       },
       {
         "query_type": [
@@ -167,25 +172,20 @@
     },
     "rules": [
       {
-        "action": "sniff"
-      },
-      {
-        "type": "logical",
-        "mode": "or",
-        "rules": [
-          {
-            "port": 53
-          },
-          {
-            "protocol": "dns"
-          }
-        ],
+        "port": 53,
         "action": "hijack-dns"
       },
       {
         "ip_is_private": true,
         "action": "route",
         "outbound": "🎯 全球直连"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
       },
       {
         "protocol": "bittorrent",
@@ -637,7 +637,7 @@
         "🐸 手动选择",
         "♻️ 自动选择"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇨🇳 台湾自动"
     },
     {
       "tag": "📹 YouTube",
@@ -679,7 +679,7 @@
         "🐸 手动选择",
         "♻️ 自动选择"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇯🇵 日本自动"
     },
     {
       "tag": "👨‍💻 Github",
@@ -721,7 +721,7 @@
         "🐸 手动选择",
         "♻️ 自动选择"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇯🇵 日本自动"
     },
     {
       "tag": "💶 PayPal",
@@ -1007,7 +1007,8 @@
       "external_controller": "127.0.0.1:9090",
       "external_ui": "ui",
       "external_ui_download_url": "https://ghfast.top/https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip",
-      "external_ui_download_detour": "🎯 全球直连"
+      "external_ui_download_detour": "🎯 全球直连",
+      "default_mode": "Rule"
     },
     "cache_file": {
       "enabled": true,

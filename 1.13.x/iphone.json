@@ -36,6 +36,15 @@
         "method": "default"
       },
       {
+        "domain_suffix": [
+          ".local",
+          ".lan",
+          ".home.arpa"
+        ],
+        "action": "route",
+        "server": "system"
+      },
+      {
         "clash_mode": "Global",
         "query_type": [
           "HTTPS",
@@ -67,14 +76,6 @@
         "rule_set": "apple_tvplus_domain",
         "action": "route",
         "server": "cloudflare"
-      },
-      {
-        "domain_suffix": [
-          ".local",
-          ".lan"
-        ],
-        "action": "route",
-        "server": "system"
       },
       {
         "rule_set": "cn_domain",
@@ -109,13 +110,17 @@
         "server": "fakeip"
       },
       {
-        "query_type": [
-          "A",
-          "AAAA"
-        ],
+        "query_type": "A",
         "rule_set": "cn_ip",
         "action": "route",
         "server": "domestic"
+      },
+      {
+        "query_type": "AAAA",
+        "rule_set": "cn_ip",
+        "action": "route",
+        "server": "domestic",
+        "rule_set_ip_cidr_accept_empty": true
       },
       {
         "query_type": [
@@ -147,19 +152,7 @@
     },
     "rules": [
       {
-        "action": "sniff"
-      },
-      {
-        "type": "logical",
-        "mode": "or",
-        "rules": [
-          {
-            "port": 53
-          },
-          {
-            "protocol": "dns"
-          }
-        ],
+        "port": 53,
         "action": "hijack-dns"
       },
       {
@@ -168,12 +161,19 @@
         "outbound": "🎯 全球直连"
       },
       {
-        "protocol": "bittorrent",
+        "network": "icmp",
         "action": "route",
         "outbound": "🎯 全球直连"
       },
       {
-        "network": "icmp",
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "protocol": "bittorrent",
         "action": "route",
         "outbound": "🎯 全球直连"
       },

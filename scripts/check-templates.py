@@ -39,15 +39,19 @@ PINNED_VERSIONS: dict[str, str] = {
 VERSION_DIR_RE = re.compile(r"^(\d+)\.(\d+)\.x$")
 STABLE_TAG_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 
-INFO_NODE_TAGS = {"剩余流量：100GB", "官网：example.com"}
+INFO_NODE_TAGS = {"剩余流量：100GB", "官网：example.com", "剩餘流量：50GB"}
 
 FULL_PROXIES: list[dict[str, Any]] = [
     {"tag": "剩余流量：100GB", "type": "shadowsocks", "server": "1.1.1.1", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
     {"tag": "官网：example.com", "type": "shadowsocks", "server": "1.1.1.11", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
+    {"tag": "剩餘流量：50GB", "type": "shadowsocks", "server": "1.1.1.12", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
     {"tag": "香港 HK 01", "type": "shadowsocks", "server": "1.1.1.2", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
+    {"tag": "HKT 01", "type": "shadowsocks", "server": "1.1.1.13", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
     {"tag": "台湾 TW 01", "type": "shadowsocks", "server": "1.1.1.3", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
     {"tag": "日本 JP Tokyo 01", "type": "shadowsocks", "server": "1.1.1.4", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
+    {"tag": "東京 02", "type": "shadowsocks", "server": "1.1.1.14", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
     {"tag": "SG Plus 新加坡 01", "type": "shadowsocks", "server": "1.1.1.5", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
+    {"tag": "吉隆坡 MY 01", "type": "shadowsocks", "server": "1.1.1.15", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
     {"tag": "US-Network 美国 01", "type": "shadowsocks", "server": "1.1.1.6", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
     {"tag": "Russia RU 01", "type": "shadowsocks", "server": "1.1.1.7", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
     {"tag": "Australia AU 01", "type": "shadowsocks", "server": "1.1.1.8", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
@@ -313,6 +317,50 @@ def audit_template(rel: str, minor_ver: str, name: str, data: dict[str, Any]) ->
             elif tuns[0].get("stack") != "system":
                 errors.append(f"{rel}: expected tun.stack == 'system', got {tuns[0].get('stack')!r}")
 
+    if minor_tuple >= (1, 11):
+        rules = data.get("route", {}).get("rules", [])
+        idx_port53 = next(
+            (i for i, r in enumerate(rules) if r.get("port") == 53 and r.get("action") == "hijack-dns"),
+            None,
+        )
+        idx_priv = next(
+            (i for i, r in enumerate(rules) if r.get("ip_is_private") is True),
+            None,
+        )
+        idx_sniff = next((i for i, r in enumerate(rules) if r.get("action") == "sniff"), None)
+        if idx_port53 is None or idx_priv is None or idx_sniff is None:
+            errors.append(f"{rel}: expected port 53 hijack-dns, ip_is_private, and sniff rules")
+        else:
+            if idx_port53 >= idx_priv:
+                errors.append(f"{rel}: port 53 hijack-dns must appear before ip_is_private")
+            if idx_priv >= idx_sniff:
+                errors.append(f"{rel}: ip_is_private must appear before sniff")
+
+        dns_rules = data.get("dns", {}).get("rules", [])
+        idx_first_cm = next((i for i, r in enumerate(dns_rules) if "clash_mode" in r), None)
+        idx_lan = next(
+            (i for i, r in enumerate(dns_rules) if isinstance(r.get("domain_suffix"), list) and ".lan" in r["domain_suffix"]),
+            None,
+        )
+        if idx_first_cm is not None and idx_lan is not None and idx_lan >= idx_first_cm:
+            errors.append(f"{rel}: LAN domain_suffix DNS rule must appear before clash_mode rules")
+
+    if minor_tuple >= (1, 14):
+        dns_rules = data.get("dns", {}).get("rules", [])
+        idx_first_cm = next((i for i, r in enumerate(dns_rules) if "clash_mode" in r), None)
+        idx_pref = next((i for i, r in enumerate(dns_rules) if r.get("preferred_by") == "system"), None)
+        if idx_pref is None or (idx_first_cm is not None and idx_pref >= idx_first_cm):
+            errors.append(f"{rel}: 1.14+ preferred_by 'system' DNS rule must appear before clash_mode rules")
+        has_empty_aaaa = any(
+            r.get("type") == "logical"
+            and r.get("action") == "predefined"
+            and r.get("rcode") == "NOERROR"
+            and any(sr.get("query_type") == "AAAA" for sr in r.get("rules", []))
+            for r in dns_rules
+        )
+        if not has_empty_aaaa:
+            errors.append(f"{rel}: 1.14+ must include empty AAAA NOERROR guard to prevent FakeIPv6 hijacking")
+
     if minor_tuple >= (1, 15):
         rules = data.get("route", {}).get("rules", [])
         mixed_resolves = [r for r in rules if r.get("action") == "resolve" and r.get("inbound") == "mixed-in"]
@@ -369,18 +417,26 @@ def assert_rendered_full(rel: str, rendered: dict[str, Any]) -> list[str]:
         members = set(obj.get("outbounds", [])) if isinstance(obj.get("outbounds"), list) else set()
         if not members:
             continue
+        if "香港" in tag or "HK" in tag or tag in ("hk", "hk-auto"):
+            if "HKT 01" not in members:
+                errors.append(f"{rel} (full): 'HKT 01' missing from '{tag}'")
         if "台湾" in tag or "TW" in tag or tag in ("tw", "tw-auto"):
             if "US-Network 美国 01" in members:
                 errors.append(f"{rel} (full): 'US-Network 美国 01' misclassified into '{tag}'")
             if "新北 01" not in members:
                 errors.append(f"{rel} (full): '新北 01' missing from '{tag}'")
+        if "日本" in tag or "JP" in tag or tag in ("jp", "jp-auto"):
+            if "東京 02" not in members:
+                errors.append(f"{rel} (full): '東京 02' missing from '{tag}'")
         if "美国" in tag or "US" in tag:
             for bad in ("Russia RU 01", "Australia AU 01", "HK Plus 02"):
                 if bad in members:
                     errors.append(f"{rel} (full): '{bad}' misclassified into '{tag}'")
-        if "狮城" in tag or "新加坡" in tag or "SG" in tag:
+        if "狮城" in tag or "新加坡" in tag or "SG" in tag or tag in ("sg", "sg-auto"):
             if "新北 01" in members:
                 errors.append(f"{rel} (full): '新北 01' misclassified into '{tag}'")
+            if "吉隆坡 MY 01" in members:
+                errors.append(f"{rel} (full): '吉隆坡 MY 01' misclassified into '{tag}'")
             if "SG Plus 新加坡 01" not in members:
                 errors.append(f"{rel} (full): 'SG Plus 新加坡 01' missing from '{tag}'")
     return errors
