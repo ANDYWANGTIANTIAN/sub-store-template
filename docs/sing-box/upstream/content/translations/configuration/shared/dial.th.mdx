@@ -2,6 +2,13 @@
 title: ฟิลด์ Dial
 ---
 
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ tag ของ outbound ต้นทาง
 
 #### inet4_bind_address
 
-ที่อยู่ IPv4 ที่จะผูก
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+ตอนนี้คุณสามารถระบุคำนำหน้า CIDR เพื่อเลือกที่อยู่ภายในเครื่องที่ตรงกันได้
+
+</Callout>
+
+ที่อยู่หรือคำนำหน้า IPv4 ที่จะผูก
 
 #### inet6_bind_address
 
-ที่อยู่ IPv6 ที่จะผูก
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+ตอนนี้คุณสามารถระบุคำนำหน้า CIDR เพื่อเลือกที่อยู่ภายในเครื่องที่ตรงกันได้
+
+</Callout>
+
+ที่อยู่หรือคำนำหน้า IPv6 ที่จะผูก
 
 #### bind_address_no_port
 

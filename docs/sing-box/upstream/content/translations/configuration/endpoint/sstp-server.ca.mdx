@@ -1,0 +1,129 @@
+---
+title: Servidor SSTP
+---
+
+<Callout type="info" title="Des de sing-box 1.15.0" />
+
+El punt final `sstp-server` és un servidor [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Estructura [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Camps d’escolta
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Camps de NAT UDP
+}
+```
+
+## Camps d’escolta [#listen-fields]
+
+Consulta [Camps d’escolta](/configuration/shared/listen/) per a més detalls.
+
+`listen_port` és el port TCP de l’SSTP. El valor per defecte és `443`.
+
+## Camps [#fields]
+
+### tls
+
+**Obligatori**
+
+Configuració TLS; consulta [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS i PEAP utilitzen el mateix certificat de servidor que SSTP.
+
+### address
+
+**Obligatori**
+
+Adreces del túnel amb les longituds de prefix. El servidor utilitza cada adreça indicada i assigna als clients les altres adreces del prefix.
+
+### users
+
+Noms d’usuari i contrasenyes per a l’autenticació PPP. La regla d’encaminament [auth_user](/configuration/route/rule/#auth_user) pot utilitzar el nom de l’usuari autenticat.
+
+### users.address
+
+Llista de prefixos IP dins d’[address](#address) reservats per a l’usuari.
+
+### auth_methods
+
+[Mètodes d’autenticació PPP](/configuration/endpoint/sstp-client/#auth_methods) per ordre de preferència.
+
+Configura [users](#users) o [eap_tls](#eap_tls) per exigir l’autenticació PPP.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Certificats de CA de confiança per a l’autenticació del client amb EAP-TLS, en format PEM o com a rutes als fitxers PEM.
+
+Obligatori si es configura `eap_tls`.
+
+### mppe
+
+Sol·licita el xifratge punt a punt de Microsoft (MPPE) durant la negociació PPP.
+
+### advertise_routes
+
+Llista de prefixos IP que s’anuncien als clients mitjançant rutes estàtiques sense classe de DHCPv4 i anuncis d’encaminador IPv6.
+
+### dns
+
+Adreces dels servidors DNS que s’anuncien als clients.
+
+### search_domains
+
+Dominis de cerca DNS que s’anuncien als clients.
+
+### wins
+
+Adreces IPv4 dels servidors del servei de noms d’Internet del Windows (WINS) que s’anuncien als clients.
+
+### system
+
+Utilitza una interfície del sistema.
+
+Requereix privilegis.
+
+### name
+
+Nom personalitzat de la interfície del sistema.
+
+### mtu
+
+Mida màxima de la càrrega útil PPP en bytes.
+
+## Camps de NAT UDP [#udp-nat-fields]
+
+Consulta [Camps de NAT UDP](/configuration/shared/udp-nat/) per a més detalls.

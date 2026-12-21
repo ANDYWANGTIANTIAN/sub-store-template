@@ -19,6 +19,7 @@ L’outbound `http` è un client proxy HTTP CONNECT.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Campi HTTP2 / Campi QUIC
@@ -75,6 +76,12 @@ Con `3`, i [Campi HTTP2](#http2-fields) vengono sostituiti dai [Campi QUIC](#qui
 <Callout type="info" title="Da sing-box 1.15.0" />
 
 Disabilita il ripiego automatico su una versione HTTP inferiore.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Da sing-box 1.15.0" />
+
+Vedi [Client HTTP](/configuration/shared/http-client/#connection_rotation_interval) per la rotazione delle connessioni HTTP/2 e HTTP/3.
 
 #### tls
 

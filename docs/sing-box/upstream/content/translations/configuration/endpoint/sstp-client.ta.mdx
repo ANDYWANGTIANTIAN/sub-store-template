@@ -1,0 +1,140 @@
+---
+title: SSTP கிளையன்ட்
+---
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+`sstp-client` எண்ட்பாயின்ட் என்பது ஒரு [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) கிளையன்ட் ஆகும்.
+
+## கட்டமைப்பு [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT புலங்கள்
+  ... // டயல் புலங்கள்
+}
+```
+
+## புலங்கள் [#fields]
+
+### server
+
+**அவசியம்**
+
+SSTP சர்வர் முகவரி.
+
+### server_port
+
+SSTP சர்வர் போர்ட்.
+
+### host
+
+HTTP `Host` தலைப்பு.
+
+### tls
+
+**அவசியம்**
+
+TLS உள்ளமைவு; [TLS](/configuration/shared/tls/#outbound) ஐப் பார்க்கவும்.
+
+### username, password
+
+கடவுச்சொல் அடிப்படையிலான PPP அங்கீகாரத்திற்கான நற்சான்றுகள். பயனர்பெயரில் Windows டொமைனைச் சேர்க்கலாம்.
+
+### identity
+
+வெளிப்புற EAP அடையாளம்.
+
+### auth_methods
+
+முன்னுரிமை வரிசையில் PPP அங்கீகார முறைகள்.
+
+| மதிப்பு | முறை |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | EAP-MSCHAPv2 அல்லது EAP-TLS உடன் PEAPv0 |
+
+### eap_tls
+
+EAP-TLS மற்றும் PEAP க்கான TLS உள்ளமைவு.
+
+#### server_name, insecure
+
+உள்ளக TLS இணைப்பிற்கான சர்வர் பெயர் மற்றும் சான்றிதழ் சரிபார்ப்பு அமைப்புகள்; [TLS](/configuration/shared/tls/#outbound) ஐப் பார்க்கவும்.
+
+#### certificate, certificate_path
+
+PEM வடிவத்தில் நம்பகமான CA சான்றிதழ்கள் அல்லது PEM கோப்புகளுக்கான பாதைகள்.
+
+#### client_certificate, client_certificate_path
+
+PEM வடிவத்தில் கிளையன்ட் சான்றிதழ் சங்கிலி அல்லது சங்கிலிக்கான பாதை. EAP-TLS க்குத் தேவை.
+
+#### client_key, client_key_path
+
+PEM வடிவத்தில் கிளையன்ட் தனிப்பட்ட விசை அல்லது விசைக்கான பாதை. EAP-TLS க்குத் தேவை.
+
+### mppe
+
+PPP பேச்சுவார்த்தையின்போது Microsoft Point-to-Point Encryption (MPPE) ஐக் கோரு.
+
+### system
+
+கணினி இடைமுகத்தைப் பயன்படுத்து.
+
+சிறப்புரிமை தேவை.
+
+### name
+
+கணினி இடைமுகத்திற்கான தனிப்பயன் இடைமுகப் பெயர்.
+
+### mtu
+
+பைட்டுகளில் அதிகபட்ச PPP payload அளவு.
+
+### on_demand
+
+தேவைப்படும்போது எண்ட்பாயின்ட் துண்டிக்கப்பட அனுமதி.
+
+## UDP NAT புலங்கள் [#udp-nat-fields]
+
+விவரங்களுக்கு [UDP NAT புலங்கள்](/configuration/shared/udp-nat/) ஐப் பார்க்கவும்.
+
+## டயல் புலங்கள் [#dial-fields]
+
+விவரங்களுக்கு [டயல் புலங்கள்](/configuration/shared/dial/) ஐப் பார்க்கவும்.

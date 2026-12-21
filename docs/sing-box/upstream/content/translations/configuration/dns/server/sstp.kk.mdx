@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+### Құрылым [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Өрістер [#fields]
+
+#### endpoint
+
+**Міндетті**
+
+[SSTP клиенті endpoint](/configuration/endpoint/sstp-client/) тегі.
+
+DNS сұраулары соңғы нүкте арқылы SSTP сервері жариялаған DNS серверлеріне жіберіледі.
+
+#### accept_default_resolvers
+
+Жарияланған іздеу домендерінен тыс сұраулар үшін VPN желісінің DNS серверлерін пайдалану.
+
+#### accept_search_domain
+
+Бір белгіден тұратын атауды шешкенде, жарияланған іздеу домендерінің әрқайсысын ретімен қолданып көру.
+
+### Мысал [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

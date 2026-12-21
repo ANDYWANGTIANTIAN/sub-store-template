@@ -17,6 +17,7 @@ title: HTTP ക്ലയന്റ്
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 ഫീൽഡുകൾ
@@ -61,6 +62,7 @@ title: HTTP ക്ലയന്റ്
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 ഫീൽഡുകൾ
 * QUIC ഫീൽഡുകൾ
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP ക്ലയന്റ്
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP പതിപ്പ്.
 #### disable_version_fallback
 
 താഴ്ന്ന HTTP പതിപ്പിലേക്കുള്ള സ്വയമേവയുള്ള ഫോൾബാക്ക് പ്രവർത്തനരഹിതമാക്കുക.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+ഈ ഇടവേളയ്ക്ക് ശേഷം, അടുത്ത HTTP/2 അല്ലെങ്കിൽ HTTP/3 അഭ്യർത്ഥന ഒരു പുതിയ കണക്ഷൻ ഉപയോഗിക്കുന്നു.
+
+ഡിഫോൾട്ടായി പ്രവർത്തനരഹിതമാണ്.
 
 #### headers
 

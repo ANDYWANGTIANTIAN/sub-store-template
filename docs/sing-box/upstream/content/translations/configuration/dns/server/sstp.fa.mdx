@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+### ساختار [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### فیلدها [#fields]
+
+#### endpoint
+
+**الزامی**
+
+tag مربوط به [Endpoint کلاینت SSTP](/configuration/endpoint/sstp-client/).
+
+پرس‌وجوهای DNS از طریق نقطهٔ پایانی به سرورهای DNS اعلام‌شده توسط سرور SSTP فرستاده می‌شوند.
+
+#### accept_default_resolvers
+
+برای پرس‌وجوهای خارج از دامنه‌های جست‌وجوی اعلام‌شده، از سرورهای DNS شبکهٔ VPN استفاده شود.
+
+#### accept_search_domain
+
+هنگام تفکیک یک نام تک‌برچسبی، هر یک از دامنه‌های جست‌وجوی اعلام‌شده به ترتیب امتحان شود.
+
+### نمونه [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

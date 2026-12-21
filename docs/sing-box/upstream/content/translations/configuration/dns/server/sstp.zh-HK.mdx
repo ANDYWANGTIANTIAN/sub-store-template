@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+### 結構
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### 欄位
+
+#### endpoint
+
+**必填**
+
+[SSTP 用戶端端點](/configuration/endpoint/sstp-client/)的標籤。
+
+DNS 查詢會透過此端點，傳送至 SSTP 伺服器通告的 DNS 伺服器。
+
+#### accept_default_resolvers
+
+將 VPN 的 DNS 伺服器用於通告的搜尋域名以外的查詢。
+
+#### accept_search_domain
+
+解析單標籤名稱時，逐一嘗試每個通告的搜尋域名。
+
+### 範例
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

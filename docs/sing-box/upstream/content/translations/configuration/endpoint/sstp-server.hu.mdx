@@ -1,0 +1,129 @@
+---
+title: SSTP-szerver
+---
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+Az `sstp-server` végpont egy [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) szerver.
+
+## Szerkezet [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Listen-mezők
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT-mezők
+}
+```
+
+## Listen-mezők [#listen-fields]
+
+Részletekért lásd: [Listen-mezők](/configuration/shared/listen/).
+
+A `listen_port` az SSTP TCP-portja. Alapértelmezett értéke `443`.
+
+## Mezők [#fields]
+
+### tls
+
+**Kötelező**
+
+TLS-konfiguráció, lásd: [TLS](/configuration/shared/tls/#inbound).
+
+Az EAP-TLS és a PEAP ugyanazt a szervertanúsítványt használja, mint az SSTP.
+
+### address
+
+**Kötelező**
+
+Az alagút címei az előtagok hosszával. A szerver minden megadott címet maga használ, a klienseknek pedig az adott előtag többi címéből oszt ki címeket.
+
+### users
+
+Felhasználónevek és jelszavak a PPP-hitelesítéshez. Az [auth_user](/configuration/route/rule/#auth_user) útválasztási szabály használhatja a hitelesített felhasználó nevét.
+
+### users.address
+
+A felhasználónak fenntartott, [address](#address) tartományba eső IP-előtagok listája.
+
+### auth_methods
+
+[PPP-hitelesítési módszerek](/configuration/endpoint/sstp-client/#auth_methods) prioritási sorrendben.
+
+A PPP-hitelesítés megköveteléséhez állítsa be a [users](#users) vagy az [eap_tls](#eap_tls) mezőt.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Az EAP-TLS klienshitelesítéshez megbízható CA-tanúsítványok PEM formátumban vagy a PEM-fájlok elérési útjai.
+
+Kötelező, ha az `eap_tls` be van állítva.
+
+### mppe
+
+Microsoft pont-pont titkosítás (MPPE) kérése a PPP-egyeztetés során.
+
+### advertise_routes
+
+A klienseknek osztály nélküli statikus DHCPv4-útvonalakkal és IPv6-útválasztóhirdetésekkel meghirdetendő IP-előtagok listája.
+
+### dns
+
+A klienseknek meghirdetendő DNS-szerverek címei.
+
+### search_domains
+
+A klienseknek meghirdetendő DNS-keresési tartományok.
+
+### wins
+
+A klienseknek meghirdetendő Windows Internet Name Service (WINS) szerverek IPv4-címei.
+
+### system
+
+Rendszerinterfész használata.
+
+Emelt szintű jogosultság szükséges.
+
+### name
+
+Egyéni interfésznév a rendszerinterfészhez.
+
+### mtu
+
+A PPP hasznos adatainak maximális mérete bájtban.
+
+## UDP NAT-mezők [#udp-nat-fields]
+
+Részletekért lásd: [UDP NAT-mezők](/configuration/shared/udp-nat/).

@@ -17,6 +17,7 @@ title: HTTP క్లయింట్
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 ఫీల్డ్‌లు
@@ -61,6 +62,7 @@ title: HTTP క్లయింట్
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 ఫీల్డ్‌లు
 * QUIC ఫీల్డ్‌లు
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP క్లయింట్
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP వెర్షన్.
 #### disable_version_fallback
 
 తక్కువ HTTP వెర్షన్‌కు స్వయంచాలక ఫాల్‌బ్యాక్‌ను నిలిపివేయండి.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+ఈ వ్యవధి తర్వాత, తదుపరి HTTP/2 లేదా HTTP/3 అభ్యర్థన కొత్త కనెక్షన్‌ను ఉపయోగిస్తుంది.
+
+డిఫాల్ట్‌గా నిలిపివేయబడింది.
 
 #### headers
 

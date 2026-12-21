@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2 өрістері / QUIC өрістері
@@ -75,6 +76,12 @@ HTTP нұсқасы.
 <Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
 
 Төменірек HTTP нұсқасына автоматты түрде оралуды өшіру.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+HTTP/2 және HTTP/3 қосылымдарын ротациялау туралы: [HTTP клиенті](/configuration/shared/http-client/#connection_rotation_interval).
 
 #### tls
 

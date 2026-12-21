@@ -1,0 +1,129 @@
+---
+title: خادم SSTP
+---
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+نقطة النهاية `sstp-server` هي خادم [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## الهيكل [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // حقول الاستماع
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // حقول UDP NAT
+}
+```
+
+## حقول الاستماع [#listen-fields]
+
+راجع [حقول الاستماع](/configuration/shared/listen/) للتفاصيل.
+
+`listen_port` هو منفذ TCP لـ SSTP، والقيمة الافتراضية هي `443`.
+
+## الحقول [#fields]
+
+### tls
+
+**مطلوب**
+
+إعدادات TLS، راجع [TLS](/configuration/shared/tls/#inbound).
+
+يستخدم EAP-TLS و PEAP شهادة الخادم نفسها التي يستخدمها SSTP.
+
+### address
+
+**مطلوب**
+
+عناوين النفق مع أطوال البادئات. يستخدم الخادم كل عنوان محدد ويعيّن عناوين العملاء من بقية البادئة.
+
+### users
+
+أسماء المستخدمين وكلمات المرور لمصادقة PPP. يتوفر اسم المستخدم الذي تمت مصادقته لقاعدة التوجيه [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+قائمة بادئات IP ضمن [address](#address) محجوزة للمستخدم.
+
+### auth_methods
+
+[طرق مصادقة PPP](/configuration/endpoint/sstp-client/#auth_methods) بترتيب الأفضلية.
+
+هيّئ [users](#users) أو [eap_tls](#eap_tls) لاشتراط مصادقة PPP.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+شهادات CA الموثوقة لمصادقة عملاء EAP-TLS، بتنسيق PEM أو مسارات ملفات PEM.
+
+مطلوب عند تعيين `eap_tls`.
+
+### mppe
+
+طلب تشفير Microsoft Point-to-Point Encryption (MPPE) أثناء تفاوض PPP.
+
+### advertise_routes
+
+قائمة بادئات IP للإعلان عنها للعملاء عبر المسارات الثابتة اللاصنفية لـ DHCPv4 وإعلانات موجّه IPv6 (Router Advertisements).
+
+### dns
+
+عناوين خوادم DNS للإعلان عنها للعملاء.
+
+### search_domains
+
+نطاقات بحث DNS للإعلان عنها للعملاء.
+
+### wins
+
+عناوين IPv4 لخوادم Windows Internet Name Service (WINS) للإعلان عنها للعملاء.
+
+### system
+
+استخدام واجهة النظام.
+
+يتطلب صلاحيات مرتفعة.
+
+### name
+
+اسم واجهة مخصص لواجهة النظام.
+
+### mtu
+
+الحد الأقصى لحجم حمولة PPP بالبايت.
+
+## حقول UDP NAT [#udp-nat-fields]
+
+راجع [حقول UDP NAT](/configuration/shared/udp-nat/) للتفاصيل.

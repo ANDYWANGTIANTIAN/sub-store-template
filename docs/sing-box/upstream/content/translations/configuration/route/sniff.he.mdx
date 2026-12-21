@@ -2,6 +2,12 @@
 title: זיהוי פרוטוקול
 ---
 
+<Callout type="info" title="שינויים ב-sing-box 1.15.0">
+
+- ➕ [WireGuard ו-Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="שינויים ב-sing-box 1.10.0">
 
 ➕ תמיכה בזיהוי סוג לקוח QUIC  
@@ -17,18 +23,20 @@ title: זיהוי פרוטוקול
 
 #### פרוטוקולים נתמכים [#supported-protocols]
 
-|  רשת    |    פרוטוקול   |  שם דומיין  |       לקוח       |
-|:-------:|:------------:|:-----------:|:----------------:|
-|   TCP   |    `http`    |    Host     |        /         |
-|   TCP   |    `tls`     | שם השרת |        /         |
-|   UDP   |    `quic`    | שם השרת | סוג לקוח QUIC |
-|   UDP   |    `stun`    |      /      |        /         |
-| TCP/UDP |    `dns`     |      /      |        /         |
-| TCP/UDP | `bittorrent` |      /      |        /         |
-|   UDP   |    `dtls`    |      /      |        /         |
-|   TCP   |    `ssh`     |      /      | שם לקוח SSH |
-|   TCP   |    `rdp`     |      /      |        /         |
-|   UDP   |    `ntp`     |      /      |        /         |
+|  רשת    |     פרוטוקול      |  שם דומיין  |       לקוח       |
+|:-------:|:-----------------:|:-----------:|:----------------:|
+|   TCP   |      `http`       |    Host     |        /         |
+|   TCP   |       `tls`       | שם השרת |        /         |
+|   UDP   |      `quic`       | שם השרת | סוג לקוח QUIC |
+|   UDP   |      `stun`       |      /      |   `tailscale`    |
+|   UDP   |    `wireguard`    |      /      |        /         |
+|   UDP   | `tailscale-disco` |      /      |   `tailscale`    |
+| TCP/UDP |       `dns`       |      /      |        /         |
+| TCP/UDP |   `bittorrent`    |      /      |        /         |
+|   UDP   |      `dtls`       |      /      |        /         |
+|   TCP   |       `ssh`       |      /      | שם לקוח SSH |
+|   TCP   |       `rdp`       |      /      |        /         |
+|   UDP   |       `ntp`       |      /      |        /         |
 
 |        לקוח QUIC         |    סוג     |
 |:------------------------:|:----------:|

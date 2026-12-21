@@ -1,0 +1,129 @@
+---
+title: Servidor SSTP
+---
+
+<Callout type="info" title="Desde sing-box 1.15.0" />
+
+El endpoint `sstp-server` es un servidor [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Estructura
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Campos de escucha
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Campos de UDP NAT
+}
+```
+
+## Campos de escucha
+
+Consulta [Campos de escucha](/configuration/shared/listen/) para más detalles.
+
+`listen_port` es el puerto TCP de SSTP. El valor predeterminado es `443`.
+
+## Campos
+
+### tls
+
+**Obligatorio**
+
+Configuración de TLS; consulta [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS y PEAP usan el mismo certificado de servidor que SSTP.
+
+### address
+
+**Obligatorio**
+
+Direcciones del túnel con sus longitudes de prefijo. El servidor usa cada dirección especificada y asigna a los clientes las demás direcciones del prefijo.
+
+### users
+
+Nombres de usuario y contraseñas para la autenticación PPP. La regla de enrutamiento [auth_user](/configuration/route/rule/#auth_user) puede usar el nombre del usuario autenticado.
+
+### users.address
+
+Lista de prefijos IP dentro de [address](#address) reservados para el usuario.
+
+### auth_methods
+
+[Métodos de autenticación PPP](/configuration/endpoint/sstp-client/#auth_methods) por orden de preferencia.
+
+Configura [users](#users) o [eap_tls](#eap_tls) para exigir la autenticación PPP.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Certificados de CA de confianza para la autenticación del cliente mediante EAP-TLS, en formato PEM o como rutas a archivos PEM.
+
+Obligatorio si se configura `eap_tls`.
+
+### mppe
+
+Solicita el cifrado punto a punto de Microsoft (MPPE) durante la negociación PPP.
+
+### advertise_routes
+
+Lista de prefijos IP que se anuncian a los clientes mediante rutas estáticas sin clase de DHCPv4 y anuncios de enrutador IPv6.
+
+### dns
+
+Direcciones de los servidores DNS que se anuncian a los clientes.
+
+### search_domains
+
+Dominios de búsqueda DNS que se anuncian a los clientes.
+
+### wins
+
+Direcciones IPv4 de los servidores del Servicio de nombres de Internet de Windows (WINS) que se anuncian a los clientes.
+
+### system
+
+Usa la interfaz del sistema.
+
+Requiere privilegios.
+
+### name
+
+Nombre personalizado de la interfaz del sistema.
+
+### mtu
+
+Tamaño máximo de la carga útil de PPP en bytes.
+
+## Campos de UDP NAT [#udp-nat-fields]
+
+Consulta [Campos de UDP NAT](/configuration/shared/udp-nat/) para más detalles.

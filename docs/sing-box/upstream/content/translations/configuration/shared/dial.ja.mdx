@@ -2,6 +2,13 @@
 title: ダイヤルフィールド
 ---
 
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.14.0での変更">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: ダイヤルフィールド
 
 #### inet4_bind_address
 
-バインドするIPv4アドレス。
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+CIDRプレフィックスを指定して、一致するローカルアドレスを選択できるようになりました。
+
+</Callout>
+
+バインドするIPv4アドレスまたはプレフィックス。
 
 #### inet6_bind_address
 
-バインドするIPv6アドレス。
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+CIDRプレフィックスを指定して、一致するローカルアドレスを選択できるようになりました。
+
+</Callout>
+
+バインドするIPv6アドレスまたはプレフィックス。
 
 #### bind_address_no_port
 

@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+### ਢਾਂਚਾ [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ਫ਼ੀਲਡ [#fields]
+
+#### endpoint
+
+**ਲੋੜੀਂਦਾ**
+
+[SSTP ਕਲਾਇੰਟ ਐਂਡਪੁਆਇੰਟ](/configuration/endpoint/sstp-client/) ਦਾ ਟੈਗ।
+
+DNS ਪੁੱਛਗਿੱਛਾਂ ਐਂਡਪੁਆਇੰਟ ਰਾਹੀਂ ਉਹਨਾਂ DNS ਸਰਵਰਾਂ ਨੂੰ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਜਿਨ੍ਹਾਂ ਦਾ ਐਲਾਨ SSTP ਸਰਵਰ ਕਰਦਾ ਹੈ।
+
+#### accept_default_resolvers
+
+ਐਲਾਨੇ ਖੋਜ ਡੋਮੇਨਾਂ ਤੋਂ ਬਾਹਰ ਦੀਆਂ ਪੁੱਛਗਿੱਛਾਂ ਲਈ VPN ਦੇ DNS ਸਰਵਰ ਵਰਤੋ।
+
+#### accept_search_domain
+
+ਇੱਕ ਲੇਬਲ ਵਾਲਾ ਨਾਂ ਹੱਲ ਕਰਨ ਵੇਲੇ ਹਰੇਕ ਐਲਾਨੇ ਖੋਜ ਡੋਮੇਨ ਨੂੰ ਵਾਰੀ-ਵਾਰੀ ਅਜ਼ਮਾਓ।
+
+### ਉਦਾਹਰਨ [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

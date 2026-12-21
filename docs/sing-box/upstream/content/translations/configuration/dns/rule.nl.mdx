@@ -4,6 +4,7 @@ title: DNS-regel
 
 <Callout type="info" title="Wijzigingen in sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS-regel
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Alleen ondersteund op Linux, Windows en macOS.
 
 Komt overeen met het adres van de standaardinterface.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Komt overeen met het MAC-adres van de standaardgateway.
+
 #### source_mac_address
 
 <Callout type="info" title="Sinds sing-box 1.14.0" />
@@ -588,6 +598,7 @@ Komt overeen met de voorkeursdomeinen van opgegeven DNS-servers.
 | `openvpn`     | Komt overeen met split-DNS- en zoekdomeinen die door de VPN-server zijn gepusht   |
 | `openconnect` | Komt overeen met split-DNS- en zoekdomeinen die door de VPN-server zijn gepusht   |
 | `ikev2`       | Komt overeen met split-DNS-domeinen die door de VPN-server zijn gepusht           |
+| `sstp`        | Komt overeen met zoekdomeinen die de VPN-server aankondigt |
 | `resolved`    | Komt overeen met split-DNS- en zoekdomeinen uit systemd-resolved-koppelingen      |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Komt overeen met de serveradressen van opgegeven DNS-servers.
 | `openvpn`     | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
 | `openconnect` | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
 | `ikev2`       | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
+| `sstp`        | Komt overeen met DNS-servers die via SSTP zijn overeengekomen |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Komt overeen met de zoekdomeinen van opgegeven DNS-servers.
 | `openvpn`     | Komt overeen met zoekdomeinen die door de VPN-server zijn gepusht |
 | `openconnect` | Komt overeen met zoekdomeinen die door de VPN-server zijn gepusht |
 | `ikev2`       | Komt overeen met split-DNS-domeinen die door de VPN-server zijn gepusht |
+| `sstp`        | Komt overeen met zoekdomeinen die de VPN-server aankondigt |
 
 #### wifi_ssid
 

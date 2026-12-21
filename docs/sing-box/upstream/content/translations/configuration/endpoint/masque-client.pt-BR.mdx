@@ -22,6 +22,7 @@ O endpoint `masque-client` é um cliente de proxy IP sobre HTTP ([RFC 9484](http
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
   "capsule_include_context_id": true,
   "tls": {},
@@ -95,6 +96,10 @@ Quando `2`, os [campos do QUIC](#quic-fields) são substituídos pelos [campos d
 ### disable_version_fallback
 
 Desativa o fallback automático para uma versão inferior do HTTP.
+
+### connection_rotation_interval
+
+Consulte [Cliente HTTP](/configuration/shared/http-client/#connection_rotation_interval) para a rotação de conexões HTTP/2 e HTTP/3.
 
 ### http2_connect_mode
 

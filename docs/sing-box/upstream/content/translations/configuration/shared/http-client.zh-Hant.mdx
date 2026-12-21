@@ -17,6 +17,7 @@ title: HTTP 用戶端
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 欄位
@@ -61,6 +62,7 @@ title: HTTP 用戶端
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 欄位
 * QUIC 欄位
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP 用戶端
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP 版本。
 #### disable_version_fallback
 
 停用自動降級至較低 HTTP 版本。
+
+#### connection_rotation_interval
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+超過此間隔後，下一個 HTTP/2 或 HTTP/3 請求將使用新連線。
+
+預設為停用。
 
 #### headers
 

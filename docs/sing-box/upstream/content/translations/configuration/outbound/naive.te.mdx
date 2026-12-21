@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0 లో మార్పులు">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### నిర్మాణం [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // డయల్ ఫీల్డ్‌లు
+
+  // వాడుకలో లేదు
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP అభ్యర్థనలలో పంపడానికి అదనప�
 
 #### stream_receive_window
 
-ఫ్లో కంట్రోల్ విండో.
+ప్రతి స్ట్రీమ్‌కు ప్రారంభ రిసీవ్ విండో.
 
-`quic` ప్రారంభించబడినప్పుడు, ఇది ప్రారంభ QUIC స్ట్రీమ్ రిసీవ్ విండోను సెట్ చేస్తుంది మరియు డిఫాల్ట్‌గా `6 MB` ఉపయోగించబడుతుంది.
+#### connection_receive_window
 
-లేకపోతే, ఇది HTTP/2 సెషన్ రిసీవ్ విండోను సెట్ చేస్తుంది; స్ట్రీమ్ రిసీవ్ విండో అందులో సగానికి సెట్ చేయబడుతుంది, మరియు iOS లో డిఫాల్ట్‌గా `4 MB`, ఇతర ప్లాట్‌ఫామ్‌లలో `128 MB` ఉపయోగించబడుతుంది.
+ఒక కనెక్షన్‌లోని అన్ని స్ట్రీమ్‌లు పంచుకునే ప్రారంభ రిసీవ్ విండో.
+
+sing-box 1.15.0 కు అప్‌గ్రేడ్ చేసేటప్పుడు [మైగ్రేషన్](/migration/#migrate-naive-receive-windows) చూడండి.
+
+#### connection_rotation_interval
+
+ఈ వ్యవధి తర్వాత, కొత్త అభ్యర్థనలు కొత్త HTTP/2 లేదా QUIC కనెక్షన్‌ను ఉపయోగిస్తాయి.
+
+డిఫాల్ట్‌గా Android లో `10m`, ఇతర ప్లాట్‌ఫామ్‌లలో `30m`.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC కంజెషన్ కంట్రోల్ అల్గారిథమ�
 
 డిఫాల్ట్‌గా `cubic` ఉపయోగించబడుతుంది (NaiveProxy ఆధారపడిన Chromium యొక్క డిఫాల్ట్).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-`quic` ప్రారంభించబడినప్పుడు మాత్రమే ఉపయోగించబడుతుంది.
-
-</Callout>
-
-ప్రారంభ QUIC సెషన్ రిసీవ్ విండో.
-
-డిఫాల్ట్‌గా `15 MB` ఉపయోగించబడుతుంది.
-
 #### tls
 
 **అవసరం**
@@ -136,3 +145,14 @@ TLS కాన్ఫిగరేషన్, [TLS](/configuration/shared/tls/#outbo
 ### డయల్ ఫీల్డ్‌లు [#dial-fields]
 
 వివరాల కోసం [డయల్ ఫీల్డ్‌లు](/configuration/shared/dial/) చూడండి.
+
+### నిలిపివేయబడిన ఫీల్డ్‌లు [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0 లో నిలిపివేయబడింది">
+
+sing-box 1.17.0 లో తొలగించబడే వరకు ఈ ఫీల్డ్‌కు మద్దతు కొనసాగుతుంది.
+బదులుగా [`connection_receive_window`](#connection_receive_window) ఉపయోగించండి.
+
+</Callout>

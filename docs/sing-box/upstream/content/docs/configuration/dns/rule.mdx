@@ -4,6 +4,7 @@ title: DNS Rule
 
 <Callout type="info" title="Changes in sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS Rule
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Only supported on Linux, Windows, and macOS.
 
 Match default interface address.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Since sing-box 1.15.0" />
+
+Match default gateway MAC address.
+
 #### source_mac_address
 
 <Callout type="info" title="Since sing-box 1.14.0" />
@@ -588,6 +598,7 @@ Match specified DNS servers' preferred domains.
 | `openvpn`     | Match split DNS and search domains pushed by the VPN server                  |
 | `openconnect` | Match split DNS and search domains pushed by the VPN server                  |
 | `ikev2`       | Match split DNS domains pushed by the VPN server                             |
+| `sstp`        | Match search domains advertised by the VPN server                            |
 | `resolved`    | Match split DNS and search domains from systemd-resolved links               |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Match specified DNS servers' server addresses.
 | `openvpn`     | Match DNS servers pushed by the VPN server    |
 | `openconnect` | Match DNS servers pushed by the VPN server    |
 | `ikev2`       | Match DNS servers pushed by the VPN server    |
+| `sstp`        | Match DNS servers negotiated over SSTP        |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Match specified DNS servers' search domains.
 | `openvpn`     | Match search domains pushed by the VPN server    |
 | `openconnect` | Match search domains pushed by the VPN server    |
 | `ikev2`       | Match split DNS domains pushed by the VPN server |
+| `sstp`        | Match search domains advertised by the VPN server |
 
 #### wifi_ssid
 

@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+### Yapı [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Alanlar [#fields]
+
+#### endpoint
+
+**Zorunlu**
+
+[SSTP istemci endpoint’inin](/configuration/endpoint/sstp-client/) etiketi.
+
+DNS sorguları uç nokta üzerinden SSTP sunucusunun duyurduğu DNS sunucularına gönderilir.
+
+#### accept_default_resolvers
+
+Duyurulan arama etki alanları dışındaki sorgular için VPN’in DNS sunucularını kullanır.
+
+#### accept_search_domain
+
+Tek etiketli bir adı çözümlerken duyurulan arama etki alanlarını sırayla dener.
+
+### Örnek [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

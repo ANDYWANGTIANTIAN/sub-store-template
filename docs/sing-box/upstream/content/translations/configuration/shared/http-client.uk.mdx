@@ -17,6 +17,7 @@ title: HTTP-клієнт
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // Поля HTTP2
@@ -61,6 +62,7 @@ title: HTTP-клієнт
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * Поля HTTP2
 * Поля QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP-клієнт
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ title: HTTP-клієнт
 #### disable_version_fallback
 
 Вимкнути автоматичний перехід на нижчу версію HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+Після цього інтервалу наступний запит HTTP/2 або HTTP/3 використовує нове зʼєднання.
+
+За замовчуванням вимкнено.
 
 #### headers
 

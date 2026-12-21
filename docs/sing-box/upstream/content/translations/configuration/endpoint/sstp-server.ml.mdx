@@ -1,0 +1,129 @@
+---
+title: SSTP സെർവർ
+---
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+`sstp-server` എൻഡ്‌പോയിന്റ് ഒരു [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) സെർവറാണ്.
+
+## ഘടന [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // ലിസൺ ഫീൽഡുകൾ
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT ഫീൽഡുകൾ
+}
+```
+
+## ലിസൺ ഫീൽഡുകൾ [#listen-fields]
+
+വിശദാംശങ്ങൾക്ക് [ലിസൺ ഫീൽഡുകൾ](/configuration/shared/listen/) കാണുക.
+
+`listen_port` എന്നത് SSTP-യ്ക്കുള്ള TCP പോർട്ടാണ്, ഡിഫോൾട്ടായി `443`.
+
+## ഫീൽഡുകൾ [#fields]
+
+### tls
+
+**ആവശ്യമാണ്**
+
+TLS കോൺഫിഗറേഷൻ, [TLS](/configuration/shared/tls/#inbound) കാണുക.
+
+EAP-TLS, PEAP എന്നിവ SSTP-യുടെ അതേ സെർവർ സർട്ടിഫിക്കറ്റ് ഉപയോഗിക്കുന്നു.
+
+### address
+
+**ആവശ്യമാണ്**
+
+പ്രിഫിക്സ് ദൈർഘ്യത്തോടുകൂടിയ ടണൽ വിലാസങ്ങൾ. സെർവർ ഓരോ നിർദ്ദിഷ്ട വിലാസവും ഉപയോഗിക്കുകയും പ്രിഫിക്സിന്റെ ബാക്കി ഭാഗത്തുനിന്ന് ക്ലയന്റ് വിലാസങ്ങൾ നൽകുകയും ചെയ്യുന്നു.
+
+### users
+
+PPP പ്രാമാണീകരണത്തിനുള്ള ഉപയോക്തൃനാമങ്ങളും പാസ്‌വേഡുകളും. പ്രാമാണീകരിച്ച ഉപയോക്തൃനാമം [auth_user](/configuration/route/rule/#auth_user) റൂട്ട് റൂളിന് ലഭ്യമാണ്.
+
+### users.address
+
+ഉപയോക്താവിനായി റിസർവ് ചെയ്ത, [address](#address)-നുള്ളിലെ IP പ്രിഫിക്സുകളുടെ ലിസ്റ്റ്.
+
+### auth_methods
+
+മുൻഗണനാക്രമത്തിലുള്ള [PPP പ്രാമാണീകരണ രീതികൾ](/configuration/endpoint/sstp-client/#auth_methods).
+
+PPP പ്രാമാണീകരണം നിർബന്ധമാക്കാൻ [users](#users) അല്ലെങ്കിൽ [eap_tls](#eap_tls) കോൺഫിഗർ ചെയ്യുക.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS ക്ലയന്റ് പ്രാമാണീകരണത്തിനുള്ള വിശ്വസനീയ CA സർട്ടിഫിക്കറ്റുകൾ, PEM ഫോർമാറ്റിൽ അല്ലെങ്കിൽ PEM ഫയലുകളിലേക്കുള്ള പാതകളായി.
+
+`eap_tls` സജ്ജീകരിക്കുമ്പോൾ ആവശ്യമാണ്.
+
+### mppe
+
+PPP നെഗോഷിയേഷൻ സമയത്ത് Microsoft Point-to-Point Encryption (MPPE) അഭ്യർത്ഥിക്കുക.
+
+### advertise_routes
+
+DHCPv4 ക്ലാസ്‌ലെസ് സ്റ്റാറ്റിക് റൂട്ടുകളിലൂടെയും IPv6 Router Advertisement-കളിലൂടെയും ക്ലയന്റുകളെ അറിയിക്കേണ്ട IP പ്രിഫിക്സുകളുടെ ലിസ്റ്റ്.
+
+### dns
+
+ക്ലയന്റുകളെ അറിയിക്കേണ്ട DNS സെർവർ വിലാസങ്ങൾ.
+
+### search_domains
+
+ക്ലയന്റുകളെ അറിയിക്കേണ്ട DNS സെർച്ച് ഡൊമെയ്നുകൾ.
+
+### wins
+
+ക്ലയന്റുകളെ അറിയിക്കേണ്ട Windows Internet Name Service (WINS) സെർവറുകളുടെ IPv4 വിലാസങ്ങൾ.
+
+### system
+
+സിസ്റ്റം ഇന്റർഫേസ് ഉപയോഗിക്കുക.
+
+പ്രത്യേക അനുമതി ആവശ്യമാണ്.
+
+### name
+
+സിസ്റ്റം ഇന്റർഫേസിനായുള്ള ഇഷ്ടാനുസൃത ഇന്റർഫേസ് നാമം.
+
+### mtu
+
+ബൈറ്റുകളിലുള്ള പരമാവധി PPP പേലോഡ് വലുപ്പം.
+
+## UDP NAT ഫീൽഡുകൾ [#udp-nat-fields]
+
+വിശദാംശങ്ങൾക്ക് [UDP NAT ഫീൽഡുകൾ](/configuration/shared/udp-nat/) കാണുക.

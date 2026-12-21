@@ -1,6 +1,5 @@
 import { decodeHTML } from "entities";
 import Slugger, { slug } from "github-slugger";
-import type { StructuredData } from "fumadocs-core/mdx-plugins";
 import { pageUrl } from "../lib/navigation";
 import { site } from "../lib/shared";
 
@@ -92,71 +91,32 @@ export function renderMarkdown(
   diagram: (chart: string) => string,
 ) {
   const slugger = new Slugger();
-  const structuredData: StructuredData = { headings: [], contents: [] };
   const diagrams: string[] = [];
-  let heading: string | undefined;
-  let table = 0;
-  let header = "";
-  const html = Bun.markdown
+  return Bun.markdown
     .html(components(markdown, diagrams), {
       tagFilter: true,
       autolinks: true,
     })
     .replace(
-      /<(h[1-6]|p|li|tr)>([\s\S]*?)<\/\1>/g,
-      (tag, name: string, inner: string) => {
-        if (name.startsWith("h")) {
-          const explicit = /\s*\[#([^\]]+)\]\s*$/.exec(inner);
-          if (explicit) inner = inner.slice(0, explicit.index);
-          const content = text(inner);
-          heading = explicit ? decodeHTML(explicit[1]) : slugger.slug(content);
-          // Some translated links use the generated slug of the whole heading,
-          // including its [#id] marker. Resolve those to the explicit anchor.
-          if (explicit)
-            aliases.set(
-              url + "#" + slug(content + " [#" + heading + "]"),
-              heading,
-            );
-          structuredData.headings.push({ id: heading, content });
-          return (
-            "<" +
-            name +
-            ' id="' +
-            Bun.escapeHTML(heading) +
-            '">' +
-            inner +
-            "</" +
-            name +
-            ">"
+      /<(h[1-6])>([\s\S]*?)<\/\1>/g,
+      (_, name: string, inner: string) => {
+        const explicit = /\s*\[#([^\]]+)\]\s*$/.exec(inner);
+        if (explicit) inner = inner.slice(0, explicit.index);
+        const content = text(inner);
+        const heading = explicit
+          ? decodeHTML(explicit[1])
+          : slugger.slug(content);
+        // Some translated links use the generated slug of the whole heading,
+        // including its [#id] marker. Resolve those to the explicit anchor.
+        if (explicit)
+          aliases.set(
+            url + "#" + slug(content + " [#" + heading + "]"),
+            heading,
           );
-        }
-        if (name === "tr") {
-          const cells = [...inner.matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/g)].map(
-            ([, cell]) => text(cell),
-          );
-          if (inner.startsWith("<th")) {
-            table++;
-            header =
-              "| " +
-              cells.join(" | ") +
-              " |\n|" +
-              " --- |".repeat(cells.length);
-          } else {
-            structuredData.contents.push({
-              heading,
-              table: "table-" + table,
-              content: header + "\n| " + cells.join(" | ") + " |",
-            });
-          }
-        } else {
-          const content = text(inner);
-          if (content) structuredData.contents.push({ heading, content });
-        }
-        return tag;
+        return `<${name} id="${Bun.escapeHTML(heading)}">${inner}</${name}>`;
       },
     )
     .replace(/<div data-diagram="(\d+)"><\/div>/g, (_, i) =>
       diagram(diagrams[Number(i) - 1]),
     );
-  return { html, structuredData };
 }

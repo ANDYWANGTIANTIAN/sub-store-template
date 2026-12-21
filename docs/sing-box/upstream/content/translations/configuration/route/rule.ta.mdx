@@ -4,6 +4,7 @@ title: ரூட்டிங் விதி
 
 <Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: ரூட்டிங் விதி
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Linux, Windows மற்றும் macOS இல் மட்டுமே ஆ�
 
 இயல்புநிலை இடைமுக முகவரியைப் பொருத்து.
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+இயல்புநிலை நுழைவாயிலின் MAC முகவரியைப் பொருத்து.
+
 #### wifi_ssid
 
 WiFi SSID ஐப் பொருத்து.
@@ -512,7 +522,9 @@ WiFi BSSID ஐப் பொருத்து.
 | `masque-client` | சர்வர் அறிவிக்கும் வழித்தடங்களைப் பொருத்து |
 | `masque-server` | கிளையன்ட்களுக்கு ஒதுக்கப்பட்ட முகவரிகளையும் கிளையன்ட்கள் அறிவிக்கும் வழித்தடங்களையும் பொருத்து |
 | `ikev2-client` | பேச்சுவார்த்தை செய்யப்பட்ட வழித்தடங்கள் மற்றும் பிளவு DNS டொமைன்களைப் பொருத்து                      |
+| `sstp-client`  | பேச்சுவார்த்தை செய்யப்பட்ட வழித்தடங்கள், peer மற்றும் DNS முகவரிகள், மற்றும் search domain களைப் பொருத்து |
 | `ikev2-server` | கிளையன்ட்களுக்கு ஒதுக்கப்பட்ட முகவரிகளைப் பொருத்து                                              |
+| `sstp-server`  | கிளையன்ட்களுக்கு ஒதுக்கப்பட்ட முகவரிகளைப் பொருத்து |
 | `bridge`       | இயந்திரத்தின் உள்ளூர் முகவரிகளைத் தவிர அனைத்து முகவரிகளையும் பொருத்து, [முன்-பொருத்தம்](/configuration/shared/pre-match/) இல் மட்டும் |
 
 #### dns_server_address
@@ -530,6 +542,7 @@ WiFi BSSID ஐப் பொருத்து.
 | `openvpn`     | VPN சர்வர் அனுப்பிய DNS சர்வர்களைப் பொருத்து                 |
 | `openconnect` | VPN சர்வர் அனுப்பிய DNS சர்வர்களைப் பொருத்து                 |
 | `ikev2`       | VPN சர்வர் அனுப்பிய DNS சர்வர்களைப் பொருத்து                 |
+| `sstp`        | SSTP மூலம் பேச்சுவார்த்தை செய்யப்பட்ட DNS சர்வர்களைப் பொருத்து |
 
 #### dns_search_domain
 
@@ -546,6 +559,7 @@ WiFi BSSID ஐப் பொருத்து.
 | `openvpn`     | VPN சர்வர் அனுப்பிய தேடல் டொமைன்களைப் பொருத்து                   |
 | `openconnect` | VPN சர்வர் அனுப்பிய தேடல் டொமைன்களைப் பொருத்து                   |
 | `ikev2`       | VPN சர்வர் அனுப்பிய பிளவு DNS டொமைன்களைப் பொருத்து               |
+| `sstp`        | VPN சர்வர் விளம்பரப்படுத்திய search domain களைப் பொருத்து |
 
 #### source_mac_address
 

@@ -1,0 +1,129 @@
+---
+title: SSTP serveris
+---
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+`sstp-server` galinis taškas yra [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) serveris.
+
+## Struktūra [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Listen laukai
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT laukai
+}
+```
+
+## Listen laukai [#listen-fields]
+
+Išsamiau žr. [Listen laukai](/configuration/shared/listen/).
+
+`listen_port` yra SSTP TCP prievadas, pagal numatytuosius nustatymus – `443`.
+
+## Laukai [#fields]
+
+### tls
+
+**Privaloma**
+
+TLS konfigūracija, žr. [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS ir PEAP naudoja tą patį serverio sertifikatą kaip SSTP.
+
+### address
+
+**Privaloma**
+
+Tunelio adresai su prefiksų ilgiais. Serveris naudoja kiekvieną nurodytą adresą, o klientų adresus priskiria iš likusios prefikso dalies.
+
+### users
+
+Naudotojų vardai ir slaptažodžiai PPP autentifikavimui. Autentifikuoto naudotojo vardas pasiekiamas maršrutizavimo taisyklei [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+Naudotojui rezervuotų IP prefiksų, esančių [address](#address) ribose, sąrašas.
+
+### auth_methods
+
+[PPP autentifikavimo metodai](/configuration/endpoint/sstp-client/#auth_methods) pirmenybės tvarka.
+
+Norėdami reikalauti PPP autentifikavimo, sukonfigūruokite [users](#users) arba [eap_tls](#eap_tls).
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Patikimi CA sertifikatai EAP-TLS kliento autentifikavimui, PEM formatu arba keliai iki PEM failų.
+
+Privaloma, kai nustatytas `eap_tls`.
+
+### mppe
+
+Prašyti Microsoft Point-to-Point Encryption (MPPE) per PPP derybas.
+
+### advertise_routes
+
+IP prefiksų, skelbiamų klientams per DHCPv4 beklasius statinius maršrutus ir IPv6 maršrutizatoriaus skelbimus, sąrašas.
+
+### dns
+
+DNS serverių adresai, skelbiami klientams.
+
+### search_domains
+
+DNS paieškos domenai, skelbiami klientams.
+
+### wins
+
+Klientams skelbiami Windows Internet Name Service (WINS) serverių IPv4 adresai.
+
+### system
+
+Naudoti sistemos sąsają.
+
+Reikia privilegijų.
+
+### name
+
+Pasirinktinis sistemos sąsajos pavadinimas.
+
+### mtu
+
+Didžiausias PPP naudingosios apkrovos dydis baitais.
+
+## UDP NAT laukai [#udp-nat-fields]
+
+Išsamiau žr. [UDP NAT laukai](/configuration/shared/udp-nat/).

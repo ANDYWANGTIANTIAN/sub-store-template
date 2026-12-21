@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+### Δομή [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Πεδία [#fields]
+
+#### endpoint
+
+**Υποχρεωτικό**
+
+Το tag του [Endpoint προγράμματος-πελάτη SSTP](/configuration/endpoint/sstp-client/).
+
+Τα ερωτήματα DNS αποστέλλονται μέσω του endpoint στους διακομιστές DNS που ανακοινώνει ο διακομιστής SSTP.
+
+#### accept_default_resolvers
+
+Χρήση των διακομιστών DNS του VPN για ερωτήματα εκτός των ανακοινωμένων τομέων αναζήτησης.
+
+#### accept_search_domain
+
+Δοκιμή κάθε ανακοινωμένου τομέα αναζήτησης με τη σειρά κατά την επίλυση ονόματος μίας ετικέτας.
+
+### Παράδειγμα [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

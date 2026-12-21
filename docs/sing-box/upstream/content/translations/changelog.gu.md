@@ -2,6 +2,108 @@
 title: ફેરફારોની સૂચિ
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 અને HTTP/3 ક્લાયન્ટ્સ માટે [કનેક્શન રોટેશન](/configuration/shared/http-client/#connection_rotation_interval) ઉમેરવામાં આવ્યું **1**
+* NaiveProxy આઉટબાઉન્ડ માટે HTTP/2 અને QUIC રિસીવ વિન્ડો સેટિંગ્સ એકીકૃત કરવામાં આવી **2**
+* WireGuard અને Tailscale પ્રોટોકોલ સ્નિફિંગ ઉમેરવામાં આવ્યું
+* `resolve` નિયમ ઍક્શનમાં `route_only` ઉમેરવામાં આવ્યું **3**
+* ફિક્સ અને સુધારાઓ
+
+**1**:
+
+[NaiveProxy આઉટબાઉન્ડ](/configuration/outbound/naive/#connection_rotation_interval) માટે,
+`connection_rotation_interval`નું ડિફૉલ્ટ મૂલ્ય Android પર `10m` અને અન્ય પ્લેટફોર્મ પર `30m` છે.
+
+**2**:
+
+HTTP/2 માટે, `stream_receive_window` હવે દરેક સ્ટ્રીમ પર અલગથી લાગુ થાય છે.
+કનેક્શન વિન્ડો માટે `connection_receive_window` વાપરો.
+
+`quic_session_receive_window` નાપસંદ છે અને sing-box 1.17.0માં દૂર કરવામાં આવશે.
+[સ્થાનાંતરણ](/migration/#migrate-naive-receive-windows) જુઓ.
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) sing-boxને IP ઍડ્રેસ દ્વારા રૂટ કરવા દે છે
+અને સાથે જ તેને સપોર્ટ કરતી પ્રોક્સીઓને ગંતવ્ય ડોમેન ફૉરવર્ડ કરે છે.
+
+#### 1.15.0-beta.3
+
+* ફિક્સ અને સુધારાઓ
+
+#### 1.15.0-beta.2
+
+* અમારો નવો નેટિવ Windows ક્લાયન્ટ રજૂ કરવામાં આવ્યો **1**
+* SSTP ક્લાયન્ટ અને સર્વર સપોર્ટ ઉમેરવામાં આવ્યો **2**
+* VPN સર્વર્સ માટે પ્રતિ-વપરાશકર્તા ઍડ્રેસ પૂલ ઉમેરવામાં આવ્યા **3**
+* `gateway_mac_address` નિયમ આઇટમ ઉમેરવામાં આવી **4**
+* `disorder` TLS ફ્રેગમેન્ટેશન પદ્ધતિ ઉમેરવામાં આવી **5**
+* બાઇન્ડ ઍડ્રેસમાં CIDR પ્રિફિક્સનો સપોર્ટ **6**
+* ફિક્સ અને સુધારાઓ
+
+**1**:
+
+અમારો નવો નેટિવ [Windows ક્લાયન્ટ](/clients/desktop/) તેની પોતાની
+[રિપોઝિટરી](https://github.com/SagerNet/sing-box-for-windows)માં વિકસાવવામાં આવે છે અને
+sing-box સાથે [GitHub Releases](https://github.com/SagerNet/sing-box/releases) પર વિતરિત કરવામાં આવે છે.
+
+**2**:
+
+[SSTP ક્લાયન્ટ](/configuration/endpoint/sstp-client/),
+[SSTP સર્વર](/configuration/endpoint/sstp-server/) અને
+[SSTP DNS સર્વર](/configuration/dns/server/sstp/) જુઓ.
+
+**3**:
+
+`users.address` વ્યક્તિગત વપરાશકર્તાઓ માટે સર્વરના ઍડ્રેસ પૂલમાં IP પ્રિફિક્સ અનામત રાખે છે.
+
+[OpenVPN સર્વર](/configuration/endpoint/openvpn-server/#usersaddress),
+[IKEv2 સર્વર](/configuration/endpoint/ikev2-server/#usersaddress),
+[MASQUE સર્વર](/configuration/endpoint/masque-server/#usersaddress) અને
+[SSTP સર્વર](/configuration/endpoint/sstp-server/#usersaddress) જુઓ.
+
+**4**:
+
+[રૂટ નિયમ](/configuration/route/rule/#gateway_mac_address) અને
+[DNS નિયમ](/configuration/dns/rule/#gateway_mac_address) જુઓ.
+
+**5**:
+
+`disorder` TLS હેન્ડશેકને અનેક TCP સેગમેન્ટ્સમાં વિભાજિત કરે છે
+અને તેમને ક્રમ બહાર મોકલે છે.
+
+[`fragment`](/configuration/shared/tls/#fragment) અને
+[`tls_fragment`](/configuration/route/rule_action/#tls_fragment) હવે
+`segment`, `disorder` અથવા `record` સ્વીકારે છે.
+
+`fragment` અને `tls_fragment` માટેના બુલિયન મૂલ્યો, તેમજ `record_fragment` અને
+`tls_record_fragment`, નાપસંદ છે અને sing-box 1.17.0માં દૂર કરવામાં આવશે.
+[સ્થાનાંતરણ](/migration/#migrate-tls-fragmentation-options) જુઓ.
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) અને
+[`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address)
+હવે મેળ ખાતું સ્થાનિક ઍડ્રેસ પસંદ કરવા માટે CIDR પ્રિફિક્સ સ્વીકારે છે.
+
+#### 1.14.10
+
+* CCM અને OCM સેવાઓ દૂર કરવામાં આવી **1**
+* ડેસ્કટોપ ક્લાયન્ટ્સના 32-બિટ બિલ્ડ બંધ કરવામાં આવ્યા **2**
+* ફિક્સ અને સુધારાઓ
+
+**1**:
+
+આ ઉપયોગનું કોઈ મૂલ્ય નથી; તેના બદલે ADE વાપરો. બંને સેવાઓ લાંબા સમયથી યોગ્ય રીતે કાર્ય કરી શકી નથી અને તેમાં જોખમો રહેલા છે.
+
+[નાપસંદ સુવિધાઓની સૂચિ](/deprecated/#ccm-અને-ocm-સેવાઓ) જુઓ.
+
+**2**:
+
+Windows x86 અને Linux armv7l માટેના ડેસ્કટોપ ક્લાયન્ટ બિલ્ડ હવે પૂરા પાડવામાં આવતા નથી,
+કારણ કે Electronએ બંને પ્લેટફોર્મ માટેનો સપોર્ટ બંધ કરી દીધો છે.
+
 #### 1.15.0-beta.1
 
 * IKEv2 ક્લાયન્ટ અને સર્વર સપોર્ટ ઉમેરવામાં આવ્યો **1**
@@ -1421,9 +1523,9 @@ macOS 10.13 High Sierraને સપોર્ટ કરે છે.
 
 [OCM](/configuration/service/ocm) જુઓ.
 
-#### 1.12.24
+#### 1.12.25
 
-* ફિક્સ અને સુધારાઓ
+* બૅકપોર્ટ ફિક્સ
 
 #### 1.14.0-alpha.2
 
@@ -1482,7 +1584,7 @@ MAC ઍડ્રેસ દ્વારા TUN રૂટિંગમાંથી 
 
 * ફિક્સ અને સુધારાઓ
 
-#### 1.12.14
+#### 1.12.24
 
 * બૅકપોર્ટ ફિક્સ
 

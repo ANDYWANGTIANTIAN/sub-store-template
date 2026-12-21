@@ -17,6 +17,7 @@ Objektina:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2-kentät
@@ -61,6 +62,7 @@ Kentät, joita ei tueta:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2-kentät
 * QUIC-kentät
 * `tls.engine`
@@ -69,7 +71,7 @@ Kentät, joita ei tueta:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Arvolla `3` [HTTP2-kentät](#http2-fields) korvataan [QUIC-kentillä](#quic-fiel
 #### disable_version_fallback
 
 Poista automaattinen paluu alempaan HTTP-versioon käytöstä.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Tämän aikavälin jälkeen seuraava HTTP/2- tai HTTP/3-pyyntö käyttää uutta yhteyttä.
+
+Poissa käytöstä oletuksena.
 
 #### headers
 

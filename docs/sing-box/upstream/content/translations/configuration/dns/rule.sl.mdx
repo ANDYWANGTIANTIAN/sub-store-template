@@ -4,6 +4,7 @@ title: Pravilo DNS
 
 <Callout type="info" title="Spremembe v različici sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Pravilo DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Podprto samo v sistemih Linux, Windows in macOS.
 
 Ujemanje z naslovom privzetega vmesnika.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Ujema naslov MAC privzetega prehoda.
+
 #### source_mac_address
 
 <Callout type="info" title="Od različice sing-box 1.14.0" />
@@ -588,6 +598,7 @@ Ujemanje s prednostnimi domenami navedenih strežnikov DNS.
 | `openvpn`     | Ujema split DNS in iskalne domene, ki jih potisne strežnik VPN               |
 | `openconnect` | Ujema split DNS in iskalne domene, ki jih potisne strežnik VPN               |
 | `ikev2`       | Ujema domene split DNS, ki jih potisne strežnik VPN                          |
+| `sstp`        | Ujema iskalne domene, ki jih oglašuje strežnik VPN                           |
 | `resolved`    | Ujema split DNS in iskalne domene iz povezav systemd-resolved                |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Ujemanje z naslovi strežnikov navedenih strežnikov DNS.
 | `openvpn`     | Ujema strežnike DNS, ki jih potisne strežnik VPN |
 | `openconnect` | Ujema strežnike DNS, ki jih potisne strežnik VPN |
 | `ikev2`       | Ujema strežnike DNS, ki jih potisne strežnik VPN |
+| `sstp`        | Ujema strežnike DNS, dogovorjene prek SSTP |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Ujemanje z iskalnimi domenami navedenih strežnikov DNS.
 | `openvpn`     | Ujema iskalne domene, ki jih potisne strežnik VPN |
 | `openconnect` | Ujema iskalne domene, ki jih potisne strežnik VPN |
 | `ikev2`       | Ujema domene split DNS, ki jih potisne strežnik VPN |
+| `sstp`        | Ujema iskalne domene, ki jih oglašuje strežnik VPN |
 
 #### wifi_ssid
 

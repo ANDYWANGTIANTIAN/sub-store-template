@@ -1,0 +1,140 @@
+---
+title: Ứng dụng khách SSTP
+---
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Điểm cuối `sstp-client` là ứng dụng khách [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Cấu trúc [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // Trường UDP NAT
+  ... // Trường Dial
+}
+```
+
+## Các trường [#fields]
+
+### server
+
+**Bắt buộc**
+
+Địa chỉ máy chủ SSTP.
+
+### server_port
+
+Cổng máy chủ SSTP.
+
+### host
+
+Header HTTP `Host`.
+
+### tls
+
+**Bắt buộc**
+
+Cấu hình TLS, xem [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Thông tin xác thực cho xác thực PPP dựa trên mật khẩu. Tên người dùng có thể bao gồm tên miền Windows.
+
+### identity
+
+Định danh EAP bên ngoài.
+
+### auth_methods
+
+Các phương thức xác thực PPP theo thứ tự ưu tiên.
+
+| Giá trị | Phương thức |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 với EAP-MSCHAPv2 hoặc EAP-TLS |
+
+### eap_tls
+
+Cấu hình TLS cho EAP-TLS và PEAP.
+
+#### server_name, insecure
+
+Tên máy chủ và cài đặt xác minh chứng chỉ cho kết nối TLS bên trong, xem [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Các chứng chỉ CA đáng tin cậy ở định dạng PEM hoặc đường dẫn đến các tệp PEM.
+
+#### client_certificate, client_certificate_path
+
+Chuỗi chứng chỉ ứng dụng khách ở định dạng PEM hoặc đường dẫn đến chuỗi chứng chỉ. Bắt buộc cho EAP-TLS.
+
+#### client_key, client_key_path
+
+Khóa riêng tư ứng dụng khách ở định dạng PEM hoặc đường dẫn đến khóa. Bắt buộc cho EAP-TLS.
+
+### mppe
+
+Yêu cầu Microsoft Point-to-Point Encryption (MPPE) trong quá trình thương lượng PPP.
+
+### system
+
+Sử dụng giao diện hệ thống.
+
+Yêu cầu quyền nâng cao.
+
+### name
+
+Tên giao diện tùy chỉnh cho giao diện hệ thống.
+
+### mtu
+
+Kích thước payload PPP tối đa tính bằng byte.
+
+### on_demand
+
+Cho phép ngắt kết nối điểm cuối khi cần thiết.
+
+## Trường UDP NAT [#udp-nat-fields]
+
+Xem [Trường UDP NAT](/configuration/shared/udp-nat/) để biết chi tiết.
+
+## Trường Dial [#dial-fields]
+
+Xem [Trường Dial](/configuration/shared/dial/) để biết chi tiết.

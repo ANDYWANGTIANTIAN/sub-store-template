@@ -2,6 +2,12 @@
 title: Protokol Algılama
 ---
 
+<Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
+
+- ➕ [WireGuard ve Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0 sürümündeki değişiklikler">
 
 ➕ QUIC için QUIC istemci türü algılama desteği  
@@ -17,18 +23,20 @@ title: Protokol Algılama
 
 #### Desteklenen Protokoller [#supported-protocols]
 
-| Ağ      |   Protokol   | Alan Adı    |      İstemci       |
-|:-------:|:------------:|:-----------:|:------------------:|
-|   TCP   |    `http`    |    Host     |         /          |
-|   TCP   |    `tls`     | Sunucu Adı  |         /          |
-|   UDP   |    `quic`    | Sunucu Adı  | QUIC İstemci Türü  |
-|   UDP   |    `stun`    |      /      |         /          |
-| TCP/UDP |    `dns`     |      /      |         /          |
-| TCP/UDP | `bittorrent` |      /      |         /          |
-|   UDP   |    `dtls`    |      /      |         /          |
-|   TCP   |    `ssh`     |      /      |  SSH İstemci Adı   |
-|   TCP   |    `rdp`     |      /      |         /          |
-|   UDP   |    `ntp`     |      /      |         /          |
+| Ağ      |     Protokol      | Alan Adı    |      İstemci       |
+|:-------:|:-----------------:|:-----------:|:------------------:|
+|   TCP   |      `http`       |    Host     |         /          |
+|   TCP   |       `tls`       | Sunucu Adı  |         /          |
+|   UDP   |      `quic`       | Sunucu Adı  | QUIC İstemci Türü  |
+|   UDP   |      `stun`       |      /      |    `tailscale`     |
+|   UDP   |    `wireguard`    |      /      |         /          |
+|   UDP   | `tailscale-disco` |      /      |    `tailscale`     |
+| TCP/UDP |       `dns`       |      /      |         /          |
+| TCP/UDP |   `bittorrent`    |      /      |         /          |
+|   UDP   |      `dtls`       |      /      |         /          |
+|   TCP   |       `ssh`       |      /      |  SSH İstemci Adı   |
+|   TCP   |       `rdp`       |      /      |         /          |
+|   UDP   |       `ntp`       |      /      |         /          |
 
 |      QUIC İstemcisi      |    Tür     |
 |:------------------------:|:----------:|

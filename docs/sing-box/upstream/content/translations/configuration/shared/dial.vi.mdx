@@ -2,6 +2,13 @@
 title: Trường Dial
 ---
 
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Thay đổi trong sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Giao diện mạng cần gắn kết.
 
 #### inet4_bind_address
 
-Địa chỉ IPv4 cần gắn kết.
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+Giờ đây, bạn có thể chỉ định tiền tố CIDR để chọn địa chỉ cục bộ khớp với tiền tố đó.
+
+</Callout>
+
+Địa chỉ hoặc tiền tố IPv4 cần gắn kết.
 
 #### inet6_bind_address
 
-Địa chỉ IPv6 cần gắn kết.
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+Giờ đây, bạn có thể chỉ định tiền tố CIDR để chọn địa chỉ cục bộ khớp với tiền tố đó.
+
+</Callout>
+
+Địa chỉ hoặc tiền tố IPv6 cần gắn kết.
 
 #### bind_address_no_port
 

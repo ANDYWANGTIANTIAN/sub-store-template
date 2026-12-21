@@ -2,6 +2,88 @@
 title: Nhật ký thay đổi
 ---
 
+#### 1.15.0-beta.4
+
+* Thêm [xoay vòng kết nối](/configuration/shared/http-client/#connection_rotation_interval) cho ứng dụng khách HTTP/2 và HTTP/3 **1**
+* Hợp nhất cài đặt cửa sổ nhận HTTP/2 và QUIC cho đầu ra NaiveProxy **2**
+* Thêm khả năng nhận diện giao thức WireGuard và Tailscale
+* Thêm `route_only` vào hành động quy tắc `resolve` **3**
+* Sửa lỗi và cải tiến
+
+**1**:
+
+Với [đầu ra NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval), `connection_rotation_interval` mặc định là `10m` trên Android và `30m` trên các nền tảng khác.
+
+**2**:
+
+Với HTTP/2, `stream_receive_window` giờ áp dụng riêng cho từng luồng. Dùng `connection_receive_window` cho cửa sổ của kết nối.
+
+`quic_session_receive_window` đã được đánh dấu là lỗi thời và sẽ bị xóa trong sing-box 1.17.0. Xem [Di chuyển](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) cho phép sing-box định tuyến theo địa chỉ IP trong khi vẫn chuyển tiếp tên miền đích tới các proxy hỗ trợ tính năng này.
+
+#### 1.15.0-beta.3
+
+* Sửa lỗi và cải tiến
+
+#### 1.15.0-beta.2
+
+* Giới thiệu ứng dụng khách Windows gốc mới **1**
+* Thêm hỗ trợ ứng dụng khách và máy chủ SSTP **2**
+* Thêm nhóm địa chỉ riêng cho từng người dùng trên máy chủ VPN **3**
+* Thêm mục quy tắc `gateway_mac_address` **4**
+* Thêm phương thức phân mảnh TLS `disorder` **5**
+* Hỗ trợ tiền tố CIDR trong địa chỉ liên kết **6**
+* Sửa lỗi và cải tiến
+
+**1**:
+
+[Ứng dụng khách Windows](/clients/desktop/) gốc mới của chúng tôi được phát triển trong [kho mã](https://github.com/SagerNet/sing-box-for-windows) riêng và được phân phối cùng sing-box trên [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Xem [Ứng dụng khách SSTP](/configuration/endpoint/sstp-client/), [Máy chủ SSTP](/configuration/endpoint/sstp-server/) và [Máy chủ DNS SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` dành riêng các tiền tố IP trong nhóm địa chỉ của máy chủ cho từng người dùng.
+
+Xem [Máy chủ OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Máy chủ IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Máy chủ MASQUE](/configuration/endpoint/masque-server/#usersaddress) và [Máy chủ SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Xem [Quy tắc định tuyến](/configuration/route/rule/#gateway_mac_address) và [Quy tắc DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` phân mảnh quá trình bắt tay TLS thành nhiều phân đoạn TCP được gửi không theo thứ tự.
+
+[`fragment`](/configuration/shared/tls/#fragment) và [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) hiện chấp nhận `segment`, `disorder` hoặc `record`.
+
+Các giá trị boolean cho `fragment` và `tls_fragment`, cũng như `record_fragment` và `tls_record_fragment`, đã được đánh dấu là lỗi thời và sẽ bị xóa trong sing-box 1.17.0. Xem [Di chuyển](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) và [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) hiện chấp nhận tiền tố CIDR để chọn địa chỉ cục bộ phù hợp.
+
+#### 1.14.10
+
+* Xóa các dịch vụ CCM và OCM **1**
+* Ngừng cung cấp bản dựng 32-bit của ứng dụng khách cho máy tính **2**
+* Sửa lỗi và cải tiến
+
+**1**:
+
+Cách sử dụng này không có giá trị; hãy dùng ADE thay thế. Cả hai dịch vụ từ lâu đã không thể hoạt động bình thường và tiềm ẩn rủi ro.
+
+Xem [Danh sách tính năng ngừng hỗ trợ](/deprecated/#dịch-vụ-ccm-và-ocm).
+
+**2**:
+
+Các bản dựng ứng dụng khách cho máy tính dành cho Windows x86 và Linux armv7l không còn được cung cấp vì Electron đã ngừng hỗ trợ cả hai nền tảng này.
+
 #### 1.15.0-beta.1
 
 * Thêm hỗ trợ ứng dụng khách và máy chủ IKEv2 **1**
@@ -1055,9 +1137,9 @@ Các tệp nhị phân cho macOS cũ (có hậu tố `-legacy-macos-10.13`) hi�
 
 Xem [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Sửa lỗi và cải tiến
+* Áp dụng các bản sửa lỗi từ phiên bản mới hơn
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Xem [TUN](/configuration/inbound/tun/#include_mac_address).
 
 * Sửa lỗi và cải tiến
 
-#### 1.12.14
+#### 1.12.24
 
 * Áp dụng các bản sửa lỗi từ phiên bản mới hơn
 

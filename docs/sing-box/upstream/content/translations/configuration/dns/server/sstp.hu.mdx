@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+### Szerkezet [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Mezők [#fields]
+
+#### endpoint
+
+**Kötelező**
+
+Az [SSTP-kliens endpoint](/configuration/endpoint/sstp-client/) címkéje.
+
+A DNS-lekérdezések az endpointon keresztül az SSTP-kiszolgáló által hirdetett DNS-kiszolgálókhoz kerülnek.
+
+#### accept_default_resolvers
+
+A VPN DNS-kiszolgálóinak használata a hirdetett keresési tartományokon kívüli lekérdezésekhez.
+
+#### accept_search_domain
+
+Egycímkés név feloldásakor sorra kipróbálja az összes hirdetett keresési tartományt.
+
+### Példa [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

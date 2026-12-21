@@ -17,6 +17,7 @@ Când este un obiect:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // Câmpuri HTTP2
@@ -61,6 +62,7 @@ Câmpuri neacceptate:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * Câmpuri HTTP2
 * Câmpuri QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ Câmpuri neacceptate:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Când este `3`, [Câmpuri HTTP2](#http2-fields) sunt înlocuite de [Câmpuri QUI
 #### disable_version_fallback
 
 Dezactivează trecerea automată la o versiune HTTP inferioară.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+După acest interval, următoarea cerere HTTP/2 sau HTTP/3 folosește o conexiune nouă.
+
+Dezactivat implicit.
 
 #### headers
 

@@ -4,6 +4,7 @@ title: Règle de routage
 
 <Callout type="info" title="Modifications dans sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Règle de routage
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Pris en charge uniquement sous Linux, Windows et macOS.
 
 Correspond à l’adresse de l’interface par défaut.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Depuis sing-box 1.15.0" />
+
+Correspond à l’adresse MAC de la passerelle par défaut.
+
 #### wifi_ssid
 
 Correspond au SSID Wi-Fi.
@@ -513,7 +523,9 @@ Correspond aux routes préférées des sortants indiqués.
 | `masque-client` | Routes annoncées par le serveur |
 | `masque-server` | Adresses attribuées aux clients et routes annoncées par les clients |
 | `ikev2-client` | Routes négociées et domaines DNS fractionné |
+| `sstp-client`  | Correspond aux routes négociées, aux adresses du pair et des serveurs DNS et aux domaines de recherche |
 | `ikev2-server` | Adresses attribuées aux clients |
+| `sstp-server`  | Adresses attribuées aux clients |
 | `bridge`    | Toutes les adresses sauf les adresses locales de la machine, uniquement lors de la [pré-correspondance](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Correspond aux adresses des serveurs DNS indiqués.
 | `openvpn`     | Serveurs DNS envoyés par le serveur VPN       |
 | `openconnect` | Serveurs DNS envoyés par le serveur VPN       |
 | `ikev2`       | Serveurs DNS envoyés par le serveur VPN       |
+| `sstp`        | Correspond aux serveurs DNS négociés via SSTP |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Correspond aux domaines de recherche des serveurs DNS indiqués.
 | `openvpn`     | Domaines de recherche envoyés par le serveur VPN |
 | `openconnect` | Domaines de recherche envoyés par le serveur VPN |
 | `ikev2`       | Domaines DNS fractionné envoyés par le serveur VPN |
+| `sstp`        | Correspond aux domaines de recherche annoncés par le serveur VPN |
 
 #### source_mac_address
 

@@ -4,6 +4,7 @@ title: Pravidlo směrování
 
 <Callout type="info" title="Změny v sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Pravidlo směrování
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Podporováno pouze v Linuxu, Windows a macOS.
 
 Porovnává adresu výchozího rozhraní.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Porovnává MAC adresu výchozí brány.
+
 #### wifi_ssid
 
 Porovnává SSID sítě Wi-Fi.
@@ -513,7 +523,9 @@ Porovnává preferované trasy zadaných odchozích spojení.
 | `masque-client` | Porovnává trasy ohlášené serverem |
 | `masque-server` | Porovnává adresy přidělené klientům a trasy ohlášené klienty |
 | `ikev2-client` | Porovnává vyjednané trasy a domény split DNS |
+| `sstp-client`  | Porovná dohodnuté trasy, adresy protistrany a DNS serverů a vyhledávací domény |
 | `ikev2-server` | Porovnává adresy přidělené klientům |
+| `sstp-server`  | Porovnává adresy přidělené klientům |
 | `bridge` | Porovnává všechny adresy kromě místních adres zařízení, pouze v [předběžné shodě](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Porovnává adresy serverů zadaných DNS serverů.
 | `openvpn` | Porovnává DNS servery předané VPN serverem |
 | `openconnect` | Porovnává DNS servery předané VPN serverem |
 | `ikev2` | Porovnává DNS servery předané VPN serverem |
+| `sstp`  | Porovná DNS servery dohodnuté přes SSTP |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Porovnává vyhledávací domény zadaných DNS serverů.
 | `openvpn` | Porovnává vyhledávací domény předané VPN serverem |
 | `openconnect` | Porovnává vyhledávací domény předané VPN serverem |
 | `ikev2` | Porovnává domény split DNS předané VPN serverem |
+| `sstp`  | Porovná vyhledávací domény oznamované VPN serverem |
 
 #### source_mac_address
 

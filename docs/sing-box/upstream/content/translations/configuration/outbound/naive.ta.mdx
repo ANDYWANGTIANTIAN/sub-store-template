@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### கட்டமைப்பு [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // டயல் புலங்கள்
+
+  // வழக்கொழிந்தது
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP கோரிக்கைகளில் அனுப்ப வேண்ட�
 
 #### stream_receive_window
 
-பாய்வுக் கட்டுப்பாட்டுச் சாளரம் (flow control window).
+ஒவ்வொரு ஸ்ட்ரீமுக்குமான தொடக்கப் பெறுதல் சாளரம்.
 
-`quic` இயக்கப்பட்டிருக்கும்போது, இது தொடக்க QUIC ஸ்ட்ரீம் பெறுதல் சாளரத்தை அமைக்கும், மேலும் இயல்புநிலையாக `6 MB` பயன்படுத்தப்படும்.
+#### connection_receive_window
 
-இல்லையெனில், இது HTTP/2 அமர்வு பெறுதல் சாளரத்தை அமைக்கும்; ஸ்ட்ரீம் பெறுதல் சாளரம் அதன் பாதியாக அமைக்கப்படும், மேலும் iOS இல் இயல்புநிலையாக `4 MB` மற்றும் பிற இயங்குதளங்களில் `128 MB` பயன்படுத்தப்படும்.
+ஓர் இணைப்பிலுள்ள அனைத்து ஸ்ட்ரீம்களும் பகிர்ந்துகொள்ளும் தொடக்கப் பெறுதல் சாளரம்.
+
+sing-box 1.15.0 க்கு மேம்படுத்தும்போது [இடம்பெயர்வு](/migration/#migrate-naive-receive-windows) ஐப் பார்க்கவும்.
+
+#### connection_rotation_interval
+
+இந்த இடைவெளிக்குப் பிறகு, புதிய கோரிக்கைகள் புதிய HTTP/2 அல்லது QUIC இணைப்பைப் பயன்படுத்தும்.
+
+இயல்புநிலையாக Android இல் `10m`, பிற இயங்குதளங்களில் `30m`.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC நெரிசல் கட்டுப்பாட்டு வழிம�
 
 இயல்புநிலையாக `cubic` பயன்படுத்தப்படும் (NaiveProxy அடிப்படையாகக் கொண்ட Chromium இன் இயல்புநிலை).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-`quic` இயக்கப்பட்டிருக்கும்போது மட்டுமே பயன்படுத்தப்படும்.
-
-</Callout>
-
-தொடக்க QUIC அமர்வு பெறுதல் சாளரம்.
-
-இயல்புநிலையாக `15 MB` பயன்படுத்தப்படும்.
-
 #### tls
 
 **அவசியம்**
@@ -136,3 +145,13 @@ TLS உள்ளமைவு; [TLS](/configuration/shared/tls/#outbound) ஐப�
 ### டயல் புலங்கள் [#dial-fields]
 
 விவரங்களுக்கு [டயல் புலங்கள்](/configuration/shared/dial/) ஐப் பார்க்கவும்.
+
+### வழக்கொழிந்த புலங்கள் [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0 இல் வழக்கொழிந்தது">
+
+sing-box 1.17.0 இல் அகற்றப்படும் வரை இந்தப் புலம் ஆதரிக்கப்படும். இதற்குப் பதிலாக [`connection_receive_window`](#connection_receive_window) ஐப் பயன்படுத்தவும்.
+
+</Callout>

@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+### Структура [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Поля [#fields]
+
+#### endpoint
+
+**Обов’язково**
+
+Тег [кінцевої точки клієнта SSTP](/configuration/endpoint/sstp-client/).
+
+DNS-запити надсилаються через кінцеву точку до DNS-серверів, оголошених сервером SSTP.
+
+#### accept_default_resolvers
+
+Використовувати DNS-сервери VPN для запитів поза оголошеними доменами пошуку.
+
+#### accept_search_domain
+
+Під час розвʼязання імені з однієї мітки по черзі пробувати кожен оголошений домен пошуку.
+
+### Приклад [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

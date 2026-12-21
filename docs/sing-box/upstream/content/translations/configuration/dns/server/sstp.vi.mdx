@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+### Cấu trúc
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Các trường
+
+#### endpoint
+
+**Bắt buộc**
+
+Tag của [Điểm cuối máy khách SSTP](/configuration/endpoint/sstp-client/).
+
+Truy vấn DNS được gửi qua điểm cuối đến các máy chủ DNS do máy chủ SSTP quảng bá.
+
+#### accept_default_resolvers
+
+Sử dụng các máy chủ DNS của VPN cho các truy vấn nằm ngoài các tên miền tìm kiếm được quảng bá.
+
+#### accept_search_domain
+
+Thử lần lượt từng tên miền tìm kiếm được quảng bá khi phân giải tên một nhãn.
+
+### Ví dụ
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

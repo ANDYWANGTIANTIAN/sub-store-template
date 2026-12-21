@@ -22,6 +22,19 @@ gunakan rentetan tempoh (seperti `"300ms"`) sebagai ganti.
 
 Format lama akan dialih keluar dalam sing-box 1.17.0.
 
+#### Pilihan pemecahan TLS lama
+
+Nilai boolean untuk `fragment` dan `tls_fragment`, serta pilihan `record_fragment` dan `tls_record_fragment`,
+telah ditamatkan, lihat [Migrasi](/migration/#migrate-tls-fragmentation-options).
+
+Format lama akan dialih keluar dalam sing-box 1.17.0.
+
+#### Pilihan `quic_session_receive_window` Naive
+
+Pilihan `quic_session_receive_window` bagi [outbound Naive](/configuration/outbound/naive/#quic_session_receive_window)
+telah ditamatkan dan akan dialih keluar dalam sing-box 1.17.0.
+Gunakan `connection_receive_window` sebagai ganti. Lihat [Migrasi](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### Perkhidmatan CCM dan OCM

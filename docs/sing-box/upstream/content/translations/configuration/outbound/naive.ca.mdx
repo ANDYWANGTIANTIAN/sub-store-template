@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Canvis a sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Estructura [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Camps de connexió
+
+  // Obsolets
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Capçaleres addicionals que s’envien a les sol·licituds HTTP.
 
 #### stream_receive_window
 
-La finestra de control de flux.
+Finestra de recepció inicial de cada flux.
 
-Quan `quic` està activat, defineix la finestra de recepció inicial del flux QUIC; per defecte s’utilitza `6 MB`.
+#### connection_receive_window
 
-Altrament, defineix la finestra de recepció de la sessió HTTP/2, i la del flux es defineix a la meitat; per defecte s’utilitza `4 MB` a iOS i `128 MB` a les altres plataformes.
+Finestra de recepció inicial compartida per tots els fluxos d’una connexió.
+
+Consulta [Migració](/migration/#migrate-naive-receive-windows) en actualitzar a sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Després d’aquest interval, les peticions noves utilitzen una connexió HTTP/2 o QUIC nova.
+
+Per defecte és `10m` a l’Android i `30m` a les altres plataformes.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algorisme de control de congestió de QUIC.
 
 Per defecte s’utilitza `cubic` (el valor per defecte de Chromium, en què es basa NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Només s’utilitza quan `quic` està activat.
-
-</Callout>
-
-La finestra de recepció inicial de la sessió QUIC.
-
-Per defecte s’utilitza `15 MB`.
-
 #### tls
 
 **Obligatori**
@@ -136,3 +145,14 @@ Els certificats autosignats canvien significativament el comportament del tràns
 ### Camps de connexió [#dial-fields]
 
 Consulta [Camps de connexió](/configuration/shared/dial/) per a més detalls.
+
+### Camps obsolets [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Obsolet a sing-box 1.15.0">
+
+Aquest camp continua sent compatible fins que s’elimini a sing-box 1.17.0.
+Utilitza [`connection_receive_window`](#connection_receive_window) en el seu lloc.
+
+</Callout>

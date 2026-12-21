@@ -4,6 +4,7 @@ title: Regola di instradamento
 
 <Callout type="info" title="Modifiche in sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Regola di instradamento
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Supportato solo su Linux, Windows e macOS.
 
 Corrisponde all’indirizzo dell’interfaccia predefinita.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Da sing-box 1.15.0" />
+
+Corrisponde all’indirizzo MAC del gateway predefinito.
+
 #### wifi_ssid
 
 Corrisponde all’SSID Wi‑Fi.
@@ -513,7 +523,9 @@ Corrisponde alle rotte preferite degli outbound specificati.
 | `masque-client` | Corrisponde alle rotte annunciate dal server |
 | `masque-server` | Corrisponde agli indirizzi assegnati ai client e alle rotte annunciate dai client |
 | `ikev2-client` | Corrisponde alle rotte negoziate e ai domini split DNS                                                         |
+| `sstp-client`  | Corrisponde alle rotte negoziate, agli indirizzi del peer e dei server DNS e ai domini di ricerca |
 | `ikev2-server` | Corrisponde agli indirizzi assegnati ai client                                                                 |
+| `sstp-server`  | Corrisponde agli indirizzi assegnati ai client                                                                 |
 | `bridge`       | Corrisponde a tutti gli indirizzi tranne quelli locali della macchina, solo in [pre-match](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Corrisponde agli indirizzi server dei server DNS specificati.
 | `openvpn`     | Corrisponde ai server DNS inviati dal server VPN           |
 | `openconnect` | Corrisponde ai server DNS inviati dal server VPN           |
 | `ikev2`       | Corrisponde ai server DNS inviati dal server VPN           |
+| `sstp`        | Corrisponde ai server DNS negoziati tramite SSTP |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Corrisponde ai domini di ricerca dei server DNS specificati.
 | `openvpn`     | Corrisponde ai domini di ricerca inviati dal server VPN         |
 | `openconnect` | Corrisponde ai domini di ricerca inviati dal server VPN         |
 | `ikev2`       | Corrisponde ai domini split DNS inviati dal server VPN          |
+| `sstp`        | Corrisponde ai domini di ricerca annunciati dal server VPN |
 
 #### source_mac_address
 

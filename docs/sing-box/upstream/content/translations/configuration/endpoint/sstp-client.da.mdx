@@ -1,0 +1,140 @@
+---
+title: SSTP-klient
+---
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Slutpunktet `sstp-client` er en [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-klient.
+
+## Struktur [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT-felter
+  ... // Dial-felter
+}
+```
+
+## Felter [#fields]
+
+### server
+
+**Påkrævet**
+
+SSTP-serverens adresse.
+
+### server_port
+
+SSTP-serverens port.
+
+### host
+
+HTTP-headeren `Host`.
+
+### tls
+
+**Påkrævet**
+
+TLS-konfiguration, se [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Legitimationsoplysninger til adgangskodebaseret PPP-godkendelse. Brugernavnet kan indeholde et Windows-domæne.
+
+### identity
+
+Ydre EAP-identitet.
+
+### auth_methods
+
+PPP-godkendelsesmetoder i prioriteret rækkefølge.
+
+| Værdi | Metode |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 med EAP-MSCHAPv2 eller EAP-TLS |
+
+### eap_tls
+
+TLS-konfiguration for EAP-TLS og PEAP.
+
+#### server_name, insecure
+
+Servernavn og indstillinger for certifikatkontrol for den indre TLS-forbindelse, se [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Certifikater fra betroede nøglecentre i PEM-format eller stier til PEM-filerne.
+
+#### client_certificate, client_certificate_path
+
+Klientens certifikatkæde i PEM-format eller stien til kæden. Påkrævet for EAP-TLS.
+
+#### client_key, client_key_path
+
+Klientens private nøgle i PEM-format eller stien til nøglen. Påkrævet for EAP-TLS.
+
+### mppe
+
+Anmod om Microsoft Point-to-Point Encryption (MPPE) under PPP-forhandlingen.
+
+### system
+
+Brug systemgrænsefladen.
+
+Kræver udvidede rettigheder.
+
+### name
+
+Brugerdefineret navn på systemgrænsefladen.
+
+### mtu
+
+Maksimal størrelse af PPP-nyttelasten i byte.
+
+### on_demand
+
+Tillad, at slutpunktet afbrydes, når det er nødvendigt.
+
+## UDP NAT-felter [#udp-nat-fields]
+
+Se [UDP NAT-felter](/configuration/shared/udp-nat/) for flere oplysninger.
+
+## Dial-felter [#dial-fields]
+
+Se [Dial-felter](/configuration/shared/dial/) for flere oplysninger.

@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Des de sing-box 1.15.0" />
+
+### Estructura [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Camps [#fields]
+
+#### endpoint
+
+**Obligatori**
+
+L’etiqueta del [Punt final de client SSTP](/configuration/endpoint/sstp-client/).
+
+Les consultes DNS s’envien a través del punt final als servidors DNS anunciats pel servidor SSTP.
+
+#### accept_default_resolvers
+
+Utilitza els servidors DNS de la VPN per a consultes fora dels dominis de cerca anunciats.
+
+#### accept_search_domain
+
+En resoldre un nom d’una sola etiqueta, prova en ordre cada domini de cerca anunciat.
+
+### Exemple [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

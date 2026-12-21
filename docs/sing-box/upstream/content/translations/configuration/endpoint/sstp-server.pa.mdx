@@ -1,0 +1,129 @@
+---
+title: SSTP ਸਰਵਰ
+---
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+`sstp-server` ਐਂਡਪੁਆਇੰਟ ਇੱਕ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ਸਰਵਰ ਹੈ।
+
+## ਢਾਂਚਾ [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // ਲਿਸਨ ਫ਼ੀਲਡ
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT ਫ਼ੀਲਡ
+}
+```
+
+## ਲਿਸਨ ਫ਼ੀਲਡ [#listen-fields]
+
+ਵੇਰਵਿਆਂ ਲਈ [ਲਿਸਨ ਫ਼ੀਲਡ](/configuration/shared/listen/) ਦੇਖੋ।
+
+`listen_port` SSTP ਲਈ TCP ਪੋਰਟ ਹੈ। ਇਸ ਦਾ ਡਿਫਾਲਟ ਮੁੱਲ `443` ਹੈ।
+
+## ਫ਼ੀਲਡ [#fields]
+
+### tls
+
+**ਲੋੜੀਂਦਾ**
+
+TLS ਸੰਰਚਨਾ, [TLS](/configuration/shared/tls/#inbound) ਦੇਖੋ।
+
+EAP-TLS ਅਤੇ PEAP ਉਹੀ ਸਰਵਰ ਸਰਟੀਫਿਕੇਟ ਵਰਤਦੇ ਹਨ ਜੋ SSTP ਵਰਤਦਾ ਹੈ।
+
+### address
+
+**ਲੋੜੀਂਦਾ**
+
+ਪ੍ਰੀਫਿਕਸ ਦੀ ਲੰਬਾਈ ਸਮੇਤ ਟਨਲ ਦੇ ਪਤੇ। ਸਰਵਰ ਹਰੇਕ ਦਿੱਤਾ ਪਤਾ ਆਪ ਵਰਤਦਾ ਹੈ ਅਤੇ ਉਸ ਪ੍ਰੀਫਿਕਸ ਦੇ ਬਾਕੀ ਪਤਿਆਂ ਵਿੱਚੋਂ ਕਲਾਇੰਟਾਂ ਨੂੰ ਪਤੇ ਦਿੰਦਾ ਹੈ।
+
+### users
+
+PPP ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ ਵਰਤੋਂਕਾਰ ਨਾਂ ਅਤੇ ਪਾਸਵਰਡ। ਪ੍ਰਮਾਣਿਤ ਵਰਤੋਂਕਾਰ ਦਾ ਨਾਂ [auth_user](/configuration/route/rule/#auth_user) ਰੂਟਿੰਗ ਨਿਯਮ ਵਿੱਚ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+
+### users.address
+
+ਵਰਤੋਂਕਾਰ ਲਈ ਰਾਖਵੇਂ, [address](#address) ਦੇ ਅੰਦਰਲੇ IP ਪ੍ਰੀਫਿਕਸਾਂ ਦੀ ਸੂਚੀ।
+
+### auth_methods
+
+ਤਰਜੀਹ ਦੇ ਕ੍ਰਮ ਵਿੱਚ [PPP ਪ੍ਰਮਾਣੀਕਰਨ ਦੇ ਤਰੀਕੇ](/configuration/endpoint/sstp-client/#auth_methods)।
+
+PPP ਪ੍ਰਮਾਣੀਕਰਨ ਲਾਜ਼ਮੀ ਕਰਨ ਲਈ [users](#users) ਜਾਂ [eap_tls](#eap_tls) ਸੈੱਟ ਕਰੋ।
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS ਰਾਹੀਂ ਕਲਾਇੰਟ ਦੇ ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ PEM ਫਾਰਮੈਟ ਵਿੱਚ ਭਰੋਸੇਯੋਗ CA ਸਰਟੀਫਿਕੇਟ ਜਾਂ PEM ਫਾਈਲਾਂ ਦੇ ਪਾਥ।
+
+`eap_tls` ਸੈੱਟ ਹੋਣ ’ਤੇ ਲੋੜੀਂਦਾ ਹੈ।
+
+### mppe
+
+PPP ਗੱਲਬਾਤ ਦੌਰਾਨ Microsoft ਪੁਆਇੰਟ-ਟੂ-ਪੁਆਇੰਟ ਇਨਕ੍ਰਿਪਸ਼ਨ (MPPE) ਦੀ ਬੇਨਤੀ ਕਰੋ।
+
+### advertise_routes
+
+DHCPv4 ਕਲਾਸਲੈੱਸ ਸਥਿਰ ਰੂਟਾਂ ਅਤੇ IPv6 ਰਾਊਟਰ ਐਲਾਨਾਂ ਰਾਹੀਂ ਕਲਾਇੰਟਾਂ ਨੂੰ ਦੱਸੇ ਜਾਣ ਵਾਲੇ IP ਪ੍ਰੀਫਿਕਸਾਂ ਦੀ ਸੂਚੀ।
+
+### dns
+
+ਕਲਾਇੰਟਾਂ ਨੂੰ ਦੱਸੇ ਜਾਣ ਵਾਲੇ DNS ਸਰਵਰਾਂ ਦੇ ਪਤੇ।
+
+### search_domains
+
+ਕਲਾਇੰਟਾਂ ਨੂੰ ਦੱਸੇ ਜਾਣ ਵਾਲੇ DNS ਖੋਜ ਡੋਮੇਨ।
+
+### wins
+
+ਕਲਾਇੰਟਾਂ ਨੂੰ ਦੱਸੇ ਜਾਣ ਵਾਲੇ Windows Internet Name Service (WINS) ਸਰਵਰਾਂ ਦੇ IPv4 ਪਤੇ।
+
+### system
+
+ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਵਰਤੋ।
+
+ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੈ।
+
+### name
+
+ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਲਈ ਕਸਟਮ ਇੰਟਰਫ਼ੇਸ ਨਾਮ।
+
+### mtu
+
+ਬਾਈਟਾਂ ਵਿੱਚ PPP ਪੇਲੋਡ ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਆਕਾਰ।
+
+## UDP NAT ਫ਼ੀਲਡ [#udp-nat-fields]
+
+ਵੇਰਵਿਆਂ ਲਈ [UDP NAT ਫ਼ੀਲਡ](/configuration/shared/udp-nat/) ਦੇਖੋ।

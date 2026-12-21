@@ -17,6 +17,7 @@ title: לקוח HTTP
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // שדות HTTP2
@@ -61,6 +62,7 @@ title: לקוח HTTP
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * שדות HTTP2
 * שדות QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ title: לקוח HTTP
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ title: לקוח HTTP
 #### disable_version_fallback
 
 השבתת נסיגה אוטומטית לגרסת HTTP נמוכה יותר.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+לאחר מרווח זמן זה, בקשת ה-HTTP/2 או ה-HTTP/3 הבאה משתמשת בחיבור חדש.
+
+מושבת כברירת מחדל.
 
 #### headers
 

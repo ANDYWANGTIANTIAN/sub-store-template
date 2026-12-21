@@ -1,0 +1,129 @@
+---
+title: SSTP సర్వర్
+---
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+`sstp-server` ఎండ్‌పాయింట్ అనేది [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) సర్వర్.
+
+## నిర్మాణం [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // లిజెన్ ఫీల్డ్‌లు
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT ఫీల్డ్‌లు
+}
+```
+
+## లిజెన్ ఫీల్డ్‌లు [#listen-fields]
+
+వివరాల కోసం [లిజెన్ ఫీల్డ్‌లు](/configuration/shared/listen/) చూడండి.
+
+`listen_port` అనేది SSTP కోసం TCP పోర్ట్; డిఫాల్ట్‌గా `443`.
+
+## ఫీల్డ్‌లు [#fields]
+
+### tls
+
+**అవసరం**
+
+TLS కాన్ఫిగరేషన్, [TLS](/configuration/shared/tls/#inbound) చూడండి.
+
+EAP-TLS మరియు PEAP, SSTP ఉపయోగించే అదే సర్వర్ సర్టిఫికెట్‌ను ఉపయోగిస్తాయి.
+
+### address
+
+**అవసరం**
+
+ప్రిఫిక్స్ పొడవులతో టన్నెల్ అడ్రస్‌లు. సర్వర్ పేర్కొన్న ప్రతి అడ్రస్‌ను ఉపయోగిస్తుంది మరియు ప్రిఫిక్స్‌లోని మిగిలిన భాగం నుండి క్లయెంట్ అడ్రస్‌లను కేటాయిస్తుంది.
+
+### users
+
+PPP ప్రమాణీకరణ కోసం వినియోగదారు పేర్లు మరియు పాస్‌వర్డ్‌లు. ప్రమాణీకరించబడిన వినియోగదారు పేరు [auth_user](/configuration/route/rule/#auth_user) రూట్ రూల్‌కు అందుబాటులో ఉంటుంది.
+
+### users.address
+
+వినియోగదారు కోసం రిజర్వ్ చేసిన, [address](#address) పరిధిలోని IP ప్రిఫిక్స్‌ల జాబితా.
+
+### auth_methods
+
+ప్రాధాన్యత క్రమంలో [PPP ప్రమాణీకరణ పద్ధతులు](/configuration/endpoint/sstp-client/#auth_methods).
+
+PPP ప్రమాణీకరణను తప్పనిసరి చేయడానికి [users](#users) లేదా [eap_tls](#eap_tls) ను కాన్ఫిగర్ చేయండి.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS క్లయెంట్ ప్రమాణీకరణ కోసం విశ్వసనీయ CA సర్టిఫికెట్‌లు, PEM ఫార్మాట్‌లో లేదా PEM ఫైల్‌ల మార్గాలుగా.
+
+`eap_tls` సెట్ చేసినప్పుడు అవసరం.
+
+### mppe
+
+PPP నెగోషియేషన్ సమయంలో Microsoft Point-to-Point Encryption (MPPE) ను అభ్యర్థించండి.
+
+### advertise_routes
+
+DHCPv4 క్లాస్‌లెస్ స్టాటిక్ రూట్‌లు మరియు IPv6 Router Advertisements ద్వారా క్లయెంట్‌లకు ప్రకటించడానికి IP ప్రిఫిక్స్‌ల జాబితా.
+
+### dns
+
+క్లయెంట్‌లకు ప్రకటించడానికి DNS సర్వర్ అడ్రస్‌లు.
+
+### search_domains
+
+క్లయెంట్‌లకు ప్రకటించడానికి DNS search domain లు.
+
+### wins
+
+క్లయెంట్‌లకు ప్రకటించడానికి Windows Internet Name Service (WINS) సర్వర్‌ల IPv4 అడ్రస్‌లు.
+
+### system
+
+సిస్టమ్ ఇంటర్‌ఫేస్ ఉపయోగించండి.
+
+ప్రత్యేక అనుమతులు అవసరం.
+
+### name
+
+సిస్టమ్ ఇంటర్‌ఫేస్ కోసం కస్టమ్ ఇంటర్‌ఫేస్ పేరు.
+
+### mtu
+
+బైట్‌లలో గరిష్ఠ PPP పేలోడ్ పరిమాణం.
+
+## UDP NAT ఫీల్డ్‌లు [#udp-nat-fields]
+
+వివరాల కోసం [UDP NAT ఫీల్డ్‌లు](/configuration/shared/udp-nat/) చూడండి.

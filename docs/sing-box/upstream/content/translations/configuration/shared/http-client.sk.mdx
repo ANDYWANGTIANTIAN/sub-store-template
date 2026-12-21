@@ -17,6 +17,7 @@ V prípade objektu:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // Polia HTTP2
@@ -61,6 +62,7 @@ Nepodporované polia:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * Polia HTTP2
 * Polia QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ Nepodporované polia:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Pri `3` sú [polia HTTP2](#http2-fields) nahradené [poľami QUIC](#quic-fields)
 #### disable_version_fallback
 
 Vypne automatický návrat na nižšiu verziu HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Po uplynutí tohto intervalu použije ďalšia požiadavka HTTP/2 alebo HTTP/3 nové spojenie.
+
+Predvolene vypnuté.
 
 #### headers
 

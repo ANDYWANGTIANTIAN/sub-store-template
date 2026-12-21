@@ -2,6 +2,108 @@
 title: बदलांची यादी
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 आणि HTTP/3 क्लायंटसाठी [कनेक्शन रोटेशन](/configuration/shared/http-client/#connection_rotation_interval) जोडा **1**
+* NaiveProxy आउटबाउंडसाठी HTTP/2 आणि QUIC रिसीव्ह विंडो सेटिंग्ज एकत्रित करा **2**
+* WireGuard आणि Tailscale प्रोटोकॉल स्निफिंग जोडा
+* `resolve` नियम ॲक्शनमध्ये `route_only` जोडा **3**
+* दुरुस्त्या आणि सुधारणा
+
+**1**:
+
+[NaiveProxy आउटबाउंड](/configuration/outbound/naive/#connection_rotation_interval) साठी,
+`connection_rotation_interval` चे डीफॉल्ट मूल्य Android वर `10m` आणि इतर प्लॅटफॉर्मवर `30m` आहे.
+
+**2**:
+
+HTTP/2 साठी, `stream_receive_window` आता प्रत्येक स्ट्रीमला स्वतंत्रपणे लागू होते.
+कनेक्शन विंडोसाठी `connection_receive_window` वापरा.
+
+`quic_session_receive_window` कालबाह्य आहे आणि sing-box 1.17.0 मध्ये काढून टाकले जाईल.
+[स्थलांतर](/migration/#migrate-naive-receive-windows) पहा.
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) मुळे sing-box IP पत्त्यानुसार राउट करू शकते,
+आणि त्याच वेळी याला समर्थन देणाऱ्या प्रॉक्सींकडे गंतव्य डोमेन फॉरवर्ड करते.
+
+#### 1.15.0-beta.3
+
+* दुरुस्त्या आणि सुधारणा
+
+#### 1.15.0-beta.2
+
+* आमचा नवीन नेटिव्ह Windows क्लायंट सादर करत आहोत **1**
+* SSTP क्लायंट आणि सर्व्हर समर्थन जोडा **2**
+* VPN सर्व्हरसाठी प्रति-वापरकर्ता पत्ता पूल समर्थन जोडा **3**
+* `gateway_mac_address` नियम आयटम जोडा **4**
+* `disorder` TLS फ्रॅगमेंटेशन पद्धत जोडा **5**
+* बाइंड पत्त्यांमध्ये CIDR प्रीफिक्सना समर्थन द्या **6**
+* दुरुस्त्या आणि सुधारणा
+
+**1**:
+
+आमचा नवीन नेटिव्ह [Windows क्लायंट](/clients/desktop/) त्याच्या स्वतःच्या
+[रिपॉझिटरी](https://github.com/SagerNet/sing-box-for-windows) मध्ये विकसित केला जातो आणि sing-box सोबत
+[GitHub Releases](https://github.com/SagerNet/sing-box/releases) वरून वितरित केला जातो.
+
+**2**:
+
+[SSTP क्लायंट](/configuration/endpoint/sstp-client/),
+[SSTP सर्व्हर](/configuration/endpoint/sstp-server/) आणि
+[SSTP DNS सर्व्हर](/configuration/dns/server/sstp/) पहा.
+
+**3**:
+
+`users.address` सर्व्हरच्या पत्ता पूलमधील IP प्रीफिक्स वैयक्तिक वापरकर्त्यांसाठी राखीव ठेवतो.
+
+[OpenVPN सर्व्हर](/configuration/endpoint/openvpn-server/#usersaddress),
+[IKEv2 सर्व्हर](/configuration/endpoint/ikev2-server/#usersaddress),
+[MASQUE सर्व्हर](/configuration/endpoint/masque-server/#usersaddress) आणि
+[SSTP सर्व्हर](/configuration/endpoint/sstp-server/#usersaddress) पहा.
+
+**4**:
+
+[रूट नियम](/configuration/route/rule/#gateway_mac_address) आणि
+[DNS नियम](/configuration/dns/rule/#gateway_mac_address) पहा.
+
+**5**:
+
+`disorder` TLS हँडशेकचे अनेक TCP सेगमेंटमध्ये विभाजन करतो
+आणि ते क्रमाबाहेर पोहोचवतो.
+
+[`fragment`](/configuration/shared/tls/#fragment) आणि
+[`tls_fragment`](/configuration/route/rule_action/#tls_fragment) आता
+`segment`, `disorder` किंवा `record` स्वीकारतात.
+
+`fragment` आणि `tls_fragment` साठी बूलियन मूल्ये, तसेच `record_fragment` आणि
+`tls_record_fragment` कालबाह्य आहेत आणि sing-box 1.17.0 मध्ये काढून टाकली जातील.
+[स्थलांतर](/migration/#migrate-tls-fragmentation-options) पहा.
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) आणि
+[`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address)
+आता जुळणारा स्थानिक पत्ता निवडण्यासाठी CIDR प्रीफिक्स स्वीकारतात.
+
+#### 1.14.10
+
+* CCM आणि OCM सेवा काढून टाका **1**
+* डेस्कटॉप क्लायंटचे 32-बिट बिल्ड बंद करा **2**
+* दुरुस्त्या आणि सुधारणा
+
+**1**:
+
+या वापराला कोणतेही मूल्य नाही; त्याऐवजी ADE वापरा. दोन्ही सेवा बराच काळ योग्य प्रकारे कार्य करू शकलेल्या नाहीत आणि त्यांत धोके आहेत.
+
+[कालबाह्य वैशिष्ट्य यादी](/deprecated/#ccm-आणि-ocm-सेवा) पहा.
+
+**2**:
+
+Electron ने दोन्ही प्लॅटफॉर्मसाठीचे समर्थन बंद केल्यामुळे Windows x86 आणि Linux armv7l साठी
+डेस्कटॉप क्लायंट बिल्ड यापुढे उपलब्ध करून दिले जात नाहीत.
+
 #### 1.15.0-beta.1
 
 * IKEv2 क्लायंट आणि सर्व्हर समर्थन जोडा **1**
@@ -1419,9 +1521,9 @@ DNS नियम मूल्यांकनावर लागू होता�
 
 [OCM](/configuration/service/ocm) पहा.
 
-#### 1.12.24
+#### 1.12.25
 
-* दुरुस्त्या आणि सुधारणा
+* बॅकपोर्ट दुरुस्त्या
 
 #### 1.14.0-alpha.2
 
@@ -1479,7 +1581,7 @@ MAC पत्त्यानुसार डिव्हाइसना TUN र�
 
 * दुरुस्त्या आणि सुधारणा
 
-#### 1.12.14
+#### 1.12.24
 
 * बॅकपोर्ट दुरुस्त्या
 

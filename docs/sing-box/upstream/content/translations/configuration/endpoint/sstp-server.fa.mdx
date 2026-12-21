@@ -1,0 +1,129 @@
+---
+title: سرور SSTP
+---
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+نقطهٔ پایانی از نوع `sstp-server` یک سرور [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) است.
+
+## ساختار [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // فیلدهای Listen
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // فیلدهای UDP NAT
+}
+```
+
+## فیلدهای Listen [#listen-fields]
+
+برای جزئیات، [فیلدهای Listen](/configuration/shared/listen/) را ببینید.
+
+`listen_port` درگاه TCP برای SSTP است. مقدار پیش‌فرض آن `443` است.
+
+## فیلدها [#fields]
+
+### tls
+
+**الزامی**
+
+پیکربندی TLS؛ [TLS](/configuration/shared/tls/#inbound) را ببینید.
+
+‏EAP-TLS و PEAP از همان گواهی سرور SSTP استفاده می‌کنند.
+
+### address
+
+**الزامی**
+
+نشانی‌های تونل همراه با طول پیشوندها. سرور هر نشانی مشخص‌شده را برای خود استفاده می‌کند و از میان نشانی‌های باقی‌ماندهٔ هر پیشوند به کلاینت‌ها نشانی اختصاص می‌دهد.
+
+### users
+
+نام‌های کاربری و گذرواژه‌های احراز هویت PPP. نام کاربری احراز هویت‌شده در قاعدهٔ مسیریابی [auth_user](/configuration/route/rule/#auth_user) در دسترس است.
+
+### users.address
+
+فهرست پیشوندهای IP در محدودهٔ [address](#address) که برای کاربر رزرو شده‌اند.
+
+### auth_methods
+
+[روش‌های احراز هویت PPP](/configuration/endpoint/sstp-client/#auth_methods) به ترتیب اولویت.
+
+برای الزامی کردن احراز هویت PPP، گزینهٔ [users](#users) یا [eap_tls](#eap_tls) را تنظیم کنید.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+گواهی‌های CA مورد اعتماد برای احراز هویت کلاینت با EAP-TLS در قالب PEM یا مسیر فایل‌های PEM.
+
+هنگام تنظیم `eap_tls` الزامی است.
+
+### mppe
+
+درخواست رمزگذاری نقطه‌به‌نقطهٔ مایکروسافت (MPPE) هنگام مذاکرهٔ PPP.
+
+### advertise_routes
+
+فهرست پیشوندهای IP که از طریق مسیرهای ایستای بدون کلاس DHCPv4 و اعلان‌های مسیریاب IPv6 به کلاینت‌ها اعلام می‌شوند.
+
+### dns
+
+نشانی سرورهای DNS که به کلاینت‌ها اعلام می‌شود.
+
+### search_domains
+
+دامنه‌های جست‌وجوی DNS که به کلاینت‌ها اعلام می‌شوند.
+
+### wins
+
+نشانی‌های IPv4 سرورهای سرویس نام اینترنتی ویندوز (WINS) که به کلاینت‌ها اعلام می‌شوند.
+
+### system
+
+استفاده از رابط سیستمی.
+
+به دسترسی ویژه نیاز دارد.
+
+### name
+
+نام سفارشی برای رابط سیستمی.
+
+### mtu
+
+حداکثر اندازهٔ بار مفید PPP بر حسب بایت.
+
+## فیلدهای UDP NAT [#udp-nat-fields]
+
+برای جزئیات، [فیلدهای UDP NAT](/configuration/shared/udp-nat/) را ببینید.

@@ -2,6 +2,88 @@
 title: Jurnal de modificări
 ---
 
+#### 1.15.0-beta.4
+
+* Adăugarea [rotației conexiunilor](/configuration/shared/http-client/#connection_rotation_interval) pentru clienții HTTP/2 și HTTP/3 **1**
+* Unificarea setărilor ferestrei de recepție HTTP/2 și QUIC pentru ieșirea NaiveProxy **2**
+* Adăugarea detectării protocoalelor WireGuard și Tailscale
+* Adăugarea opțiunii `route_only` la acțiunea de regulă `resolve` **3**
+* Remedieri și îmbunătățiri
+
+**1**:
+
+Pentru [ieșirea NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval), valoarea implicită a `connection_rotation_interval` este `10m` pe Android și `30m` pe celelalte platforme.
+
+**2**:
+
+Pentru HTTP/2, `stream_receive_window` se aplică acum fiecărui flux în parte. Folosiți `connection_receive_window` pentru fereastra conexiunii.
+
+Opțiunea `quic_session_receive_window` este învechită și va fi eliminată în sing-box 1.17.0. Consultați [Migrare](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) permite sing-box să ruteze după adresa IP, transmițând în același timp domeniul de destinație către proxy-urile care acceptă acest lucru.
+
+#### 1.15.0-beta.3
+
+* Remedieri și îmbunătățiri
+
+#### 1.15.0-beta.2
+
+* Prezentarea noului nostru client nativ pentru Windows **1**
+* Adăugarea suportului pentru clientul și serverul SSTP **2**
+* Adăugarea de grupuri de adrese per utilizator pentru serverele VPN **3**
+* Adăugarea criteriului `gateway_mac_address` pentru reguli **4**
+* Adăugarea metodei de fragmentare TLS `disorder` **5**
+* Suport pentru prefixe CIDR în adresele de legare **6**
+* Remedieri și îmbunătățiri
+
+**1**:
+
+Noul nostru [client nativ pentru Windows](/clients/desktop/) este dezvoltat în propriul [depozit](https://github.com/SagerNet/sing-box-for-windows) și se distribuie împreună cu sing-box prin [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Consultați [Client SSTP](/configuration/endpoint/sstp-client/), [Server SSTP](/configuration/endpoint/sstp-server/) și [Server DNS SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` rezervă prefixe IP din grupul de adrese al serverului pentru utilizatori individuali.
+
+Consultați [Server OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Server IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Server MASQUE](/configuration/endpoint/masque-server/#usersaddress) și [Server SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Consultați [Regulă de rutare](/configuration/route/rule/#gateway_mac_address) și [Regulă DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` fragmentează handshake-ul TLS în mai multe segmente TCP livrate în altă ordine.
+
+[`fragment`](/configuration/shared/tls/#fragment) și [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) acceptă acum `segment`, `disorder` sau `record`.
+
+Valorile booleene pentru `fragment` și `tls_fragment`, precum și `record_fragment` și `tls_record_fragment`, sunt învechite și vor fi eliminate în sing-box 1.17.0. Consultați [Migrare](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) și [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) acceptă acum prefixe CIDR, pentru a selecta o adresă locală corespunzătoare.
+
+#### 1.14.10
+
+* Eliminarea serviciilor CCM și OCM **1**
+* Renunțarea la versiunile pe 32 de biți ale clienților desktop **2**
+* Remedieri și îmbunătățiri
+
+**1**:
+
+Această utilizare nu are nicio valoare; utilizați ADE în loc. Ambele servicii nu au mai putut funcționa corespunzător de mult timp și prezintă riscuri.
+
+Consultați [Listă de funcții învechite](/deprecated/#serviciile-ccm-și-ocm).
+
+**2**:
+
+Versiunile clientului desktop pentru Windows x86 și Linux armv7l nu mai sunt furnizate, deoarece Electron a renunțat la suportul pentru ambele platforme.
+
 #### 1.15.0-beta.1
 
 * Adăugarea suportului pentru clientul și serverul IKEv2 **1**
@@ -1055,9 +1137,9 @@ Executabilele pentru versiunile mai vechi de macOS (cu sufixul `-legacy-macos-10
 
 Consultați [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Remedieri și îmbunătățiri
+* Integrarea remedierilor din versiunile mai noi
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Această actualizare a bazei de cod Chromium este întreținută de Project S ș
 
 * Remedieri și îmbunătățiri
 
-#### 1.12.14
+#### 1.12.24
 
 * Integrarea remedierilor din versiunile mai noi
 

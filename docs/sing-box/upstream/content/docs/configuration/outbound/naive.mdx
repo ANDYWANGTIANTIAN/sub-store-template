@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Changes in sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Structure
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Dial Fields
+
+  // Deprecated
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Extra headers to send in HTTP requests.
 
 #### stream_receive_window
 
-The flow control window.
+Initial receive window for each stream.
 
-When `quic` is enabled, it sets the initial QUIC stream receive window, and `6 MB` is used by default.
+#### connection_receive_window
 
-Otherwise, it sets the HTTP/2 session receive window, the stream receive window is set to half of it, and `4 MB` is used by default on iOS, `128 MB` on other platforms.
+Initial receive window shared by all streams on a connection.
+
+See [Migration](/migration/#migrate-naive-receive-windows) when upgrading to sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+After this interval, new requests use a new HTTP/2 or QUIC connection.
+
+Defaults to `10m` on Android and `30m` on other platforms.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC congestion control algorithm.
 
 `cubic` is used by default (the default of Chromium, which NaiveProxy is based on).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Only used when `quic` is enabled.
-
-</Callout>
-
-The initial QUIC session receive window.
-
-`15 MB` is used by default.
-
 #### tls
 
 **Required**
@@ -136,3 +145,14 @@ Self-signed certificates change traffic behavior significantly, which defeats th
 ### Dial Fields
 
 See [Dial Fields](/configuration/shared/dial/) for details.
+
+### Deprecated Fields
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Deprecated in sing-box 1.15.0">
+
+This field remains supported until its removal in sing-box 1.17.0.
+Use [`connection_receive_window`](#connection_receive_window) instead.
+
+</Callout>

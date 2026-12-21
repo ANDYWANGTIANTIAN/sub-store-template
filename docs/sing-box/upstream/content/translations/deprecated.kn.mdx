@@ -20,6 +20,18 @@ TUN `stack` ಆಯ್ಕೆಯನ್ನು ಅಸಮ್ಮತಗೊಳಿಸಲ�
 
 ಹಳೆಯ ಫಾರ್ಮ್ಯಾಟ್ ಅನ್ನು sing-box 1.17.0 ನಲ್ಲಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.
 
+#### ಹಳೆಯ TLS ವಿಭಜನೆ ಆಯ್ಕೆಗಳು [#legacy-tls-fragmentation-options]
+
+`fragment` ಮತ್ತು `tls_fragment` ನ ಬೂಲಿಯನ್ ಮೌಲ್ಯಗಳು ಹಾಗೂ `record_fragment` ಮತ್ತು `tls_record_fragment` ಆಯ್ಕೆಗಳನ್ನು ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ, [ವಲಸೆ](/migration/#migrate-tls-fragmentation-options) ನೋಡಿ.
+
+ಹಳೆಯ ಫಾರ್ಮ್ಯಾಟ್‌ಗಳನ್ನು sing-box 1.17.0 ನಲ್ಲಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.
+
+#### Naive `quic_session_receive_window` ಆಯ್ಕೆ [#naive-quic_session_receive_window-option]
+
+[Naive ಔಟ್‌ಬೌಂಡ್](/configuration/outbound/naive/#quic_session_receive_window) ನ `quic_session_receive_window` ಆಯ್ಕೆಯನ್ನು
+ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ ಮತ್ತು sing-box 1.17.0 ನಲ್ಲಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.
+ಬದಲಿಗೆ `connection_receive_window` ಬಳಸಿ. [ವಲಸೆ](/migration/#migrate-naive-receive-windows) ನೋಡಿ.
+
 ## 1.14.10
 
 #### CCM ಮತ್ತು OCM ಸೇವೆಗಳು

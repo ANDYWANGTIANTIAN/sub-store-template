@@ -2,6 +2,108 @@
 title: बदलावों की सूची
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 और HTTP/3 क्लाइंट के लिए [कनेक्शन रोटेशन](/configuration/shared/http-client/#connection_rotation_interval) जोड़ा गया **1**
+* NaiveProxy आउटबाउंड के लिए HTTP/2 और QUIC रिसीव विंडो सेटिंग्स एकीकृत की गईं **2**
+* WireGuard और Tailscale प्रोटोकॉल स्निफ़िंग जोड़ी गई
+* `resolve` नियम एक्शन में `route_only` जोड़ा गया **3**
+* सुधार और बग फ़िक्स
+
+**1**:
+
+[NaiveProxy आउटबाउंड](/configuration/outbound/naive/#connection_rotation_interval) के लिए,
+`connection_rotation_interval` का डिफ़ॉल्ट मान Android पर `10m` और अन्य प्लेटफ़ॉर्म पर `30m` है।
+
+**2**:
+
+HTTP/2 के लिए, `stream_receive_window` अब प्रत्येक स्ट्रीम पर अलग से लागू होता है।
+कनेक्शन विंडो के लिए `connection_receive_window` का उपयोग करें।
+
+`quic_session_receive_window` अप्रचलित है और sing-box 1.17.0 में हटा दिया जाएगा।
+[माइग्रेशन](/migration/#migrate-naive-receive-windows) देखें।
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) sing-box को IP एड्रेस के आधार पर रूट करने देता है,
+साथ ही गंतव्य डोमेन को उन प्रॉक्सी तक फ़ॉरवर्ड करता है जो इसका समर्थन करते हैं।
+
+#### 1.15.0-beta.3
+
+* सुधार और बग फ़िक्स
+
+#### 1.15.0-beta.2
+
+* पेश है हमारा नया नेटिव Windows क्लाइंट **1**
+* SSTP क्लाइंट और सर्वर समर्थन जोड़ा गया **2**
+* VPN सर्वरों के लिए प्रति-उपयोगकर्ता एड्रेस पूल जोड़े गए **3**
+* `gateway_mac_address` नियम आइटम जोड़ा गया **4**
+* `disorder` TLS फ़्रैगमेंटेशन विधि जोड़ी गई **5**
+* बाइंड एड्रेस में CIDR प्रीफ़िक्स का समर्थन **6**
+* सुधार और बग फ़िक्स
+
+**1**:
+
+हमारा नया नेटिव [Windows क्लाइंट](/clients/desktop/) अपनी अलग
+[रिपॉज़िटरी](https://github.com/SagerNet/sing-box-for-windows) में विकसित किया जाता है और
+sing-box के साथ [GitHub Releases](https://github.com/SagerNet/sing-box/releases) पर वितरित किया जाता है।
+
+**2**:
+
+[SSTP क्लाइंट](/configuration/endpoint/sstp-client/),
+[SSTP सर्वर](/configuration/endpoint/sstp-server/) और
+[SSTP DNS सर्वर](/configuration/dns/server/sstp/) देखें।
+
+**3**:
+
+`users.address` अलग-अलग उपयोगकर्ताओं के लिए सर्वर के एड्रेस पूल में IP प्रीफ़िक्स आरक्षित करता है।
+
+[OpenVPN सर्वर](/configuration/endpoint/openvpn-server/#usersaddress),
+[IKEv2 सर्वर](/configuration/endpoint/ikev2-server/#usersaddress),
+[MASQUE सर्वर](/configuration/endpoint/masque-server/#usersaddress) और
+[SSTP सर्वर](/configuration/endpoint/sstp-server/#usersaddress) देखें।
+
+**4**:
+
+[रूट नियम](/configuration/route/rule/#gateway_mac_address) और
+[DNS नियम](/configuration/dns/rule/#gateway_mac_address) देखें।
+
+**5**:
+
+`disorder` TLS हैंडशेक को कई TCP सेगमेंट में विभाजित करता है
+और उन्हें क्रम से बाहर भेजता है।
+
+[`fragment`](/configuration/shared/tls/#fragment) और
+[`tls_fragment`](/configuration/route/rule_action/#tls_fragment) अब
+`segment`, `disorder` या `record` स्वीकार करते हैं।
+
+`fragment` और `tls_fragment` के लिए बूलियन मान, साथ ही `record_fragment` और
+`tls_record_fragment` अप्रचलित हैं और sing-box 1.17.0 में हटा दिए जाएँगे।
+[माइग्रेशन](/migration/#migrate-tls-fragmentation-options) देखें।
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) और
+[`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address)
+अब CIDR प्रीफ़िक्स स्वीकार करते हैं, ताकि मेल खाने वाला लोकल एड्रेस चुना जा सके।
+
+#### 1.14.10
+
+* CCM और OCM सेवाएँ हटाई गईं **1**
+* डेस्कटॉप क्लाइंट के 32-बिट बिल्ड बंद किए गए **2**
+* सुधार और बग फ़िक्स
+
+**1**:
+
+इस उपयोग का कोई मूल्य नहीं है; इसकी जगह ADE इस्तेमाल करें। दोनों सेवाएँ लंबे समय से ठीक से काम करने में असमर्थ रही हैं और इनमें जोखिम हैं।
+
+[अप्रचलित फ़ीचर सूची](/deprecated/#ccm-और-ocm-सेवाएँ) देखें।
+
+**2**:
+
+Windows x86 और Linux armv7l के लिए डेस्कटॉप क्लाइंट बिल्ड अब उपलब्ध नहीं कराए जाते,
+क्योंकि Electron ने इन दोनों प्लेटफ़ॉर्म का समर्थन बंद कर दिया है।
+
 #### 1.15.0-beta.1
 
 * IKEv2 क्लाइंट और सर्वर समर्थन जोड़ा गया **1**
@@ -1396,9 +1498,9 @@ Alpine APK फ़ाइलें फ़ाइलनाम में `linux` क�
 
 [OCM](/configuration/service/ocm) देखें।
 
-#### 1.12.24
+#### 1.12.25
 
-* सुधार और बग फ़िक्स
+* बैकपोर्ट फ़िक्स
 
 #### 1.14.0-alpha.2
 
@@ -1456,7 +1558,7 @@ MAC एड्रेस द्वारा डिवाइस को TUN रू�
 
 * सुधार और बग फ़िक्स
 
-#### 1.12.14
+#### 1.12.24
 
 * बैकपोर्ट फ़िक्स
 

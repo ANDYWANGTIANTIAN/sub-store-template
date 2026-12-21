@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Изменения в sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Структура
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Поля подключения
+
+  // Устарело
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ title: Naive
 
 #### stream_receive_window
 
-Окно управления потоком.
+Начальное окно приема для каждого потока.
 
-Если включен `quic`, задает начальное окно приема потока QUIC; по умолчанию используется `6 MB`.
+#### connection_receive_window
 
-В противном случае задает окно приема сеанса HTTP/2, а окно приема потока устанавливается равным его половине; по умолчанию используется `4 MB` на iOS и `128 MB` на других платформах.
+Начальное окно приема, общее для всех потоков соединения.
+
+При обновлении до sing-box 1.15.0 см. [Миграция](/migration/#migrate-naive-receive-windows).
+
+#### connection_rotation_interval
+
+По истечении этого интервала новые запросы используют новое соединение HTTP/2 или QUIC.
+
+По умолчанию используется `10m` на Android и `30m` на других платформах.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ title: Naive
 
 По умолчанию используется `cubic` (значение по умолчанию в Chromium, на котором основан NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Используется, только если включен `quic`.
-
-</Callout>
-
-Начальное окно приема сеанса QUIC.
-
-По умолчанию используется `15 MB`.
-
 #### tls
 
 **Обязательно**
@@ -136,3 +145,14 @@ title: Naive
 ### Поля подключения
 
 Подробнее см. в разделе [Поля подключения](/configuration/shared/dial/).
+
+### Устаревшие поля [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Устарело в sing-box 1.15.0">
+
+Это поле поддерживается до его удаления в sing-box 1.17.0.
+Используйте вместо него [`connection_receive_window`](#connection_receive_window).
+
+</Callout>

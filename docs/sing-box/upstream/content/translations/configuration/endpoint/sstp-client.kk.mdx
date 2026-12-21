@@ -1,0 +1,140 @@
+---
+title: SSTP клиенті
+---
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+`sstp-client` соңғы нүктесі – [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) клиенті.
+
+## Құрылым [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT өрістері
+  ... // Dial өрістері
+}
+```
+
+## Өрістер [#fields]
+
+### server
+
+**Міндетті**
+
+SSTP серверінің мекенжайы.
+
+### server_port
+
+SSTP серверінің порты.
+
+### host
+
+HTTP `Host` тақырыбы.
+
+### tls
+
+**Міндетті**
+
+TLS конфигурациясы, қараңыз: [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Құпиясөз арқылы PPP аутентификациясына арналған тіркелгі деректері. Пайдаланушы атына Windows доменін қосуға болады.
+
+### identity
+
+Сыртқы EAP идентификаторы.
+
+### auth_methods
+
+Басымдық ретімен берілген PPP аутентификация әдістері.
+
+| Мән | Әдіс |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | EAP-MSCHAPv2 немесе EAP-TLS қолданатын PEAPv0 |
+
+### eap_tls
+
+EAP-TLS және PEAP үшін TLS конфигурациясы.
+
+#### server_name, insecure
+
+Ішкі TLS қосылымының сервер атауы және сертификатты тексеру параметрлері. [TLS](/configuration/shared/tls/#outbound) бөлімін қараңыз.
+
+#### certificate, certificate_path
+
+PEM пішіміндегі сенімді CA сертификаттары немесе PEM файлдарының жолдары.
+
+#### client_certificate, client_certificate_path
+
+PEM пішіміндегі клиент сертификаттарының тізбегі немесе тізбек файлының жолы. EAP-TLS үшін міндетті.
+
+#### client_key, client_key_path
+
+PEM пішіміндегі клиенттің жеке кілті немесе кілт файлының жолы. EAP-TLS үшін міндетті.
+
+### mppe
+
+PPP параметрлерін келісу кезінде Microsoft нүктеден нүктеге шифрлауын (MPPE) сұрау.
+
+### system
+
+Жүйелік интерфейсті пайдалану.
+
+Арнайы құқықтар қажет.
+
+### name
+
+Жүйелік интерфейстің теңшелетін атауы.
+
+### mtu
+
+PPP пайдалы жүктемесінің байтпен берілген ең үлкен өлшемі.
+
+### on_demand
+
+Қажет болғанда соңғы нүкте байланысын үзуге рұқсат беру.
+
+## UDP NAT өрістері [#udp-nat-fields]
+
+Толығырақ: [UDP NAT өрістері](/configuration/shared/udp-nat/).
+
+## Dial өрістері [#dial-fields]
+
+Толығырақ: [Dial өрістері](/configuration/shared/dial/).

@@ -4,6 +4,7 @@ title: Reguła DNS
 
 <Callout type="info" title="Zmiany w sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Reguła DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -547,6 +551,12 @@ Obsługiwane wyłącznie w systemach Linux, Windows i macOS.
 
 Dopasowuje adres domyślnego interfejsu.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Dopasowuje adres MAC domyślnej bramy.
+
 #### source_mac_address
 
 <Callout type="info" title="Od sing-box 1.14.0" />
@@ -586,6 +596,7 @@ Dopasowuje preferowane domeny wskazanych serwerów DNS.
 | `openvpn`     | Dopasowuje domeny split DNS i wyszukiwania przekazane przez serwer VPN |
 | `openconnect` | Dopasowuje domeny split DNS i wyszukiwania przekazane przez serwer VPN |
 | `ikev2` | Dopasowuje domeny split DNS przekazane przez serwer VPN |
+| `sstp`  | Dopasowuje domeny wyszukiwania ogłaszane przez serwer VPN |
 | `resolved` | Dopasowuje domeny split DNS i wyszukiwania z łączy systemd-resolved |
 
 #### dns_server_address
@@ -603,6 +614,7 @@ Dopasowuje adresy serwerów wskazanych serwerów DNS.
 | `openvpn` | Dopasowuje serwery DNS przekazane przez serwer VPN |
 | `openconnect` | Dopasowuje serwery DNS przekazane przez serwer VPN |
 | `ikev2` | Dopasowuje serwery DNS przekazane przez serwer VPN |
+| `sstp`  | Dopasowuje serwery DNS wynegocjowane przez SSTP |
 
 #### dns_search_domain
 
@@ -619,6 +631,7 @@ Dopasowuje domeny wyszukiwania wskazanych serwerów DNS.
 | `openvpn` | Dopasowuje domeny wyszukiwania przekazane przez serwer VPN |
 | `openconnect` | Dopasowuje domeny wyszukiwania przekazane przez serwer VPN |
 | `ikev2` | Dopasowuje domeny split DNS przekazane przez serwer VPN |
+| `sstp`  | Dopasowuje domeny wyszukiwania ogłaszane przez serwer VPN |
 
 #### wifi_ssid
 

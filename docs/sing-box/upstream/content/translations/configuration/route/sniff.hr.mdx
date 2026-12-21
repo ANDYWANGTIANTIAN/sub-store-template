@@ -2,6 +2,12 @@
 title: Otkrivanje protokola
 ---
 
+<Callout type="info" title="Promjene u verziji sing-box 1.15.0">
+
+- ➕ [WireGuard i Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Promjene u verziji sing-box 1.10.0">
 
 ➕ Podrška za otkrivanje vrste QUIC klijenta za QUIC  
@@ -22,7 +28,9 @@ Akcija pravila usmjeravanja [`sniff`](/configuration/route/rule_action/#sniff) o
 | TCP | `http` | Host | / |
 | TCP | `tls` | Naziv poslužitelja | / |
 | UDP | `quic` | Naziv poslužitelja | Vrsta QUIC klijenta |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

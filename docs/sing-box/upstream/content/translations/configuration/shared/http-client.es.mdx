@@ -17,6 +17,7 @@ Si es un objeto:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // Campos de HTTP2
@@ -61,6 +62,7 @@ Campos no compatibles:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * Campos de HTTP2
 * Campos de QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ Campos no compatibles:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Si es `3`, los [campos de HTTP2](#http2-fields) se sustituyen por los [campos de
 #### disable_version_fallback
 
 Desactiva el retroceso automático a una versión inferior de HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Desde sing-box 1.15.0" />
+
+Transcurrido este intervalo, la siguiente solicitud HTTP/2 o HTTP/3 usa una nueva conexión.
+
+Desactivado de forma predeterminada.
 
 #### headers
 

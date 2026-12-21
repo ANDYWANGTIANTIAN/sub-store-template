@@ -4,6 +4,7 @@ title: 라우팅 규칙
 
 <Callout type="info" title="sing-box 1.15.0의 변경 사항">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: 라우팅 규칙
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Linux, Windows 및 macOS에서만 지원됩니다.
 
 기본 인터페이스 주소를 매칭합니다.
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0부터" />
+
+기본 게이트웨이 MAC 주소를 매칭합니다.
+
 #### wifi_ssid
 
 Wi-Fi SSID를 매칭합니다.
@@ -512,7 +522,9 @@ Wi-Fi BSSID를 매칭합니다.
 | `masque-client` | 서버가 알리는 경로 |
 | `masque-server` | 클라이언트에 할당된 주소 및 클라이언트가 알리는 경로 |
 | `ikev2-client` | 협상된 경로 및 분할 DNS 도메인 |
+| `sstp-client`  | 협상된 경로, 피어 및 DNS 주소, 검색 도메인 |
 | `ikev2-server` | 클라이언트에 할당된 주소 |
+| `sstp-server`  | 클라이언트에 할당된 주소 |
 | `bridge`    | 머신의 로컬 주소를 제외한 모든 주소([사전 매칭](/configuration/shared/pre-match/)에서만) |
 
 #### dns_server_address
@@ -530,6 +542,7 @@ Wi-Fi BSSID를 매칭합니다.
 | `openvpn`     | VPN 서버가 푸시한 DNS 서버    |
 | `openconnect` | VPN 서버가 푸시한 DNS 서버    |
 | `ikev2`       | VPN 서버가 푸시한 DNS 서버    |
+| `sstp`        | SSTP로 협상된 DNS 서버    |
 
 #### dns_search_domain
 
@@ -546,6 +559,7 @@ Wi-Fi BSSID를 매칭합니다.
 | `openvpn`     | VPN 서버가 푸시한 검색 도메인    |
 | `openconnect` | VPN 서버가 푸시한 검색 도메인    |
 | `ikev2`       | VPN 서버가 푸시한 분할 DNS 도메인 |
+| `sstp`        | VPN 서버가 알린 검색 도메인 |
 
 #### source_mac_address
 

@@ -4,6 +4,7 @@ title: DNS ережесі
 
 <Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS ережесі
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -545,6 +549,12 @@ Clash режимін сәйкестендіру.
 
 Әдепкі интерфейс мекенжайын сәйкестендіру.
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Әдепкі шлюздің MAC мекенжайын сәйкестендіру.
+
 #### source_mac_address
 
 <Callout type="info" title="sing-box 1.14.0 нұсқасынан бастап" />
@@ -584,6 +594,7 @@ Clash режимін сәйкестендіру.
 | `openvpn`     | VPN сервері жіберген split DNS және іздеу домендері                          |
 | `openconnect` | VPN сервері жіберген split DNS және іздеу домендері                          |
 | `ikev2`       | VPN сервері жіберген split DNS домендері                                     |
+| `sstp`        | VPN сервері жариялаған іздеу домендері |
 | `resolved`    | systemd-resolved байланыстарындағы split DNS және іздеу домендері            |
 
 #### dns_server_address
@@ -601,6 +612,7 @@ Clash режимін сәйкестендіру.
 | `openvpn`     | VPN сервері жіберген DNS серверлері           |
 | `openconnect` | VPN сервері жіберген DNS серверлері           |
 | `ikev2`       | VPN сервері жіберген DNS серверлері           |
+| `sstp`        | SSTP арқылы келісілген DNS серверлері |
 
 #### dns_search_domain
 
@@ -617,6 +629,7 @@ Clash режимін сәйкестендіру.
 | `openvpn`     | VPN сервері жіберген іздеу домендері             |
 | `openconnect` | VPN сервері жіберген іздеу домендері             |
 | `ikev2`       | VPN сервері жіберген split DNS домендері         |
+| `sstp`        | VPN сервері жариялаған іздеу домендері |
 
 #### wifi_ssid
 

@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+### Struktura [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Polja [#fields]
+
+#### endpoint
+
+**Obavezno**
+
+Oznaka [SSTP klijentske krajnje točke](/configuration/endpoint/sstp-client/).
+
+DNS upiti šalju se kroz krajnju točku DNS poslužiteljima koje oglašava SSTP poslužitelj.
+
+#### accept_default_resolvers
+
+Koristi DNS poslužitelje VPN-a za upite izvan oglašenih domena pretraživanja.
+
+#### accept_search_domain
+
+Pri razrješavanju naziva s jednom oznakom redom isprobava svaku oglašenu domenu pretraživanja.
+
+### Primjer [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

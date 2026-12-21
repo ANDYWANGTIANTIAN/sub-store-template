@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+### ഘടന [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ഫീൽഡുകൾ [#fields]
+
+#### endpoint
+
+**ആവശ്യമാണ്**
+
+[SSTP ക്ലയന്റ് എൻഡ്‌പോയിന്റ്](/configuration/endpoint/sstp-client/)-ന്റെ ടാഗ്.
+
+DNS ക്വറികൾ എൻഡ്‌പോയിന്റ് വഴി SSTP സെർവർ അറിയിച്ച DNS സെർവറുകളിലേക്ക് അയയ്ക്കുന്നു.
+
+#### accept_default_resolvers
+
+അറിയിച്ച search domain-കൾക്ക് പുറത്തുള്ള ക്വറികൾക്ക് VPN-ന്റെ DNS സെർവറുകൾ ഉപയോഗിക്കുക.
+
+#### accept_search_domain
+
+ഒറ്റ-ലേബൽ നാമം റിസോൾവ് ചെയ്യുമ്പോൾ അറിയിച്ച ഓരോ search domain-ഉം ക്രമത്തിൽ പരീക്ഷിക്കുക.
+
+### ഉദാഹരണം [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

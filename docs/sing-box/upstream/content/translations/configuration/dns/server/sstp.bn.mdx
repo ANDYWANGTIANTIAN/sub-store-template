@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+### গঠন [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ফিল্ড [#fields]
+
+#### endpoint
+
+**আবশ্যক**
+
+[SSTP ক্লায়েন্ট এন্ডপয়েন্ট](/configuration/endpoint/sstp-client/)-এর ট্যাগ।
+
+DNS কোয়েরি এন্ডপয়েন্টের মাধ্যমে SSTP সার্ভার কর্তৃক বিজ্ঞাপিত DNS সার্ভারগুলিতে পাঠানো হয়।
+
+#### accept_default_resolvers
+
+বিজ্ঞাপিত সার্চ ডোমেইনের বাইরের কোয়েরির জন্য VPN-এর DNS সার্ভার ব্যবহার করে।
+
+#### accept_search_domain
+
+একক-লেবেল নাম রিজলভ করার সময় প্রতিটি বিজ্ঞাপিত সার্চ ডোমেইন ক্রমানুসারে চেষ্টা করে।
+
+### উদাহরণ [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

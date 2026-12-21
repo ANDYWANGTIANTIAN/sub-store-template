@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Поля HTTP2 / поля QUIC
@@ -75,6 +76,12 @@ title: HTTP
 <Callout type="info" title="Починаючи з sing-box 1.15.0" />
 
 Вимкнути автоматичний перехід до нижчої версії HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+Про ротацію зʼєднань HTTP/2 та HTTP/3 див. [HTTP-клієнт](/configuration/shared/http-client/#connection_rotation_interval).
 
 #### tls
 

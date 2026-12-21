@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0 میں تبدیلیاں">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### ساخت [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // ڈائل فیلڈز
+
+  // متروک
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP درخواستوں میں بھیجنے کے لیے اضافی ہیڈرز۔
 
 #### stream_receive_window
 
-فلو کنٹرول ونڈو۔
+ہر اسٹریم کے لیے ابتدائی وصولی ونڈو۔
 
-جب `quic` فعال ہو تو یہ ابتدائی QUIC اسٹریم وصولی ونڈو سیٹ کرتا ہے، اور ڈیفالٹ طور پر `6 MB` استعمال ہوتا ہے۔
+#### connection_receive_window
 
-بصورت دیگر، یہ HTTP/2 سیشن وصولی ونڈو سیٹ کرتا ہے، اسٹریم وصولی ونڈو اس کے نصف پر سیٹ ہوتی ہے، اور iOS پر ڈیفالٹ طور پر `4 MB` اور دیگر پلیٹ فارمز پر `128 MB` استعمال ہوتا ہے۔
+کنکشن پر تمام اسٹریمز کے درمیان مشترک ابتدائی وصولی ونڈو۔
+
+sing-box 1.15.0 میں اپ گریڈ کرتے وقت [منتقلی](/migration/#migrate-naive-receive-windows) دیکھیں۔
+
+#### connection_rotation_interval
+
+اس وقفے کے بعد، نئی درخواستیں نیا HTTP/2 یا QUIC کنکشن استعمال کرتی ہیں۔
+
+ڈیفالٹ طور پر Android پر `10m` اور دیگر پلیٹ فارمز پر `30m` ہے۔
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC کنجیشن کنٹرول الگورتھم۔
 
 ڈیفالٹ طور پر `cubic` استعمال ہوتا ہے (Chromium کا ڈیفالٹ، جس پر NaiveProxy مبنی ہے)۔
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-صرف اس وقت استعمال ہوتا ہے جب `quic` فعال ہو۔
-
-</Callout>
-
-ابتدائی QUIC سیشن وصولی ونڈو۔
-
-ڈیفالٹ طور پر `15 MB` استعمال ہوتا ہے۔
-
 #### tls
 
 **لازمی**
@@ -136,3 +145,14 @@ TLS کنفیگریشن، [TLS](/configuration/shared/tls/#outbound) دیکھیں
 ### ڈائل فیلڈز [#dial-fields]
 
 تفصیلات کے لیے [ڈائل فیلڈز](/configuration/shared/dial/) دیکھیں۔
+
+### فرسودہ فیلڈز [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0 میں فرسودہ">
+
+یہ فیلڈ sing-box 1.17.0 میں ہٹائے جانے تک حمایت یافتہ رہے گی۔
+اس کے بجائے [`connection_receive_window`](#connection_receive_window) استعمال کریں۔
+
+</Callout>

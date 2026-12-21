@@ -1,0 +1,140 @@
+---
+title: Πρόγραμμα-πελάτης SSTP
+---
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Το τελικό σημείο `sstp-client` είναι ένα πρόγραμμα-πελάτης [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Δομή [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // Πεδία UDP NAT
+  ... // Πεδία Dial
+}
+```
+
+## Πεδία [#fields]
+
+### server
+
+**Υποχρεωτικό**
+
+Η διεύθυνση του διακομιστή SSTP.
+
+### server_port
+
+Η θύρα του διακομιστή SSTP.
+
+### host
+
+Η κεφαλίδα HTTP `Host`.
+
+### tls
+
+**Υποχρεωτικό**
+
+Ρυθμίσεις TLS, δείτε το [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Διαπιστευτήρια για έλεγχο ταυτότητας PPP με κωδικό πρόσβασης. Το όνομα χρήστη μπορεί να περιλαμβάνει τομέα Windows.
+
+### identity
+
+Εξωτερική ταυτότητα EAP.
+
+### auth_methods
+
+Μέθοδοι ελέγχου ταυτότητας PPP με σειρά προτίμησης.
+
+| Τιμή | Μέθοδος |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 με EAP-MSCHAPv2 ή EAP-TLS |
+
+### eap_tls
+
+Ρυθμίσεις TLS για EAP-TLS και PEAP.
+
+#### server_name, insecure
+
+Ρυθμίσεις ονόματος διακομιστή και επαλήθευσης πιστοποιητικού για την εσωτερική σύνδεση TLS, δείτε το [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Αξιόπιστα πιστοποιητικά CA σε μορφή PEM ή διαδρομές προς τα αρχεία PEM.
+
+#### client_certificate, client_certificate_path
+
+Αλυσίδα πιστοποιητικού πελάτη σε μορφή PEM ή η διαδρομή προς την αλυσίδα. Απαιτείται για EAP-TLS.
+
+#### client_key, client_key_path
+
+Ιδιωτικό κλειδί πελάτη σε μορφή PEM ή η διαδρομή προς το κλειδί. Απαιτείται για EAP-TLS.
+
+### mppe
+
+Αίτημα για Microsoft Point-to-Point Encryption (MPPE) κατά τη διαπραγμάτευση PPP.
+
+### system
+
+Χρήση διεπαφής συστήματος.
+
+Απαιτεί αυξημένα δικαιώματα.
+
+### name
+
+Προσαρμοσμένο όνομα διεπαφής για τη διεπαφή συστήματος.
+
+### mtu
+
+Μέγιστο μέγεθος ωφέλιμου φορτίου PPP σε byte.
+
+### on_demand
+
+Επιτρέπει την αποσύνδεση του τελικού σημείου όταν χρειάζεται.
+
+## Πεδία UDP NAT [#udp-nat-fields]
+
+Για λεπτομέρειες, ανατρέξτε στα [Πεδία UDP NAT](/configuration/shared/udp-nat/).
+
+## Πεδία Dial [#dial-fields]
+
+Για λεπτομέρειες, ανατρέξτε στα [Πεδία Dial](/configuration/shared/dial/).

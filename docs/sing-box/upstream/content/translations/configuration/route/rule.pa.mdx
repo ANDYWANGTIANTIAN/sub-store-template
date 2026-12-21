@@ -4,6 +4,7 @@ title: ਰੂਟ ਨਿਯਮ
 
 <Callout type="info" title="sing-box 1.15.0 ਵਿੱਚ ਬਦਲਾਅ">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: ਰੂਟ ਨਿਯਮ
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Clash ਮੋਡ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 ਡਿਫ਼ੌਲਟ ਇੰਟਰਫ਼ੇਸ ਪਤੇ ਨਾਲ ਮੇਲ ਕਰੋ।
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+ਡਿਫ਼ੌਲਟ ਗੇਟਵੇ ਦੇ MAC ਪਤੇ ਨਾਲ ਮੇਲ ਕਰੋ।
+
 #### wifi_ssid
 
 WiFi SSID ਨਾਲ ਮੇਲ ਕਰੋ।
@@ -513,7 +523,9 @@ WiFi BSSID ਨਾਲ ਮੇਲ ਕਰੋ।
 | `masque-client` | ਸਰਵਰ ਵੱਲੋਂ ਐਲਾਨੇ ਰੂਟਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `masque-server` | ਕਲਾਇੰਟਾਂ ਨੂੰ ਨਿਰਧਾਰਤ ਪਤਿਆਂ ਅਤੇ ਕਲਾਇੰਟਾਂ ਵੱਲੋਂ ਐਲਾਨੇ ਰੂਟਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `ikev2-client` | ਗੱਲਬਾਤ ਕੀਤੇ ਰੂਟਾਂ ਅਤੇ ਸਪਲਿਟ DNS ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ   |
+| `sstp-client`  | ਗੱਲਬਾਤ ਰਾਹੀਂ ਤੈਅ ਕੀਤੇ ਰੂਟਾਂ, ਪੀਅਰ ਅਤੇ DNS ਸਰਵਰਾਂ ਦੇ ਪਤਿਆਂ ਅਤੇ ਖੋਜ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `ikev2-server` | ਕਲਾਇੰਟਾਂ ਨੂੰ ਨਿਰਧਾਰਤ ਪਤਿਆਂ ਨਾਲ ਮੇਲ ਕਰੋ                |
+| `sstp-server`  | ਕਲਾਇੰਟਾਂ ਨੂੰ ਨਿਰਧਾਰਤ ਪਤਿਆਂ ਨਾਲ ਮੇਲ ਕਰੋ                |
 | `bridge`       | ਮਸ਼ੀਨ ਦੇ ਲੋਕਲ ਪਤਿਆਂ ਨੂੰ ਛੱਡ ਕੇ ਸਾਰੇ ਪਤਿਆਂ ਨਾਲ ਮੇਲ ਕਰੋ, ਸਿਰਫ਼ [ਪ੍ਰੀ-ਮੈਚ](/configuration/shared/pre-match/) ਵਿੱਚ |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ WiFi BSSID ਨਾਲ ਮੇਲ ਕਰੋ।
 | `openvpn`     | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ DNS ਸਰਵਰਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `openconnect` | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ DNS ਸਰਵਰਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `ikev2`       | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ DNS ਸਰਵਰਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
+| `sstp`        | SSTP ਰਾਹੀਂ ਤੈਅ ਕੀਤੇ DNS ਸਰਵਰਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ WiFi BSSID ਨਾਲ ਮੇਲ ਕਰੋ।
 | `openvpn`     | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ ਖੋਜ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `openconnect` | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ ਖੋਜ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `ikev2`       | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ ਸਪਲਿਟ DNS ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
+| `sstp`        | VPN ਸਰਵਰ ਵੱਲੋਂ ਐਲਾਨੇ ਖੋਜ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 
 #### source_mac_address
 

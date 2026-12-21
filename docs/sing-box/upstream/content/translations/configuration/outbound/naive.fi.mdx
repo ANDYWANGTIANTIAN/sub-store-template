@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Rakenne [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Dial-kentät
+
+  // Vanhentunut
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP-pyynnöissä lähetettävät lisäotsikot.
 
 #### stream_receive_window
 
-Vuonhallintaikkuna.
+Kunkin virran alkuperäinen vastaanottoikkuna.
 
-Kun `quic` on käytössä, se määrittää QUIC-virran alkuperäisen vastaanottoikkunan, ja oletuksena käytetään arvoa `6 MB`.
+#### connection_receive_window
 
-Muutoin se määrittää HTTP/2-istunnon vastaanottoikkunan, virran vastaanottoikkuna asetetaan puoleksi siitä, ja oletuksena käytetään arvoa `4 MB` iOS:ssä ja `128 MB` muilla alustoilla.
+Yhteyden kaikkien virtojen yhteinen alkuperäinen vastaanottoikkuna.
+
+Katso [Siirtyminen](/migration/#migrate-naive-receive-windows), kun päivität versioon sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Tämän aikavälin jälkeen uudet pyynnöt käyttävät uutta HTTP/2- tai QUIC-yhteyttä.
+
+Oletusarvo on Androidissa `10m` ja muilla alustoilla `30m`.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC-ruuhkanhallinta-algoritmi.
 
 Oletuksena käytetään arvoa `cubic` (Chromiumin oletus, johon NaiveProxy perustuu).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Käytetään vain, kun `quic` on käytössä.
-
-</Callout>
-
-QUIC-istunnon alkuperäinen vastaanottoikkuna.
-
-Oletuksena käytetään arvoa `15 MB`.
-
 #### tls
 
 **Pakollinen**
@@ -136,3 +145,14 @@ Itse allekirjoitetut varmenteet muuttavat liikenteen käyttäytymistä merkittä
 ### Dial-kentät [#dial-fields]
 
 Katso lisätietoja kohdasta [Dial-kentät](/configuration/shared/dial/).
+
+### Vanhentuneet kentät [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Vanhentunut sing-box 1.15.0:ssa">
+
+Tätä kenttää tuetaan edelleen, kunnes se poistetaan sing-box 1.17.0:ssa.
+Käytä sen sijaan kenttää [`connection_receive_window`](#connection_receive_window).
+
+</Callout>

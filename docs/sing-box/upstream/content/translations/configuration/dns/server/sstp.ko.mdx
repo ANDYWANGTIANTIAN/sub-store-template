@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0부터" />
+
+### 구조
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### 필드
+
+#### endpoint
+
+**필수**
+
+[SSTP 클라이언트 엔드포인트](/configuration/endpoint/sstp-client/)의 태그입니다.
+
+DNS 쿼리는 엔드포인트를 통해 SSTP 서버가 알린 DNS 서버로 전송됩니다.
+
+#### accept_default_resolvers
+
+알린 검색 도메인 이외의 쿼리에도 VPN의 DNS 서버를 사용합니다.
+
+#### accept_search_domain
+
+단일 레이블 이름을 확인할 때 알린 각 검색 도메인을 순서대로 시도합니다.
+
+### 예시
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

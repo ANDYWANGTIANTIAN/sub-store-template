@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+### கட்டமைப்பு [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### புலங்கள் [#fields]
+
+#### endpoint
+
+**அவசியம்**
+
+[SSTP கிளையன்ட் எண்ட்பாயின்ட்](/configuration/endpoint/sstp-client/) இன் குறிச்சொல் (tag).
+
+DNS வினவல்கள் எண்ட்பாயின்ட் வழியாக SSTP சர்வர் விளம்பரப்படுத்திய DNS சர்வர்களுக்கு அனுப்பப்படுகின்றன.
+
+#### accept_default_resolvers
+
+விளம்பரப்படுத்தப்பட்ட search domain களுக்கு வெளியே உள்ள வினவல்களுக்கு VPN இன் DNS சர்வர்களைப் பயன்படுத்து.
+
+#### accept_search_domain
+
+ஒற்றை-லேபிள் பெயரைத் தீர்க்கும்போது, விளம்பரப்படுத்தப்பட்ட ஒவ்வொரு search domain ஐயும் வரிசையாக முயற்சி செய்.
+
+### எடுத்துக்காட்டு [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

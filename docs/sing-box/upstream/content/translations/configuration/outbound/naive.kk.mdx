@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Құрылым [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Dial өрістері
+
+  // Ескірген
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP сұрауларында жіберілетін қосымша тақыры
 
 #### stream_receive_window
 
-Ағынды басқару терезесі.
+Әр ағынның бастапқы қабылдау терезесі.
 
-`quic` қосулы кезде бастапқы QUIC ағынын қабылдау терезесін орнатады; әдепкі бойынша `6 MB` қолданылады.
+#### connection_receive_window
 
-Әйтпесе HTTP/2 сеансын қабылдау терезесін орнатады, ағынды қабылдау терезесі оның жартысына тең болады және әдепкі бойынша iOS жүйесінде `4 MB`, басқа платформаларда `128 MB` қолданылады.
+Қосылымдағы барлық ағындарға ортақ бастапқы қабылдау терезесі.
+
+sing-box 1.15.0 нұсқасына жаңартқанда [Көшіру](/migration/#migrate-naive-receive-windows) бөлімін қараңыз.
+
+#### connection_rotation_interval
+
+Осы аралықтан кейін жаңа сұраулар жаңа HTTP/2 немесе QUIC қосылымын пайдаланады.
+
+Әдепкі мәні Android жүйесінде `10m`, басқа платформаларда `30m`.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC кептелісті басқару алгоритмі.
 
 Әдепкі бойынша `cubic` қолданылады (NaiveProxy негізделген Chromium жүйесінің әдепкі мәні).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Тек `quic` қосулы кезде қолданылады.
-
-</Callout>
-
-Бастапқы QUIC сеансын қабылдау терезесі.
-
-Әдепкі бойынша `15 MB` қолданылады.
-
 #### tls
 
 **Міндетті**
@@ -136,3 +145,14 @@ TLS конфигурациясы; қараңыз: [TLS](/configuration/shared/tl
 ### Dial өрістері [#dial-fields]
 
 Толығырақ: [Dial өрістері](/configuration/shared/dial/).
+
+### Ескірген өрістер [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0 нұсқасында ескірді">
+
+Бұл өріс sing-box 1.17.0 нұсқасында жойылғанға дейін қолдауда болады.
+Оның орнына [`connection_receive_window`](#connection_receive_window) пайдаланыңыз.
+
+</Callout>

@@ -2,6 +2,13 @@
 title: שדות חיוג
 ---
 
+<Callout type="info" title="שינויים ב-sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="שינויים ב-sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: שדות חיוג
 
 #### inet4_bind_address
 
-כתובת ה-IPv4 לקישור (bind) אליה.
+<Callout type="info" title="שינויים ב-sing-box 1.15.0">
+
+כעת ניתן לציין קידומת CIDR כדי לבחור כתובת מקומית שתואמת לה.
+
+</Callout>
+
+כתובת או קידומת IPv4 לקישור (bind) אליה.
 
 #### inet6_bind_address
 
-כתובת ה-IPv6 לקישור (bind) אליה.
+<Callout type="info" title="שינויים ב-sing-box 1.15.0">
+
+כעת ניתן לציין קידומת CIDR כדי לבחור כתובת מקומית שתואמת לה.
+
+</Callout>
+
+כתובת או קידומת IPv6 לקישור (bind) אליה.
 
 #### bind_address_no_port
 

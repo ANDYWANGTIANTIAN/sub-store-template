@@ -2,6 +2,13 @@
 title: Dial Alanları
 ---
 
+<Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.14.0 sürümündeki değişiklikler">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Bağlanılacak ağ arabirimi.
 
 #### inet4_bind_address
 
-Bağlanılacak IPv4 adresi.
+<Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
+
+Artık bir CIDR öneki belirterek bu önekle eşleşen bir yerel adres seçebilirsiniz.
+
+</Callout>
+
+Bağlanılacak IPv4 adresi veya öneki.
 
 #### inet6_bind_address
 
-Bağlanılacak IPv6 adresi.
+<Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
+
+Artık bir CIDR öneki belirterek bu önekle eşleşen bir yerel adres seçebilirsiniz.
+
+</Callout>
+
+Bağlanılacak IPv6 adresi veya öneki.
 
 #### bind_address_no_port
 

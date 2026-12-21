@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Промени в sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Структура [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Полета за свързване
+
+  // Остаряло
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ title: Naive
 
 #### stream_receive_window
 
-Прозорец за контрол на потока.
+Начален приемен прозорец за всеки поток.
 
-Когато `quic` е активирано, задава началния приемен прозорец на QUIC потока и по подразбиране се използва `6 MB`.
+#### connection_receive_window
 
-В противен случай задава приемния прозорец на HTTP/2 сесията, като приемният прозорец на потока е половината от него; по подразбиране се използва `4 MB` в iOS и `128 MB` на останалите платформи.
+Начален приемен прозорец, споделен от всички потоци във връзката.
+
+Вижте [Миграция](/migration/#migrate-naive-receive-windows) при надграждане до sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+След изтичане на този интервал новите заявки използват нова HTTP/2 или QUIC връзка.
+
+По подразбиране се използва `10m` в Android и `30m` на останалите платформи.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ title: Naive
 
 По подразбиране се използва `cubic` (стойността по подразбиране в Chromium, на който се базира NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Използва се само когато `quic` е активирано.
-
-</Callout>
-
-Начален приемен прозорец на QUIC сесията.
-
-По подразбиране се използва `15 MB`.
-
 #### tls
 
 **Задължително**
@@ -136,3 +145,14 @@ TLS конфигурация, вижте [TLS](/configuration/shared/tls/#outbou
 ### Полета за свързване [#dial-fields]
 
 Вижте [Полета за свързване](/configuration/shared/dial/) за подробности.
+
+### Остарели полета [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Остаряло в sing-box 1.15.0">
+
+Това поле остава поддържано до премахването му в sing-box 1.17.0.
+Използвайте [`connection_receive_window`](#connection_receive_window) вместо него.
+
+</Callout>

@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### 構造
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // ダイヤルフィールド
+
+  // 非推奨
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTPリクエストで送信する追加ヘッダ。
 
 #### stream_receive_window
 
-フロー制御ウインドウ。
+各ストリームの初期受信ウインドウ。
 
-`quic`が有効な場合はQUICストリームの初期受信ウインドウを設定し、デフォルトでは`6 MB`が使用されます。
+#### connection_receive_window
 
-それ以外の場合はHTTP/2セッションの受信ウインドウを設定し、ストリームの受信ウインドウはその半分に設定されます。デフォルトではiOSで`4 MB`、その他のプラットフォームで`128 MB`が使用されます。
+接続上のすべてのストリームで共有される初期受信ウインドウ。
+
+sing-box 1.15.0にアップグレードする際は、[移行](/migration/#naive受信ウインドウの移行)を参照してください。
+
+#### connection_rotation_interval
+
+この間隔が経過すると、新しいリクエストには新しいHTTP/2またはQUIC接続が使用されます。
+
+デフォルトはAndroidで`10m`、その他のプラットフォームで`30m`です。
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC輻輳制御アルゴリズム。
 
 デフォルトでは`cubic`が使用されます（NaiveProxyのベースであるChromiumのデフォルト）。
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-`quic`が有効な場合にのみ使用されます。
-
-</Callout>
-
-QUICセッションの初期受信ウインドウ。
-
-デフォルトでは`15 MB`が使用されます。
-
 #### tls
 
 **必須**
@@ -136,3 +145,14 @@ TLS設定。[TLS](/configuration/shared/tls/#アウトバウンド)を参照し�
 ### ダイヤルフィールド
 
 詳細は[ダイヤルフィールド](/configuration/shared/dial/)を参照してください。
+
+### 非推奨フィールド
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0 で非推奨">
+
+このフィールドはsing-box 1.17.0で削除されるまでサポートされます。
+代わりに[`connection_receive_window`](#connection_receive_window)を使用してください。
+
+</Callout>

@@ -2,6 +2,12 @@
 title: پروٹوکول اسنف
 ---
 
+<Callout type="info" title="sing-box 1.15.0 میں تبدیلیاں">
+
+- ➕ [WireGuard اور Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0 میں تبدیلیاں">
 
 ➕ QUIC کے لیے QUIC کلائنٹ قسم شناخت حمایت  
@@ -17,18 +23,20 @@ title: پروٹوکول اسنف
 
 #### حمایت یافتہ پروٹوکولز [#supported-protocols]
 
-| نیٹ ورک |   پروٹوکول   | ڈومین نام  |      کلائنٹ       |
-|:-------:|:------------:|:-----------:|:----------------:|
-|   TCP   |    `http`    |    ہوسٹ    |        /         |
-|   TCP   |    `tls`     | سرور نام   |        /         |
-|   UDP   |    `quic`    | سرور نام   | QUIC کلائنٹ قسم  |
-|   UDP   |    `stun`    |     /      |        /         |
-| TCP/UDP |    `dns`     |     /      |        /         |
-| TCP/UDP | `bittorrent` |     /      |        /         |
-|   UDP   |    `dtls`    |     /      |        /         |
-|   TCP   |    `ssh`     |     /      | SSH کلائنٹ نام   |
-|   TCP   |    `rdp`     |     /      |        /         |
-|   UDP   |    `ntp`     |     /      |        /         |
+| نیٹ ورک |     پروٹوکول      | ڈومین نام  |      کلائنٹ       |
+|:-------:|:-----------------:|:-----------:|:----------------:|
+|   TCP   |      `http`       |    ہوسٹ    |        /         |
+|   TCP   |       `tls`       | سرور نام   |        /         |
+|   UDP   |      `quic`       | سرور نام   | QUIC کلائنٹ قسم  |
+|   UDP   |      `stun`       |     /      |   `tailscale`    |
+|   UDP   |    `wireguard`    |     /      |        /         |
+|   UDP   | `tailscale-disco` |     /      |   `tailscale`    |
+| TCP/UDP |       `dns`       |     /      |        /         |
+| TCP/UDP |   `bittorrent`    |     /      |        /         |
+|   UDP   |      `dtls`       |     /      |        /         |
+|   TCP   |       `ssh`       |     /      | SSH کلائنٹ نام   |
+|   TCP   |       `rdp`       |     /      |        /         |
+|   UDP   |       `ntp`       |     /      |        /         |
 
 |       QUIC کلائنٹ        |    قسم     |
 |:------------------------:|:----------:|

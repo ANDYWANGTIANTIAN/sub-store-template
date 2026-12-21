@@ -4,6 +4,7 @@ title: ルートルール
 
 <Callout type="info" title="sing-box 1.15.0での変更">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: ルートルール
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Linux、Windows、およびmacOSでのみサポートされています。
 
 デフォルトインターフェイスのアドレスにマッチします。
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+デフォルトゲートウェイのMACアドレスにマッチします。
+
 #### wifi_ssid
 
 Wi-Fi SSIDにマッチします。
@@ -512,7 +522,9 @@ Wi-Fi BSSIDにマッチします。
 | `masque-client` | サーバがアドバタイズするルート |
 | `masque-server` | クライアントに割り当てられたアドレスとクライアントがアドバタイズするルート |
 | `ikev2-client` | ネゴシエートされたルートとスプリットDNSドメイン |
+| `sstp-client`  | ネゴシエートされたルート、ピアおよびDNSアドレス、検索ドメイン |
 | `ikev2-server` | クライアントに割り当てられたアドレス |
+| `sstp-server`  | クライアントに割り当てられたアドレス |
 | `bridge`    | マシンのローカルアドレスを除くすべてのアドレス（[事前マッチ](/configuration/shared/pre-match/)でのみ） |
 
 #### dns_server_address
@@ -530,6 +542,7 @@ Wi-Fi BSSIDにマッチします。
 | `openvpn`     | VPNサーバからプッシュされたDNSサーバ    |
 | `openconnect` | VPNサーバからプッシュされたDNSサーバ    |
 | `ikev2`       | VPNサーバからプッシュされたDNSサーバ    |
+| `sstp`        | SSTPでネゴシエートされたDNSサーバ    |
 
 #### dns_search_domain
 
@@ -546,6 +559,7 @@ Wi-Fi BSSIDにマッチします。
 | `openvpn`     | VPNサーバからプッシュされた検索ドメイン    |
 | `openconnect` | VPNサーバからプッシュされた検索ドメイン    |
 | `ikev2`       | VPNサーバからプッシュされたスプリットDNSドメイン |
+| `sstp`        | VPNサーバからアドバタイズされた検索ドメイン |
 
 #### source_mac_address
 

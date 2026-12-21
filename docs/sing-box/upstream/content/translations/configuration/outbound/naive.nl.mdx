@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Wijzigingen in sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Structuur [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Verbindingsvelden
+
+  // Verouderd
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Extra headers om in HTTP-verzoeken te verzenden.
 
 #### stream_receive_window
 
-Het venster voor flow control.
+Initieel ontvangstvenster voor elke stream.
 
-Als `quic` is ingeschakeld, stelt dit het initiële ontvangstvenster van de QUIC-stream in. Standaard wordt `6 MB` gebruikt.
+#### connection_receive_window
 
-Anders stelt dit het ontvangstvenster van de HTTP/2-sessie in en wordt het ontvangstvenster van de stream op de helft daarvan gezet. Standaard wordt `4 MB` gebruikt op iOS en `128 MB` op andere platforms.
+Initieel ontvangstvenster dat wordt gedeeld door alle streams op een verbinding.
+
+Zie [Migratie](/migration/#migrate-naive-receive-windows) bij het upgraden naar sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Na dit interval gebruiken nieuwe verzoeken een nieuwe HTTP/2- of QUIC-verbinding.
+
+Standaard `10m` op Android en `30m` op andere platforms.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC-algoritme voor congestiebeheer.
 
 Standaard wordt `cubic` gebruikt (de standaard van Chromium, waarop NaiveProxy is gebaseerd).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Wordt alleen gebruikt als `quic` is ingeschakeld.
-
-</Callout>
-
-Het initiële ontvangstvenster van de QUIC-sessie.
-
-Standaard wordt `15 MB` gebruikt.
-
 #### tls
 
 **Vereist**
@@ -136,3 +145,14 @@ Zelfondertekende certificaten veranderen het verkeersgedrag aanzienlijk, wat het
 ### Verbindingsvelden [#dial-fields]
 
 Zie [Verbindingsvelden](/configuration/shared/dial/) voor meer informatie.
+
+### Verouderde velden [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Verouderd in sing-box 1.15.0">
+
+Dit veld blijft ondersteund totdat het wordt verwijderd in sing-box 1.17.0.
+Gebruik in plaats daarvan [`connection_receive_window`](#connection_receive_window).
+
+</Callout>

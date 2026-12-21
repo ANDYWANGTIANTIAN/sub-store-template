@@ -4,6 +4,7 @@ title: Regra de DNS
 
 <Callout type="info" title="Alterações no sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Regra de DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Suportado apenas em Linux, Windows e macOS.
 
 Corresponde ao endereço da interface predefinida.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Desde o sing-box 1.15.0" />
+
+Corresponde ao endereço MAC do gateway predefinido.
+
 #### source_mac_address
 
 <Callout type="info" title="Desde o sing-box 1.14.0" />
@@ -588,6 +598,7 @@ Corresponde aos domínios preferidos dos servidores DNS especificados.
 | `openvpn`     | Corresponde ao DNS dividido e aos domínios de pesquisa enviados pelo servidor VPN                  |
 | `openconnect` | Corresponde ao DNS dividido e aos domínios de pesquisa enviados pelo servidor VPN                  |
 | `ikev2`       | Corresponde aos domínios de DNS dividido enviados pelo servidor VPN                             |
+| `sstp`        | Corresponde aos domínios de pesquisa anunciados pelo servidor VPN |
 | `resolved`    | Corresponde ao DNS dividido e aos domínios de pesquisa das ligações do systemd-resolved               |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Corresponde aos endereços dos servidores DNS especificados.
 | `openvpn`     | Corresponde aos servidores DNS enviados pelo servidor VPN    |
 | `openconnect` | Corresponde aos servidores DNS enviados pelo servidor VPN    |
 | `ikev2`       | Corresponde aos servidores DNS enviados pelo servidor VPN    |
+| `sstp`        | Corresponde aos servidores DNS negociados através de SSTP |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Corresponde aos domínios de pesquisa dos servidores DNS especificados.
 | `openvpn`     | Corresponde aos domínios de pesquisa enviados pelo servidor VPN    |
 | `openconnect` | Corresponde aos domínios de pesquisa enviados pelo servidor VPN    |
 | `ikev2`       | Corresponde aos domínios de DNS dividido enviados pelo servidor VPN |
+| `sstp`        | Corresponde aos domínios de pesquisa anunciados pelo servidor VPN |
 
 #### wifi_ssid
 

@@ -1,0 +1,129 @@
+---
+title: SSTP Sunucusu
+---
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+`sstp-server` uç noktası bir [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) sunucusudur.
+
+## Yapı [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Listen alanları
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT alanları
+}
+```
+
+## Listen alanları [#listen-fields]
+
+Ayrıntılar için [Listen alanları](/configuration/shared/listen/) bölümüne bakın.
+
+`listen_port`, SSTP için TCP bağlantı noktasıdır. Varsayılan değer `443`’tür.
+
+## Alanlar [#fields]
+
+### tls
+
+**Zorunlu**
+
+TLS yapılandırması, bkz. [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS ve PEAP, SSTP ile aynı sunucu sertifikasını kullanır.
+
+### address
+
+**Zorunlu**
+
+Önek uzunluklarıyla birlikte tünel adresleri. Sunucu belirtilen her adresi kendisi kullanır ve istemcilere ilgili önekte kalan adreslerden atama yapar.
+
+### users
+
+PPP kimlik doğrulaması için kullanıcı adları ve parolalar. [auth_user](/configuration/route/rule/#auth_user) yönlendirme kuralı, kimliği doğrulanan kullanıcının adını kullanabilir.
+
+### users.address
+
+Kullanıcıya ayrılmış, [address](#address) içindeki IP öneklerinin listesi.
+
+### auth_methods
+
+Tercih sırasına göre [PPP kimlik doğrulama yöntemleri](/configuration/endpoint/sstp-client/#auth_methods).
+
+PPP kimlik doğrulamasını zorunlu kılmak için [users](#users) veya [eap_tls](#eap_tls) alanını yapılandırın.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS istemci kimlik doğrulaması için PEM biçiminde güvenilen CA sertifikaları veya PEM dosyalarının yolları.
+
+`eap_tls` ayarlandığında zorunludur.
+
+### mppe
+
+PPP görüşmesi sırasında Microsoft Noktadan Noktaya Şifreleme (MPPE) ister.
+
+### advertise_routes
+
+DHCPv4 sınıfsız statik rotaları ve IPv6 yönlendirici duyuruları aracılığıyla istemcilere duyurulacak IP öneklerinin listesi.
+
+### dns
+
+İstemcilere duyurulacak DNS sunucusu adresleri.
+
+### search_domains
+
+İstemcilere duyurulacak DNS arama etki alanları.
+
+### wins
+
+İstemcilere duyurulacak Windows İnternet Adı Hizmeti (WINS) sunucularının IPv4 adresleri.
+
+### system
+
+Sistem arayüzünü kullanır.
+
+Ayrıcalık gerektirir.
+
+### name
+
+Sistem arayüzü için özel arayüz adı.
+
+### mtu
+
+Bayt cinsinden en büyük PPP yükü boyutu.
+
+## UDP NAT alanları [#udp-nat-fields]
+
+Ayrıntılar için [UDP NAT alanları](/configuration/shared/udp-nat/) bölümüne bakın.

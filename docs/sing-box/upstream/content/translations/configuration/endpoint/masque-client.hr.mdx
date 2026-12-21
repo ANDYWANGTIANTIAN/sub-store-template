@@ -22,6 +22,7 @@ Krajnja točka `masque-client` je klijent za IP proxy preko HTTP-a ([RFC 9484](h
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
   "capsule_include_context_id": true,
   "tls": {},
@@ -95,6 +96,10 @@ Kada je `2`, [polja za QUIC](#quic-fields) zamjenjuju se [poljima za HTTP2](#htt
 ### disable_version_fallback
 
 Onemogućuje automatski povratak na nižu verziju HTTP-a.
+
+### connection_rotation_interval
+
+Za rotaciju HTTP/2 i HTTP/3 veza pogledajte [HTTP klijent](/configuration/shared/http-client/#connection_rotation_interval).
 
 ### http2_connect_mode
 

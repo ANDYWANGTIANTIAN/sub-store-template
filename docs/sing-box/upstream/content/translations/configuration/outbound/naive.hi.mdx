@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0 में बदलाव">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### संरचना [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // डायल फ़ील्ड
+
+  // अप्रचलित
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP रिक्वेस्ट में भेजने के लिए अ�
 
 #### stream_receive_window
 
-फ़्लो कंट्रोल विंडो।
+हर स्ट्रीम के लिए शुरुआती रिसीव विंडो।
 
-`quic` चालू होने पर, यह शुरुआती QUIC स्ट्रीम रिसीव विंडो सेट करता है, और डिफ़ॉल्ट रूप से `6 MB` इस्तेमाल होता है।
+#### connection_receive_window
 
-वरना, यह HTTP/2 सत्र रिसीव विंडो सेट करता है, स्ट्रीम रिसीव विंडो इसकी आधी सेट होती है, और डिफ़ॉल्ट रूप से iOS पर `4 MB`, अन्य प्लैटफ़ॉर्म पर `128 MB` इस्तेमाल होता है।
+किसी कनेक्शन की सभी स्ट्रीम द्वारा साझा की जाने वाली शुरुआती रिसीव विंडो।
+
+sing-box 1.15.0 में अपग्रेड करते समय [माइग्रेशन](/migration/#migrate-naive-receive-windows) देखें।
+
+#### connection_rotation_interval
+
+इस अंतराल के बाद, नए अनुरोध नया HTTP/2 या QUIC कनेक्शन इस्तेमाल करते हैं।
+
+डिफ़ॉल्ट रूप से Android पर `10m` और अन्य प्लैटफ़ॉर्म पर `30m` होता है।
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC कंजेशन कंट्रोल एल्गोरिदम।
 
 डिफ़ॉल्ट रूप से `cubic` इस्तेमाल होता है (Chromium का डिफ़ॉल्ट, जिस पर NaiveProxy आधारित है)।
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-केवल `quic` चालू होने पर इस्तेमाल होता है।
-
-</Callout>
-
-शुरुआती QUIC सत्र रिसीव विंडो।
-
-डिफ़ॉल्ट रूप से `15 MB` इस्तेमाल होता है।
-
 #### tls
 
 **ज़रूरी**
@@ -136,3 +145,14 @@ TLS कॉन्फ़िगरेशन, [TLS](/configuration/shared/tls/#outbo
 ### डायल फ़ील्ड [#dial-fields]
 
 विवरण के लिए [डायल फ़ील्ड](/configuration/shared/dial/) देखें।
+
+### अप्रचलित फ़ील्ड [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0 में अप्रचलित">
+
+यह फ़ील्ड sing-box 1.17.0 में हटाए जाने तक समर्थित रहेगा।
+इसकी जगह [`connection_receive_window`](#connection_receive_window) इस्तेमाल करें।
+
+</Callout>

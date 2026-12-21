@@ -1,0 +1,140 @@
+---
+title: Клієнт SSTP
+---
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+Кінцева точка `sstp-client` — клієнт [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Структура [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // Поля UDP NAT
+  ... // Поля підключення
+}
+```
+
+## Поля [#fields]
+
+### server
+
+**Обов’язково**
+
+Адреса сервера SSTP.
+
+### server_port
+
+Порт сервера SSTP.
+
+### host
+
+HTTP-заголовок `Host`.
+
+### tls
+
+**Обов’язково**
+
+Конфігурація TLS, див. [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Облікові дані для парольної автентифікації PPP. Імʼя користувача може містити домен Windows.
+
+### identity
+
+Зовнішній ідентифікатор EAP.
+
+### auth_methods
+
+Методи автентифікації PPP у порядку пріоритету.
+
+| Значення | Метод |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 з EAP-MSCHAPv2 або EAP-TLS |
+
+### eap_tls
+
+Конфігурація TLS для EAP-TLS і PEAP.
+
+#### server_name, insecure
+
+Імʼя сервера та параметри перевірки сертифіката для внутрішнього TLS-зʼєднання, див. [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Довірені сертифікати CA у форматі PEM або шляхи до PEM-файлів.
+
+#### client_certificate, client_certificate_path
+
+Ланцюжок сертифікатів клієнта у форматі PEM або шлях до ланцюжка. Обов’язково для EAP-TLS.
+
+#### client_key, client_key_path
+
+Закритий ключ клієнта у форматі PEM або шлях до ключа. Обов’язково для EAP-TLS.
+
+### mppe
+
+Запитувати Microsoft Point-to-Point Encryption (MPPE) під час узгодження PPP.
+
+### system
+
+Використовувати системний інтерфейс.
+
+Потрібні привілеї.
+
+### name
+
+Користувацьке імʼя системного інтерфейсу.
+
+### mtu
+
+Максимальний розмір корисного навантаження PPP у байтах.
+
+### on_demand
+
+Дозволити відключення кінцевої точки за потреби.
+
+## Поля UDP NAT [#udp-nat-fields]
+
+Докладніше див. у розділі [Поля UDP NAT](/configuration/shared/udp-nat/).
+
+## Поля підключення [#dial-fields]
+
+Докладніше див. у розділі [Поля підключення](/configuration/shared/dial/).

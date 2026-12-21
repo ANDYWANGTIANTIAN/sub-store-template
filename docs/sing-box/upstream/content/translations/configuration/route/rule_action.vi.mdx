@@ -2,6 +2,14 @@
 title: Hành động quy tắc
 ---
 
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+- ➕ [resolve.route_only](#route_only)
+- ⚠️ [tls_fragment](#tls_fragment)
+- ⏳ [tls_record_fragment](#tls_record_fragment)
+
+</Callout>
+
 <Callout type="info" title="Thay đổi trong sing-box 1.13.0">
 
 - ➕ [bypass](#bypass)
@@ -153,11 +161,13 @@ Không khả dụng khi `method` được đặt thành drop.
   "udp_disable_domain_unmapping": false,
   "udp_connect": false,
   "udp_timeout": "",
-  "tls_fragment": false,
+  "tls_fragment": "",
   "tls_fragment_fallback_delay": "",
-  "tls_record_fragment": false,
   "tls_spoof": "",
-  "tls_spoof_method": ""
+  "tls_spoof_method": "",
+
+  // Không còn khuyến nghị sử dụng
+  "tls_record_fragment": false
 }
 ```
 
@@ -220,27 +230,19 @@ Nếu chưa nhận diện giao thức, các cổng sau sẽ mặc định đư�
 
 Phân mảnh quá trình bắt tay TLS để vượt tường lửa.
 
-Tính năng này nhằm vượt qua các tường lửa đơn giản dựa trên **khớp gói tin văn bản thuần**,
-và không nên dùng để vượt kiểm duyệt thực sự.
-
-Do hiệu năng kém, hãy thử `tls_record_fragment` trước và chỉ áp dụng cho các tên máy chủ đã biết bị chặn.
-
-Trên Linux, nền tảng Apple và Windows (yêu cầu quyền quản trị viên),
-thời gian chờ có thể được tự động phát hiện. Nếu không, sẽ chuyển sang
-chờ một khoảng thời gian cố định do `tls_fragment_fallback_delay` chỉ định.
-
-Ngoài ra, nếu thời gian chờ thực tế nhỏ hơn 20ms, cũng sẽ chuyển sang chờ thời gian cố định,
-vì đích được coi là cục bộ hoặc đứng sau proxy trong suốt.
+Xem [`fragment`](/configuration/shared/tls/#fragment) trong TLS outbound để biết chi tiết.
 
 #### tls_fragment_fallback_delay
 
-Giá trị dự phòng được dùng khi phân đoạn TLS không thể tự động xác định thời gian chờ.
-
-Mặc định sử dụng `500ms`.
+Xem [`fragment_fallback_delay`](/configuration/shared/tls/#fragment_fallback_delay) trong TLS outbound để biết chi tiết.
 
 #### tls_record_fragment
 
-Phân mảnh quá trình bắt tay TLS thành nhiều bản ghi TLS để vượt tường lửa.
+<Callout type="error" title="Ngừng hỗ trợ trong sing-box 1.15.0">
+
+`tls_record_fragment` đã ngừng hỗ trợ và sẽ bị xóa trong sing-box 1.17.0, xem [Di chuyển](/migration/#migrate-tls-fragmentation-options).
+
+</Callout>
 
 #### tls_spoof
 
@@ -299,6 +301,7 @@ Mặc định sử dụng `300ms`.
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -307,7 +310,7 @@ Mặc định sử dụng `300ms`.
 }
 ```
 
-`resolve` phân giải đích của yêu cầu từ tên miền sang địa chỉ IP.
+Phân giải tên miền đích sang địa chỉ IP.
 
 #### server
 
@@ -318,6 +321,14 @@ Chỉ định tag máy chủ DNS để sử dụng thay vì chọn thông qua đ
 Chiến lược phân giải DNS, các giá trị khả dụng là: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Mặc định sử dụng `dns.strategy`.
+
+#### route_only
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Sử dụng các địa chỉ IP đã phân giải để định tuyến và gửi tên miền đích tới các proxy hỗ trợ tính năng này.
+
+Proxy có thể phân giải tên miền sang một địa chỉ IP khác.
 
 #### disable_cache
 

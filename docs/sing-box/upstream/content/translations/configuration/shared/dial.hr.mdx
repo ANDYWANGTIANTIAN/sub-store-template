@@ -2,6 +2,13 @@
 title: Polja za povezivanje
 ---
 
+<Callout type="info" title="Promjene u verziji sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Promjene u verziji sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Mrežno sučelje za povezivanje.
 
 #### inet4_bind_address
 
-IPv4 adresa za povezivanje.
+<Callout type="info" title="Promjene u verziji sing-box 1.15.0">
+
+Sada možete navesti CIDR prefiks za odabir odgovarajuće lokalne adrese.
+
+</Callout>
+
+IPv4 adresa ili prefiks za povezivanje.
 
 #### inet6_bind_address
 
-IPv6 adresa za povezivanje.
+<Callout type="info" title="Promjene u verziji sing-box 1.15.0">
+
+Sada možete navesti CIDR prefiks za odabir odgovarajuće lokalne adrese.
+
+</Callout>
+
+IPv6 adresa ili prefiks za povezivanje.
 
 #### bind_address_no_port
 

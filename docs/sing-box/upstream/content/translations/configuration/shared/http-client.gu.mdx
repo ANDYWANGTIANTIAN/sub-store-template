@@ -17,6 +17,7 @@ title: HTTP ક્લાયન્ટ
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2 ફીલ્ડ
@@ -61,6 +62,7 @@ title: HTTP ક્લાયન્ટ
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2 ફીલ્ડ
 * QUIC ફીલ્ડ
 * `tls.engine`
@@ -69,7 +71,7 @@ title: HTTP ક્લાયન્ટ
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP વર્ઝન.
 #### disable_version_fallback
 
 નીચલા HTTP વર્ઝન પર આપમેળે ફૉલબૅક અક્ષમ કરો.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0 થી" />
+
+આ અંતરાલ પછી, આગામી HTTP/2 અથવા HTTP/3 વિનંતી નવું કનેક્શન વાપરે છે.
+
+ડિફૉલ્ટ રૂપે અક્ષમ.
 
 #### headers
 

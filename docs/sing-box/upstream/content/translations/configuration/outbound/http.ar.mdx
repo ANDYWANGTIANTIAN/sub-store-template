@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // حقول HTTP2 / حقول QUIC
@@ -75,6 +76,12 @@ title: HTTP
 <Callout type="info" title="منذ sing-box 1.15.0" />
 
 تعطيل الرجوع التلقائي إلى إصدار HTTP أقدم.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+راجع [عميل HTTP](/configuration/shared/http-client/#connection_rotation_interval) لتدوير اتصالات HTTP/2 وHTTP/3.
 
 #### tls
 

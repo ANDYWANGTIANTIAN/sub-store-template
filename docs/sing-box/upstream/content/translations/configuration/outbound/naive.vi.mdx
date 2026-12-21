@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Cấu trúc [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Trường Dial
+
+  // Không còn khuyến nghị sử dụng
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Các tiêu đề bổ sung gửi trong yêu cầu HTTP.
 
 #### stream_receive_window
 
-Cửa sổ kiểm soát luồng.
+Cửa sổ nhận ban đầu cho mỗi luồng.
 
-Khi bật `quic`, tùy chọn này đặt cửa sổ nhận luồng QUIC ban đầu và mặc định sử dụng `6 MB`.
+#### connection_receive_window
 
-Ngược lại, nó đặt cửa sổ nhận phiên HTTP/2, cửa sổ nhận luồng bằng một nửa giá trị đó, và mặc định sử dụng `4 MB` trên iOS, `128 MB` trên các nền tảng khác.
+Cửa sổ nhận ban đầu được chia sẻ bởi tất cả các luồng trên một kết nối.
+
+Xem [Di chuyển](/migration/#migrate-naive-receive-windows) khi nâng cấp lên sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Sau khoảng thời gian này, các yêu cầu mới sẽ sử dụng kết nối HTTP/2 hoặc QUIC mới.
+
+Mặc định là `10m` trên Android và `30m` trên các nền tảng khác.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Thuật toán kiểm soát tắc nghẽn QUIC.
 
 Mặc định sử dụng `cubic` (mặc định của Chromium, nền tảng của NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Chỉ được dùng khi bật `quic`.
-
-</Callout>
-
-Cửa sổ nhận phiên QUIC ban đầu.
-
-Mặc định sử dụng `15 MB`.
-
 #### tls
 
 **Bắt buộc**
@@ -136,3 +145,14 @@ Chứng chỉ tự ký làm thay đổi đáng kể hành vi lưu lượng, làm
 ### Trường Dial [#dial-fields]
 
 Xem [Trường Dial](/configuration/shared/dial/) để biết chi tiết.
+
+### Các trường đã ngừng hỗ trợ [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Ngừng hỗ trợ trong sing-box 1.15.0">
+
+Trường này vẫn được hỗ trợ cho đến khi bị xóa trong sing-box 1.17.0.
+Sử dụng [`connection_receive_window`](#connection_receive_window) thay thế.
+
+</Callout>

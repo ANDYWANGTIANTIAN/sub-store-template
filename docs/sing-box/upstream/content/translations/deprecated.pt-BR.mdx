@@ -22,6 +22,19 @@ use uma string de duração (como `"300ms"`) em seu lugar.
 
 O formato antigo será removido no sing-box 1.17.0.
 
+#### Opções legadas de fragmentação TLS [#legacy-tls-fragmentation-options]
+
+Os valores booleanos de `fragment` e `tls_fragment`, bem como as opções `record_fragment` e `tls_record_fragment`,
+estão obsoletos; consulte [Migração](/migration/#migrate-tls-fragmentation-options).
+
+Os formatos antigos serão removidos no sing-box 1.17.0.
+
+#### Opção `quic_session_receive_window` do Naive [#naive-quic_session_receive_window-option]
+
+A opção `quic_session_receive_window` da [saída Naive](/configuration/outbound/naive/#quic_session_receive_window)
+está obsoleta e será removida no sing-box 1.17.0.
+Use `connection_receive_window` em seu lugar. Consulte [Migração](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### Serviços CCM e OCM

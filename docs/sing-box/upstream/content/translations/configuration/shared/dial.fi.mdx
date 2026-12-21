@@ -2,6 +2,13 @@
 title: Dial-kentät
 ---
 
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Muutokset sing-box 1.14.0:ssa">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Verkkoliitäntä, johon sidotaan.
 
 #### inet4_bind_address
 
-IPv4-osoite, johon sidotaan.
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+Voit nyt määrittää CIDR-etuliitteen, jolloin valitaan sitä vastaava paikallinen osoite.
+
+</Callout>
+
+IPv4-osoite tai -etuliite, johon sidotaan.
 
 #### inet6_bind_address
 
-IPv6-osoite, johon sidotaan.
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+Voit nyt määrittää CIDR-etuliitteen, jolloin valitaan sitä vastaava paikallinen osoite.
+
+</Callout>
+
+IPv6-osoite tai -etuliite, johon sidotaan.
 
 #### bind_address_no_port
 

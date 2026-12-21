@@ -22,6 +22,19 @@ vietoj jos naudokite trukmės eilutę (pvz., `"300ms"`).
 
 Senasis formatas bus pašalintas sing-box 1.17.0 versijoje.
 
+#### Senosios TLS skaidymo parinktys [#legacy-tls-fragmentation-options]
+
+Loginės `fragment` ir `tls_fragment` reikšmės, taip pat parinktys `record_fragment` ir `tls_record_fragment`
+yra nebenaudotinos; žr. [Perkėlimas](/migration/#migrate-tls-fragmentation-options).
+
+Senieji formatai bus pašalinti sing-box 1.17.0 versijoje.
+
+#### Naive `quic_session_receive_window` parinktis [#naive-quic_session_receive_window-option]
+
+[Naive išeinančiojo ryšio](/configuration/outbound/naive/#quic_session_receive_window) parinktis `quic_session_receive_window`
+yra nebenaudotina ir bus pašalinta sing-box 1.17.0 versijoje.
+Vietoj jos naudokite `connection_receive_window`. Žr. [Perkėlimas](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### CCM ir OCM paslaugos

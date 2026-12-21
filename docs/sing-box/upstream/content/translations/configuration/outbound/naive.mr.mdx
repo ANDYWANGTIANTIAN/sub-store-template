@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0 मधील बदल">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### रचना [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // डायल फील्ड
+
+  // कालबाह्य
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP विनंत्यांमध्ये पाठवायचे अत�
 
 #### stream_receive_window
 
-फ्लो कंट्रोल विंडो.
+प्रत्येक स्ट्रीमसाठी प्रारंभिक रिसीव्ह विंडो.
 
-`quic` सक्षम असताना, ते प्रारंभिक QUIC स्ट्रीम रिसीव्ह विंडो सेट करते, आणि डिफॉल्टनुसार `6 MB` वापरले जाते.
+#### connection_receive_window
 
-अन्यथा, ते HTTP/2 सत्र रिसीव्ह विंडो सेट करते, स्ट्रीम रिसीव्ह विंडो त्याच्या निम्मी सेट केली जाते, आणि डिफॉल्टनुसार iOS वर `4 MB`, इतर प्लॅटफॉर्मवर `128 MB` वापरले जाते.
+एका कनेक्शनवरील सर्व स्ट्रीमद्वारे सामायिक केलेली प्रारंभिक रिसीव्ह विंडो.
+
+sing-box 1.15.0 वर अपग्रेड करताना [स्थलांतर](/migration/#migrate-naive-receive-windows) पहा.
+
+#### connection_rotation_interval
+
+या कालावधीनंतर, नवीन विनंत्या नवीन HTTP/2 किंवा QUIC कनेक्शन वापरतात.
+
+डिफॉल्टनुसार Android वर `10m` आणि इतर प्लॅटफॉर्मवर `30m`.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC कंजेशन कंट्रोल अल्गोरिदम.
 
 डिफॉल्टनुसार `cubic` वापरले जाते (Chromium चा डिफॉल्ट, ज्यावर NaiveProxy आधारित आहे).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-फक्त `quic` सक्षम असताना वापरले जाते.
-
-</Callout>
-
-प्रारंभिक QUIC सत्र रिसीव्ह विंडो.
-
-डिफॉल्टनुसार `15 MB` वापरले जाते.
-
 #### tls
 
 **आवश्यक**
@@ -136,3 +145,14 @@ TLS कॉन्फिगरेशन, [TLS](/configuration/shared/tls/#outbound
 ### डायल फील्ड [#dial-fields]
 
 तपशीलांसाठी [डायल फील्ड](/configuration/shared/dial/) पहा.
+
+### कालबाह्य फील्ड [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0 मध्ये कालबाह्य">
+
+हे फील्ड sing-box 1.17.0 मध्ये काढून टाकले जाईपर्यंत समर्थित राहील.
+त्याऐवजी [`connection_receive_window`](#connection_receive_window) वापरा.
+
+</Callout>

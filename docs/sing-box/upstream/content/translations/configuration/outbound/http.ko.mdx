@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2 필드 / QUIC 필드
@@ -75,6 +76,12 @@ HTTP 버전입니다.
 <Callout type="info" title="sing-box 1.15.0부터" />
 
 하위 HTTP 버전으로의 자동 폴백을 비활성화합니다.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0부터" />
+
+HTTP/2 및 HTTP/3 연결 로테이션에 대해서는 [HTTP 클라이언트](/configuration/shared/http-client/#connection_rotation_interval)를 참조하세요.
 
 #### tls
 

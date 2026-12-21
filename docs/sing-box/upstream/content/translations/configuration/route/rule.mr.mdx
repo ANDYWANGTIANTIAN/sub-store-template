@@ -4,6 +4,7 @@ title: रूट नियम
 
 <Callout type="info" title="sing-box 1.15.0 मधील बदल">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: रूट नियम
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Clash मोड जुळवा.
 
 डिफॉल्ट इंटरफेस ॲड्रेस जुळवा.
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 पासून" />
+
+डिफॉल्ट गेटवेचा MAC ॲड्रेस जुळवा.
+
 #### wifi_ssid
 
 WiFi SSID जुळवा.
@@ -513,7 +523,9 @@ WiFi BSSID जुळवा.
 | `masque-client` | सर्व्हरने जाहीर केलेले रूट जुळवा |
 | `masque-server` | क्लायंटना दिलेले ॲड्रेस आणि क्लायंटनी जाहीर केलेले रूट जुळवा |
 | `ikev2-client` | नेगोशिएट केलेले रूट आणि split DNS डोमेन जुळवा |
+| `sstp-client`  | वाटाघाटीत ठरलेले मार्ग, पीअर आणि DNS सर्व्हरचे पत्ते व शोध डोमेन जुळवा |
 | `ikev2-server` | क्लायंटना दिलेले ॲड्रेस जुळवा |
+| `sstp-server`  | क्लायंटना दिलेले ॲड्रेस जुळवा |
 | `bridge`    | मशीनचे लोकल ॲड्रेस वगळून सर्व ॲड्रेस जुळवा, फक्त [प्री-मॅच](/configuration/shared/pre-match/) मध्ये |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ WiFi BSSID जुळवा.
 | `openvpn`     | VPN सर्व्हरने पुश केलेले DNS सर्व्हर जुळवा    |
 | `openconnect` | VPN सर्व्हरने पुश केलेले DNS सर्व्हर जुळवा    |
 | `ikev2`       | VPN सर्व्हरने पुश केलेले DNS सर्व्हर जुळवा    |
+| `sstp`        | SSTP द्वारे ठरलेले DNS सर्व्हर जुळवा |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ WiFi BSSID जुळवा.
 | `openvpn`     | VPN सर्व्हरने पुश केलेले सर्च डोमेन जुळवा    |
 | `openconnect` | VPN सर्व्हरने पुश केलेले सर्च डोमेन जुळवा    |
 | `ikev2`       | VPN सर्व्हरने पुश केलेले split DNS डोमेन जुळवा |
+| `sstp`        | VPN सर्व्हरने जाहीर केलेले शोध डोमेन जुळवा |
 
 #### source_mac_address
 

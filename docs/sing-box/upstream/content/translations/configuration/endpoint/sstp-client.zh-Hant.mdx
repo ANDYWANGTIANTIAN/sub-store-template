@@ -1,0 +1,140 @@
+---
+title: SSTP 用戶端
+---
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+`sstp-client` 端點是 [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) 用戶端。
+
+## 結構
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT 欄位
+  ... // 撥號欄位
+}
+```
+
+## 欄位
+
+### server
+
+**必填**
+
+SSTP 伺服器位址。
+
+### server_port
+
+SSTP 伺服器連接埠。
+
+### host
+
+HTTP `Host` 標頭。
+
+### tls
+
+**必填**
+
+TLS 設定，請參閱 [TLS](/configuration/shared/tls/#出站)。
+
+### username, password
+
+以密碼為基礎的 PPP 驗證憑證。使用者名稱可以包含 Windows 網域。
+
+### identity
+
+外層 EAP 身分。
+
+### auth_methods
+
+依偏好順序排列的 PPP 驗證方式。
+
+| 值 | 方式 |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | 搭配 EAP-MSCHAPv2 或 EAP-TLS 的 PEAPv0 |
+
+### eap_tls
+
+EAP-TLS 與 PEAP 使用的 TLS 設定。
+
+#### server_name, insecure
+
+內層 TLS 連線的伺服器名稱與憑證驗證設定，請參閱 [TLS](/configuration/shared/tls/#出站)。
+
+#### certificate, certificate_path
+
+受信任的 CA 憑證，PEM 格式，或 PEM 檔案路徑。
+
+#### client_certificate, client_certificate_path
+
+用戶端憑證鏈，PEM 格式，或憑證鏈路徑。EAP-TLS 必填。
+
+#### client_key, client_key_path
+
+用戶端私密金鑰，PEM 格式，或私密金鑰路徑。EAP-TLS 必填。
+
+### mppe
+
+在 PPP 協商期間要求 Microsoft 點對點加密（MPPE）。
+
+### system
+
+使用系統介面。
+
+需要特權。
+
+### name
+
+系統介面的自訂介面名稱。
+
+### mtu
+
+PPP 酬載的最大位元組數。
+
+### on_demand
+
+允許端點在必要時中斷連線。
+
+## UDP NAT 欄位
+
+詳情請參閱 [UDP NAT 欄位](/configuration/shared/udp-nat/)。
+
+## 撥號欄位
+
+詳情請參閱[撥號欄位](/configuration/shared/dial/)。

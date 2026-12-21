@@ -47,6 +47,85 @@ a `gvisor` vagy `mixed` konfigurálása nélküle elavulási figyelmeztetést v�
 </Tab>
 </Tabs>
 
+### A TLS-darabolási beállítások átállítása [#migrate-tls-fragmentation-options]
+
+A sing-box 1.15.0 verziójától a TLS-darabolás módját a [`fragment`](/configuration/shared/tls/#fragment)
+és a [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) beállítás határozza meg.
+
+<Tabs items={["Elavult", "Átállított"]}>
+<Tab value="Elavult">
+
+```json
+{
+  "tls": {
+    "fragment": true
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "record_fragment": true
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": true
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_record_fragment": true
+}
+```
+
+</Tab>
+<Tab value="Átállított">
+
+```json
+{
+  "tls": {
+    "fragment": "segment"
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "fragment": "record"
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "segment"
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "record"
+}
+```
+
+</Tab>
+</Tabs>
+
+### A Naive fogadási ablakok átállítása [#migrate-naive-receive-windows]
+
+- HTTP/2 esetén másolja át a `stream_receive_window` értékét a `connection_receive_window` beállításba, majd felezze meg a `stream_receive_window` értékét.
+- QUIC esetén nevezze át a `quic_session_receive_window` beállítást `connection_receive_window` névre.
+
 ## 1.14.0
 
 ### Az önálló macOS-kliens adatainak átköltöztetése [#migrate-the-macos-standalone-client-data]

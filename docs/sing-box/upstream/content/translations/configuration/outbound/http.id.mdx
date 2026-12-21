@@ -19,6 +19,7 @@ Outbound `http` adalah klien proxy HTTP CONNECT.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Field HTTP2 / Field QUIC
@@ -75,6 +76,12 @@ Jika `3`, [Field HTTP2](#http2-fields) digantikan oleh [Field QUIC](#quic-fields
 <Callout type="info" title="Sejak sing-box 1.15.0" />
 
 Menonaktifkan fallback otomatis ke versi HTTP yang lebih rendah.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Lihat [Klien HTTP](/configuration/shared/http-client/#connection_rotation_interval) untuk rotasi koneksi HTTP/2 dan HTTP/3.
 
 #### tls
 

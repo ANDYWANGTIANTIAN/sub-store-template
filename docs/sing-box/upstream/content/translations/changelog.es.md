@@ -2,6 +2,88 @@
 title: Registro de cambios
 ---
 
+#### 1.15.0-beta.4
+
+* Añadir [rotación de conexiones](/configuration/shared/http-client/#connection_rotation_interval) para clientes HTTP/2 y HTTP/3 **1**
+* Unificar la configuración de las ventanas de recepción de HTTP/2 y QUIC en el saliente NaiveProxy **2**
+* Añadir la detección de los protocolos WireGuard y Tailscale
+* Añadir `route_only` a la acción de regla `resolve` **3**
+* Correcciones y mejoras
+
+**1**:
+
+En el [saliente NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval), `connection_rotation_interval` tiene como valor predeterminado `10m` en Android y `30m` en las demás plataformas.
+
+**2**:
+
+En HTTP/2, `stream_receive_window` ahora se aplica a cada flujo. Utiliza `connection_receive_window` para la ventana de la conexión.
+
+`quic_session_receive_window` está obsoleto y se eliminará en sing-box 1.17.0. Consulta [Migración](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) permite que sing-box enrute según la dirección IP mientras reenvía el dominio de destino a los proxies que lo admiten.
+
+#### 1.15.0-beta.3
+
+* Correcciones y mejoras
+
+#### 1.15.0-beta.2
+
+* Presentamos nuestro nuevo cliente nativo de Windows **1**
+* Añadir compatibilidad con SSTP en el cliente y el servidor **2**
+* Añadir grupos de direcciones por usuario para servidores VPN **3**
+* Añadir el elemento de regla `gateway_mac_address` **4**
+* Añadir el método de fragmentación TLS `disorder` **5**
+* Admitir prefijos CIDR en las direcciones de enlace **6**
+* Correcciones y mejoras
+
+**1**:
+
+Nuestro nuevo [cliente de Windows](/clients/desktop/) nativo se desarrolla en su propio [repositorio](https://github.com/SagerNet/sing-box-for-windows) y se distribuye junto con sing-box en [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Consulta [Cliente SSTP](/configuration/endpoint/sstp-client/), [Servidor SSTP](/configuration/endpoint/sstp-server/) y [servidor DNS SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` reserva prefijos IP dentro del grupo de direcciones del servidor para usuarios específicos.
+
+Consulta [Servidor OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Servidor IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Servidor MASQUE](/configuration/endpoint/masque-server/#usersaddress) y [Servidor SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Consulta [Regla de enrutamiento](/configuration/route/rule/#gateway_mac_address) y [Regla DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` fragmenta el handshake de TLS en varios segmentos TCP entregados en desorden.
+
+[`fragment`](/configuration/shared/tls/#fragment) y [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) ahora aceptan `segment`, `disorder` o `record`.
+
+Los valores booleanos de `fragment` y `tls_fragment`, así como `record_fragment` y `tls_record_fragment`, están obsoletos y se eliminarán en sing-box 1.17.0. Consulta [Migración](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) y [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) ahora aceptan prefijos CIDR para seleccionar una dirección local que coincida.
+
+#### 1.14.10
+
+* Eliminar los servicios CCM y OCM **1**
+* Dejar de ofrecer compilaciones de 32 bits de los clientes de escritorio **2**
+* Correcciones y mejoras
+
+**1**:
+
+Este uso no tiene valor; usa ADE en su lugar. Ambos servicios llevan mucho tiempo sin poder funcionar correctamente y conllevan riesgos.
+
+Consulta [Lista de funciones obsoletas](/deprecated/#servicios-ccm-y-ocm).
+
+**2**:
+
+Ya no se ofrecen compilaciones del cliente de escritorio para Windows x86 y Linux armv7l porque Electron ha dejado de admitir ambas plataformas.
+
 #### 1.15.0-beta.1
 
 * Añadir compatibilidad con IKEv2 en el cliente y el servidor **1**
@@ -1055,9 +1137,9 @@ Los binarios para versiones antiguas de macOS (con el sufijo `-legacy-macos-10.1
 
 Consulta [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Correcciones y mejoras
+* Incorporar correcciones de versiones posteriores
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Esta actualización del código base de Chromium la mantiene Project S y no es u
 
 * Correcciones y mejoras
 
-#### 1.12.14
+#### 1.12.24
 
 * Incorporar correcciones de versiones posteriores
 

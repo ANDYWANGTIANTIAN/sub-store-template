@@ -4,6 +4,7 @@ title: Pravidlo DNS
 
 <Callout type="info" title="Zmeny v sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Pravidlo DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -547,6 +551,12 @@ Podporované iba v Linuxe, Windows a macOS.
 
 Porovnáva adresu predvoleného rozhrania.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Porovnáva MAC adresu predvolenej brány.
+
 #### source_mac_address
 
 <Callout type="info" title="Od sing-box 1.14.0" />
@@ -586,6 +596,7 @@ Porovnáva preferované domény zadaných serverov DNS.
 | `openvpn`     | Porovnáva domény split DNS a vyhľadávacie domény poskytnuté serverom VPN |
 | `openconnect` | Porovnáva domény split DNS a vyhľadávacie domény poskytnuté serverom VPN |
 | `ikev2` | Porovnáva domény split DNS poskytnuté serverom VPN |
+| `sstp`  | Porovnáva vyhľadávacie domény oznamované serverom VPN |
 | `resolved` | Porovnáva domény split DNS a vyhľadávacie domény z liniek systemd-resolved |
 
 #### dns_server_address
@@ -603,6 +614,7 @@ Porovnáva adresy serverov zadaných serverov DNS.
 | `openvpn` | Porovnáva servery DNS poskytnuté serverom VPN |
 | `openconnect` | Porovnáva servery DNS poskytnuté serverom VPN |
 | `ikev2` | Porovnáva servery DNS poskytnuté serverom VPN |
+| `sstp`  | Porovnáva servery DNS dohodnuté cez SSTP |
 
 #### dns_search_domain
 
@@ -619,6 +631,7 @@ Porovnáva vyhľadávacie domény zadaných serverov DNS.
 | `openvpn` | Porovnáva vyhľadávacie domény poskytnuté serverom VPN |
 | `openconnect` | Porovnáva vyhľadávacie domény poskytnuté serverom VPN |
 | `ikev2` | Porovnáva domény split DNS poskytnuté serverom VPN |
+| `sstp`  | Porovnáva vyhľadávacie domény oznamované serverom VPN |
 
 #### wifi_ssid
 

@@ -19,6 +19,7 @@ De `http`-outbound is een HTTP CONNECT-proxyclient.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2-velden / QUIC-velden
@@ -75,6 +76,12 @@ Bij `3` worden de [HTTP2-velden](#http2-fields) vervangen door de [QUIC-velden](
 <Callout type="info" title="Sinds sing-box 1.15.0" />
 
 Schakel automatisch terugvallen op een lagere HTTP-versie uit.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Zie [HTTP-client](/configuration/shared/http-client/#connection_rotation_interval) voor verbindingsrotatie bij HTTP/2 en HTTP/3.
 
 #### tls
 

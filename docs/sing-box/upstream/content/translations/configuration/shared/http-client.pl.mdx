@@ -17,6 +17,7 @@ W przypadku obiektu:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // Pola HTTP2
@@ -61,6 +62,7 @@ Nieobsługiwane pola:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * Pola HTTP2
 * Pola QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ Nieobsługiwane pola:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Gdy `3`, [pola HTTP2](#http2-fields) są zastępowane przez [pola QUIC](#quic-fi
 #### disable_version_fallback
 
 Wyłącza automatyczny powrót do niższej wersji HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Po upływie tego interwału następne żądanie HTTP/2 lub HTTP/3 używa nowego połączenia.
+
+Domyślnie wyłączone.
 
 #### headers
 

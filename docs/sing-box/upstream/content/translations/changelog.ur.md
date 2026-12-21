@@ -2,6 +2,88 @@
 title: تبدیلیوں کی فہرست
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2 اور HTTP/3 کلائنٹس کے لیے [کنکشن روٹیشن](/configuration/shared/http-client/#connection_rotation_interval) شامل کی گئی **1**
+* NaiveProxy آؤٹ باؤنڈ کے لیے HTTP/2 اور QUIC وصولی ونڈو سیٹنگز یکجا کی گئیں **2**
+* WireGuard اور Tailscale پروٹوکول اسنفنگ شامل کی گئی
+* `resolve` اصول ایکشن میں `route_only` شامل کیا گیا **3**
+* اصلاحات اور بہتری
+
+**1**:
+
+[NaiveProxy آؤٹ باؤنڈ](/configuration/outbound/naive/#connection_rotation_interval) کے لیے، `connection_rotation_interval` کی ڈیفالٹ ویلیو Android پر `10m` اور دیگر پلیٹ فارمز پر `30m` ہے۔
+
+**2**:
+
+HTTP/2 کے لیے، `stream_receive_window` اب ہر اسٹریم پر الگ سے لاگو ہوتا ہے۔ کنکشن ونڈو کے لیے `connection_receive_window` استعمال کریں۔
+
+`quic_session_receive_window` فرسودہ ہے اور sing-box 1.17.0 میں ہٹا دیا جائے گا۔ [منتقلی](/migration/#migrate-naive-receive-windows) دیکھیں۔
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) sing-box کو IP ایڈریس کی بنیاد پر روٹ کرنے دیتا ہے، جبکہ منزل کا ڈومین ان پراکسیز کو فارورڈ کرتا ہے جو اسے سپورٹ کرتی ہیں۔
+
+#### 1.15.0-beta.3
+
+* اصلاحات اور بہتری
+
+#### 1.15.0-beta.2
+
+* ہمارا نیا نیٹو Windows کلائنٹ متعارف کرایا گیا **1**
+* SSTP کلائنٹ اور سرور سپورٹ شامل کی گئی **2**
+* VPN سرورز کے لیے فی صارف ایڈریس پولز شامل کیے گئے **3**
+* `gateway_mac_address` اصول آئٹم شامل کیا گیا **4**
+* `disorder` TLS فریگمنٹیشن طریقہ شامل کیا گیا **5**
+* بائنڈ ایڈریسز میں CIDR پریفکسز کی سپورٹ **6**
+* اصلاحات اور بہتری
+
+**1**:
+
+ہمارا نیا نیٹو [Windows کلائنٹ](/clients/desktop/) اپنی الگ [ریپوزٹری](https://github.com/SagerNet/sing-box-for-windows) میں تیار کیا جاتا ہے اور sing-box کے ساتھ [GitHub Releases](https://github.com/SagerNet/sing-box/releases) پر تقسیم کیا جاتا ہے۔
+
+**2**:
+
+[SSTP کلائنٹ](/configuration/endpoint/sstp-client/)، [SSTP سرور](/configuration/endpoint/sstp-server/) اور [SSTP DNS سرور](/configuration/dns/server/sstp/) دیکھیں۔
+
+**3**:
+
+`users.address` سرور کے ایڈریس پول میں انفرادی صارفین کے لیے IP پریفکسز مخصوص کرتا ہے۔
+
+[OpenVPN سرور](/configuration/endpoint/openvpn-server/#usersaddress)، [IKEv2 سرور](/configuration/endpoint/ikev2-server/#usersaddress)، [MASQUE سرور](/configuration/endpoint/masque-server/#usersaddress) اور [SSTP سرور](/configuration/endpoint/sstp-server/#usersaddress) دیکھیں۔
+
+**4**:
+
+[روٹ اصول](/configuration/route/rule/#gateway_mac_address) اور [DNS اصول](/configuration/dns/rule/#gateway_mac_address) دیکھیں۔
+
+**5**:
+
+`disorder` TLS ہینڈ شیک کو متعدد TCP سیگمنٹس میں تقسیم کرتا ہے جو بے ترتیب ڈیلیور کیے جاتے ہیں۔
+
+[`fragment`](/configuration/shared/tls/#fragment) اور [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) اب `segment`، `disorder` یا `record` قبول کرتے ہیں۔
+
+`fragment` اور `tls_fragment` کے لیے بولین ویلیوز، نیز `record_fragment` اور `tls_record_fragment` فرسودہ ہیں اور sing-box 1.17.0 میں ہٹا دیے جائیں گے۔ [منتقلی](/migration/#migrate-tls-fragmentation-options) دیکھیں۔
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) اور [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) اب CIDR پریفکسز قبول کرتے ہیں اور میچ کرنے والا مقامی ایڈریس منتخب کرتے ہیں۔
+
+#### 1.14.10
+
+* CCM اور OCM سروسز ہٹا دی گئیں **1**
+* ڈیسک ٹاپ کلائنٹس کے 32 بٹ بلڈز بند کر دیے گئے **2**
+* اصلاحات اور بہتری
+
+**1**:
+
+اس استعمال کی کوئی قدر نہیں ہے؛ اس کے بجائے ADE استعمال کریں۔ دونوں سروسز طویل عرصے سے درست طریقے سے کام کرنے سے قاصر ہیں اور ان میں خطرات لاحق ہیں۔
+
+[فرسودہ خصوصیات](/deprecated/#ccm-اور-ocm-سروسز) دیکھیں۔
+
+**2**:
+
+Windows x86 اور Linux armv7l کے لیے ڈیسک ٹاپ کلائنٹ بلڈز اب فراہم نہیں کیے جاتے کیونکہ Electron نے دونوں پلیٹ فارمز کی سپورٹ ختم کر دی ہے۔
+
 #### 1.15.0-beta.1
 
 * IKEv2 کلائنٹ اور سرور سپورٹ شامل کی گئی **1**
@@ -1055,9 +1137,9 @@ Alpine APK فائلیں فائل کے نام میں `linux` استعمال کر�
 
 [OCM](/configuration/service/ocm) دیکھیں۔
 
-#### 1.12.24
+#### 1.12.25
 
-* اصلاحات اور بہتری
+* اصلاحات کو پچھلے ورژن میں بھی شامل کیا گیا
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ MAC ایڈریس کے ذریعے TUN روٹنگ سے ڈیوائسز کو محد�
 
 * اصلاحات اور بہتری
 
-#### 1.12.14
+#### 1.12.24
 
 * اصلاحات کو پچھلے ورژن میں بھی شامل کیا گیا
 

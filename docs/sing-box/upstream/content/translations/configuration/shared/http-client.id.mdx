@@ -17,6 +17,7 @@ Jika objek:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // Field HTTP2
@@ -61,6 +62,7 @@ Field yang tidak didukung:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * Field HTTP2
 * Field QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ Field yang tidak didukung:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Jika `3`, [Field HTTP2](#http2-fields) digantikan oleh [Field QUIC](#quic-fields
 #### disable_version_fallback
 
 Menonaktifkan fallback otomatis ke versi HTTP yang lebih rendah.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Setelah interval ini, permintaan HTTP/2 atau HTTP/3 berikutnya menggunakan koneksi baru.
+
+Dinonaktifkan secara default.
 
 #### headers
 

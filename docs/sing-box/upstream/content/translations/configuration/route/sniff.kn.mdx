@@ -2,6 +2,12 @@
 title: ಪ್ರೋಟೋಕಾಲ್ ಸ್ನಿಫ್
 ---
 
+<Callout type="info" title="sing-box 1.15.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
+
+- ➕ [WireGuard ಮತ್ತು Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
 
 ➕ QUIC ಗಾಗಿ QUIC ಕ್ಲೈಂಟ್ ಪ್ರಕಾರ ಪತ್ತೆ ಬೆಂಬಲ  
@@ -22,7 +28,9 @@ title: ಪ್ರೋಟೋಕಾಲ್ ಸ್ನಿಫ್
 | TCP | `http` | Host | / |
 | TCP | `tls` | ಸರ್ವರ್ ಹೆಸರು | / |
 | UDP | `quic` | ಸರ್ವರ್ ಹೆಸರು | QUIC ಕ್ಲೈಂಟ್ ಪ್ರಕಾರ |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

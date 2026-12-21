@@ -22,6 +22,19 @@ gunakan string durasi (seperti `"300ms"`) sebagai gantinya.
 
 Format lama akan dihapus di sing-box 1.17.0.
 
+#### Opsi fragmentasi TLS lama
+
+Nilai boolean untuk `fragment` dan `tls_fragment`, serta opsi `record_fragment` dan `tls_record_fragment`,
+sudah usang, lihat [Migrasi](/migration/#migrate-tls-fragmentation-options).
+
+Format lama akan dihapus di sing-box 1.17.0.
+
+#### Opsi `quic_session_receive_window` Naive
+
+Opsi `quic_session_receive_window` pada [outbound Naive](/configuration/outbound/naive/#quic_session_receive_window)
+sudah usang dan akan dihapus di sing-box 1.17.0.
+Gunakan `connection_receive_window` sebagai gantinya. Lihat [Migrasi](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### Layanan CCM dan OCM

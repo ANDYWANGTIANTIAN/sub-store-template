@@ -47,6 +47,85 @@ title: 마이그레이션
 </Tab>
 </Tabs>
 
+### TLS 조각화 옵션 마이그레이션
+
+sing-box 1.15.0부터 TLS 조각화 방식은 [`fragment`](/configuration/shared/tls/#fragment)
+및 [`tls_fragment`](/configuration/route/rule_action/#tls_fragment)로 지정합니다.
+
+<Tabs items={["지원 중단", "마이그레이션 후"]}>
+<Tab value="지원 중단">
+
+```json
+{
+  "tls": {
+    "fragment": true
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "record_fragment": true
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": true
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_record_fragment": true
+}
+```
+
+</Tab>
+<Tab value="마이그레이션 후">
+
+```json
+{
+  "tls": {
+    "fragment": "segment"
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "fragment": "record"
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "segment"
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "record"
+}
+```
+
+</Tab>
+</Tabs>
+
+### Naive 수신 윈도우 마이그레이션
+
+- HTTP/2의 경우 `stream_receive_window` 값을 `connection_receive_window`에 복사한 다음 `stream_receive_window`를 절반으로 줄이십시오.
+- QUIC의 경우 `quic_session_receive_window`의 이름을 `connection_receive_window`로 변경하십시오.
+
 ## 1.14.0
 
 ### macOS 독립 실행형 클라이언트 데이터 마이그레이션

@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
+
+### ଗଠନ
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### ଫିଲ୍ଡଗୁଡ଼ିକ
+
+#### endpoint
+
+**ଆବଶ୍ୟକ**
+
+[SSTP କ୍ଲାଏଣ୍ଟ ଏଣ୍ଡପଏଣ୍ଟ](/configuration/endpoint/sstp-client/) ର ଟ୍ୟାଗ୍।
+
+DNS କ୍ୱେରୀଗୁଡ଼ିକ ଏଣ୍ଡପଏଣ୍ଟ ମାଧ୍ୟମରେ SSTP ସର୍ଭର ଦ୍ୱାରା ବିଜ୍ଞାପିତ DNS ସର୍ଭରଗୁଡ଼ିକୁ ପଠାଯାଏ।
+
+#### accept_default_resolvers
+
+ବିଜ୍ଞାପିତ search domain ବାହାରର କ୍ୱେରୀ ପାଇଁ VPN ର DNS ସର୍ଭରଗୁଡ଼ିକୁ ବ୍ୟବହାର କରନ୍ତୁ।
+
+#### accept_search_domain
+
+ଏକକ-ଲେବଲ୍ ନାମ ସମାଧାନ କରିବା ସମୟରେ ପ୍ରତ୍ୟେକ ବିଜ୍ଞାପିତ search domain କୁ କ୍ରମାନୁସାରେ ଚେଷ୍ଟା କରନ୍ତୁ।
+
+### ଉଦାହରଣ
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

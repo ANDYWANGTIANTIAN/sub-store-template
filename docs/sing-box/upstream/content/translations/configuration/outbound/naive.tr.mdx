@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Yapı [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Dial alanları
+
+  // Kullanımdan kaldırıldı
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP isteklerinde gönderilecek ek üstbilgiler.
 
 #### stream_receive_window
 
-Akış denetimi penceresi.
+Her akış için başlangıç alım penceresi.
 
-`quic` etkinleştirildiğinde başlangıç QUIC akış alım penceresini ayarlar ve varsayılan olarak `6 MB` kullanılır.
+#### connection_receive_window
 
-Aksi hâlde HTTP/2 oturum alım penceresini ayarlar, akış alım penceresi bunun yarısına ayarlanır ve varsayılan olarak iOS’te `4 MB`, diğer platformlarda `128 MB` kullanılır.
+Bir bağlantıdaki tüm akışların paylaştığı başlangıç alım penceresi.
+
+sing-box 1.15.0 sürümüne yükseltirken [Geçiş](/migration/#migrate-naive-receive-windows) bölümüne bakın.
+
+#### connection_rotation_interval
+
+Bu süreden sonra yeni istekler yeni bir HTTP/2 veya QUIC bağlantısı kullanır.
+
+Varsayılan olarak Android'de `10m`, diğer platformlarda `30m` değerini alır.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC tıkanıklık denetimi algoritması.
 
 Varsayılan olarak `cubic` kullanılır (NaiveProxy’nin temel aldığı Chromium’un varsayılanıdır).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Yalnızca `quic` etkinleştirildiğinde kullanılır.
-
-</Callout>
-
-Başlangıç QUIC oturum alım penceresi.
-
-Varsayılan olarak `15 MB` kullanılır.
-
 #### tls
 
 **Zorunlu**
@@ -136,3 +145,13 @@ Kendinden imzalı sertifikalar trafik davranışını önemli ölçüde değişt
 ### Dial alanları [#dial-fields]
 
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/) bölümüne bakın.
+
+### Kullanımdan Kaldırılan Alanlar [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0 sürümünde kullanımdan kaldırıldı">
+
+Bu alan, sing-box 1.17.0 sürümünde kaldırılana kadar desteklenmeye devam eder. Bunun yerine [`connection_receive_window`](#connection_receive_window) kullanın.
+
+</Callout>

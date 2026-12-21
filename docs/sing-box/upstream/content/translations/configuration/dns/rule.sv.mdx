@@ -4,6 +4,7 @@ title: DNS-regel
 
 <Callout type="info" title="Ändringar i sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS-regel
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Stöds endast på Linux, Windows och macOS.
 
 Matcha standardgränssnittets adress.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Matcha standardgatewayens MAC-adress.
+
 #### source_mac_address
 
 <Callout type="info" title="Sedan sing-box 1.14.0" />
@@ -588,6 +598,7 @@ Matcha de angivna DNS-servrarnas föredragna domäner.
 | `openvpn`     | Matchar split DNS- och sökdomäner som VPN-servern skickar ut |
 | `openconnect` | Matchar split DNS- och sökdomäner som VPN-servern skickar ut |
 | `ikev2` | Matchar split DNS-domäner som VPN-servern skickar ut |
+| `sstp`  | Matcha sökdomäner som VPN-servern annonserar |
 | `resolved` | Matchar split DNS- och sökdomäner från systemd-resolved-länkar |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Matcha de angivna DNS-servrarnas serveradresser.
 | `openvpn` | Matchar DNS-servrar som VPN-servern skickar ut |
 | `openconnect` | Matchar DNS-servrar som VPN-servern skickar ut |
 | `ikev2` | Matchar DNS-servrar som VPN-servern skickar ut |
+| `sstp`  | Matcha DNS-servrar som förhandlats fram via SSTP |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Matcha de angivna DNS-servrarnas sökdomäner.
 | `openvpn` | Matchar sökdomäner som VPN-servern skickar ut |
 | `openconnect` | Matchar sökdomäner som VPN-servern skickar ut |
 | `ikev2` | Matchar split DNS-domäner som VPN-servern skickar ut |
+| `sstp`  | Matcha sökdomäner som VPN-servern annonserar |
 
 #### wifi_ssid
 

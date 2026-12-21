@@ -1,0 +1,140 @@
+---
+title: לקוח SSTP
+---
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+נקודת הקצה ‏`sstp-client` היא לקוח [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## מבנה [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // שדות UDP NAT
+  ... // שדות חיוג
+}
+```
+
+## שדות [#fields]
+
+### server
+
+**חובה**
+
+כתובת שרת ה־SSTP.
+
+### server_port
+
+הפורט של שרת ה־SSTP.
+
+### host
+
+כותרת ה־HTTP ‏`Host`.
+
+### tls
+
+**חובה**
+
+תצורת TLS, ראו [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+פרטי כניסה לאימות PPP באמצעות סיסמה. שם המשתמש יכול לכלול תחום של Windows.
+
+### identity
+
+זהות EAP חיצונית.
+
+### auth_methods
+
+שיטות אימות PPP לפי סדר העדיפות.
+
+| ערך | שיטה |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 עם EAP-MSCHAPv2 או EAP-TLS |
+
+### eap_tls
+
+תצורת TLS עבור EAP-TLS ו־PEAP.
+
+#### server_name, insecure
+
+שם השרת והגדרות אימות התעודה של חיבור ה־TLS הפנימי. ראו [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+תעודות CA מהימנות בתבנית PEM או נתיבים לקובצי PEM.
+
+#### client_certificate, client_certificate_path
+
+שרשרת תעודות הלקוח בתבנית PEM או נתיב לשרשרת. חובה עבור EAP-TLS.
+
+#### client_key, client_key_path
+
+המפתח הפרטי של הלקוח בתבנית PEM או נתיב למפתח. חובה עבור EAP-TLS.
+
+### mppe
+
+בקשת הצפנה מנקודה לנקודה של Microsoft ‏(MPPE) במהלך המשא ומתן של PPP.
+
+### system
+
+שימוש בממשק מערכת.
+
+נדרשות הרשאות מיוחדות.
+
+### name
+
+שם ממשק מותאם אישית עבור ממשק המערכת.
+
+### mtu
+
+הגודל המרבי של מטען ה־PPP בבתים.
+
+### on_demand
+
+אפשור ניתוק נקודת הקצה בעת הצורך.
+
+## שדות UDP NAT [#udp-nat-fields]
+
+לפרטים ראו [שדות UDP NAT](/configuration/shared/udp-nat/).
+
+## שדות חיוג [#dial-fields]
+
+לפרטים ראו [שדות חיוג](/configuration/shared/dial/).

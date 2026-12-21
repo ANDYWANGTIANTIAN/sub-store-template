@@ -22,6 +22,19 @@ TUN `stack` વિકલ્પ નાપસંદ છે અને sing-box 1.17
 
 જૂનું ફૉર્મેટ sing-box 1.17.0માં દૂર કરવામાં આવશે.
 
+#### જૂના TLS ફ્રૅગમેન્ટેશન વિકલ્પો [#legacy-tls-fragmentation-options]
+
+`fragment` અને `tls_fragment` માટેનાં બુલિયન મૂલ્યો, તેમ જ `record_fragment` અને `tls_record_fragment`
+વિકલ્પો નાપસંદ છે, [સ્થાનાંતરણ](/migration/#migrate-tls-fragmentation-options) જુઓ.
+
+જૂનાં ફૉર્મેટ sing-box 1.17.0માં દૂર કરવામાં આવશે.
+
+#### Naive `quic_session_receive_window` વિકલ્પ [#naive-quic_session_receive_window-option]
+
+[Naive આઉટબાઉન્ડ](/configuration/outbound/naive/#quic_session_receive_window)નો વિકલ્પ `quic_session_receive_window`
+નાપસંદ છે અને sing-box 1.17.0માં દૂર કરવામાં આવશે.
+તેના બદલે `connection_receive_window` વાપરો. [સ્થાનાંતરણ](/migration/#migrate-naive-receive-windows) જુઓ.
+
 ## 1.14.10
 
 #### CCM અને OCM સેવાઓ

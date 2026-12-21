@@ -1,96 +1,77 @@
-"use client";
-
 import { slug as headingId } from "github-slugger";
-import { notFound } from "next/navigation";
-import { use, useMemo } from "react";
+import { lazy, Suspense, useLayoutEffect, useMemo } from "react";
+import { useLocation } from "react-router";
 import { decodeHTML } from "entities";
-import { StaticBody } from "./static-body";
-import type { ArticleData } from "@/lib/articles";
 import {
   DocsBody,
   DocsDescription,
   DocsPage,
   DocsTitle,
 } from "fumadocs-ui/layouts/notebook/page";
-import Link from "fumadocs-core/link";
-import { Home } from "@/components/home";
-import { getMDXComponents } from "@/components/mdx";
-import { site } from "@/lib/shared";
-import {
-  hasLocale,
-  hasTranslation,
-  pageUrl,
-  readLocaleSource,
-} from "@/lib/source";
+import { Home } from "./home";
+import { StaticBody } from "./static-body";
+import type { ArticleData } from "@/lib/articles";
+import type { Label } from "@/lib/labels";
+
+const VersionSearch = lazy(() => import("./version-search"));
 
 export function Article({
   lang,
   slug,
   article,
+  label,
 }: {
   lang: string;
   slug: string[];
-  article?: ArticleData;
+  article: ArticleData;
+  label: (key: Label) => string;
 }) {
-  if (!hasLocale(lang)) notFound();
-  const { source, label } = readLocaleSource(lang);
-  const page = source.getPage(slug, lang);
-  if (!page || !hasTranslation(page.slugs, lang)) notFound();
-
-  const mdx = article ? null : use(page.data.load());
-  const toc = useMemo(
+  const changelog = slug[0] === "changelog";
+  const headings = useMemo(
     () =>
-      mdx?.toc ??
       Array.from(
-        article!.html.matchAll(/<h(\d) id="([^"]+)">([\s\S]*?)<\/h\1>/g),
-        ([, depth, id, text]) => ({
-          depth: Number(depth),
+        article.html.matchAll(
+          changelog
+            ? /<(h2|h3|data) id="([^"]+)"(?:>| value=")([^"<]+)/g
+            : /<(h\d) id="([^"]+)">([\s\S]*?)<\/\1>/g,
+        ),
+        ([, tag, id, text]) => ({
+          depth: tag === "data" ? 3 : Number(tag[1]),
           url: "#" + decodeHTML(id),
           title: decodeHTML(text.replace(/<[^>]*>/g, "")),
         }),
       ),
-    [mdx, article],
+    [article, changelog],
   );
-  const data = article ?? page.data;
-  const home = page.slugs.length === 0;
-  const titleId = headingId(data.title);
-  const content = mdx ? (
-    <mdx.body
-      components={getMDXComponents(label, {
-        ...(home && {
-          h2: () => (
-            <h2 id={toc[0]?.url.slice(1) || "license"}>{label("License")}</h2>
-          ),
-        }),
-        a: ({ href, ...props }) => {
-          let url = href && source.resolveHref(href, page);
-          if (url?.startsWith(site + "/")) url = url.slice(site.length);
-          if (
-            url &&
-            /^\/(?:zh\/)?(?:$|(?:configuration|installation|manual|clients|migration|deprecated|changelog|support|sponsors)(?:[/?#]|$))/.test(
-              url,
-            ) &&
-            !url.startsWith("/installation/tools/")
-          ) {
-            const { pathname, search, hash } = new URL(url, site);
-            const slugs = pathname
-              .replace(/^\/zh\//, "/")
-              .split("/")
-              .filter(Boolean);
-            url = pageUrl(slugs, lang) + "/" + search + hash;
-          }
-          return <Link href={url} {...props} />;
-        },
-      })}
-    />
-  ) : (
-    <StaticBody html={article!.html} label={label} />
+  const home = slug.length === 0;
+  const configuration = slug[0] === "configuration";
+  const toc = useMemo(
+    () => (changelog ? headings.filter((item) => item.depth === 2) : headings),
+    [changelog, headings],
   );
-
+  const location = useLocation();
+  useLayoutEffect(() => {
+    if (!changelog || !location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    let group = target?.closest("details");
+    while (group) {
+      group.open = true;
+      group = group.parentElement?.closest("details");
+    }
+  }, [changelog, location]);
+  const titleId = headingId(article.title);
+  const title = (
+    <DocsTitle
+      id={toc.some((item) => item.url === "#" + titleId) ? undefined : titleId}
+    >
+      {article.title}
+    </DocsTitle>
+  );
   return (
     <DocsPage
       toc={toc}
-      full={home || data.full}
+      tableOfContent={{ single: changelog }}
+      full={article.full}
       breadcrumb={{ enabled: !home }}
       footer={{ enabled: !home }}
     >
@@ -98,19 +79,25 @@ export function Article({
         <Home lang={lang} label={label} />
       ) : (
         <>
-          <DocsTitle
-            id={
-              toc.some((item) => item.url === "#" + titleId)
-                ? undefined
-                : titleId
-            }
-          >
-            {data.title}
-          </DocsTitle>
-          <DocsDescription>{data.description}</DocsDescription>
+          {changelog ? (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {title}
+              <Suspense>
+                <VersionSearch
+                  versions={headings.filter((item) => item.depth === 3)}
+                  label={label}
+                />
+              </Suspense>
+            </div>
+          ) : (
+            title
+          )}
+          <DocsDescription>{article.description}</DocsDescription>
         </>
       )}
-      <DocsBody>{content}</DocsBody>
+      <DocsBody className={configuration ? "configuration" : undefined}>
+        <StaticBody html={article.html} label={label} section={slug[0]} />
+      </DocsBody>
     </DocsPage>
   );
 }

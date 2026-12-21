@@ -19,6 +19,7 @@ Odlazna veza `http` jest klijent za HTTP CONNECT proxy.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Polja za HTTP2 / Polja za QUIC
@@ -75,6 +76,12 @@ Kada je `3`, [Polja za HTTP2](#http2-fields) zamjenjuju se [Poljima za QUIC](#qu
 <Callout type="info" title="Od verzije sing-box 1.15.0" />
 
 Onemogućuje automatski povratak na nižu HTTP verziju.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Od verzije sing-box 1.15.0" />
+
+Za rotaciju HTTP/2 i HTTP/3 veza pogledajte [HTTP klijent](/configuration/shared/http-client/#connection_rotation_interval).
 
 #### tls
 

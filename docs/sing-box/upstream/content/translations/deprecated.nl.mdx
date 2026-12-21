@@ -22,6 +22,19 @@ Gebruik in plaats daarvan een duurstring (zoals `"300ms"`).
 
 De oude indeling wordt verwijderd in sing-box 1.17.0.
 
+#### Verouderde TLS-fragmentatieopties [#legacy-tls-fragmentation-options]
+
+Booleaanse waarden voor `fragment` en `tls_fragment`, evenals de opties `record_fragment` en `tls_record_fragment`,
+zijn verouderd, zie [Migratie](/migration/#migrate-tls-fragmentation-options).
+
+De oude indelingen worden verwijderd in sing-box 1.17.0.
+
+#### Naive-optie `quic_session_receive_window` [#naive-quic_session_receive_window-option]
+
+De optie `quic_session_receive_window` van de [Naive-outbound](/configuration/outbound/naive/#quic_session_receive_window)
+is verouderd en wordt verwijderd in sing-box 1.17.0.
+Gebruik in plaats daarvan `connection_receive_window`. Zie [Migratie](/migration/#migrate-naive-receive-windows).
+
 ## 1.14.10
 
 #### CCM- en OCM-services

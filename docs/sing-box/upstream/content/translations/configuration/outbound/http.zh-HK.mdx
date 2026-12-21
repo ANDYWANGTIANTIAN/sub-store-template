@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2 欄位 / QUIC 欄位
@@ -75,6 +76,12 @@ HTTP 版本。
 <Callout type="info" title="自 sing-box 1.15.0 起" />
 
 停用自動回退至較低的 HTTP 版本。
+
+#### connection_rotation_interval
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+參閱 [HTTP 用戶端](/configuration/shared/http-client/#connection_rotation_interval)了解 HTTP/2 和 HTTP/3 連線輪換。
 
 #### tls
 

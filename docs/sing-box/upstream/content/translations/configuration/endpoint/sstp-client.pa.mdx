@@ -1,0 +1,140 @@
+---
+title: SSTP ਕਲਾਇੰਟ
+---
+
+<Callout type="info" title="sing-box 1.15.0 ਤੋਂ" />
+
+`sstp-client` ਐਂਡਪੁਆਇੰਟ ਇੱਕ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ਕਲਾਇੰਟ ਹੈ।
+
+## ਢਾਂਚਾ [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT ਫ਼ੀਲਡ
+  ... // ਡਾਇਲ ਫ਼ੀਲਡ
+}
+```
+
+## ਫ਼ੀਲਡ [#fields]
+
+### server
+
+**ਲੋੜੀਂਦਾ**
+
+SSTP ਸਰਵਰ ਦਾ ਪਤਾ।
+
+### server_port
+
+SSTP ਸਰਵਰ ਦਾ ਪੋਰਟ।
+
+### host
+
+HTTP ਦਾ `Host` ਹੈਡਰ।
+
+### tls
+
+**ਲੋੜੀਂਦਾ**
+
+TLS ਸੰਰਚਨਾ, [TLS](/configuration/shared/tls/#outbound) ਦੇਖੋ।
+
+### username, password
+
+ਪਾਸਵਰਡ ਆਧਾਰਿਤ PPP ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ ਲੌਗਇਨ ਵੇਰਵੇ। ਵਰਤੋਂਕਾਰ ਦੇ ਨਾਂ ਵਿੱਚ Windows ਡੋਮੇਨ ਸ਼ਾਮਲ ਹੋ ਸਕਦਾ ਹੈ।
+
+### identity
+
+ਬਾਹਰੀ EAP ਪਛਾਣ।
+
+### auth_methods
+
+ਤਰਜੀਹ ਦੇ ਕ੍ਰਮ ਵਿੱਚ PPP ਪ੍ਰਮਾਣੀਕਰਨ ਦੇ ਤਰੀਕੇ।
+
+| ਮੁੱਲ | ਤਰੀਕਾ |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | EAP-MSCHAPv2 ਜਾਂ EAP-TLS ਨਾਲ PEAPv0 |
+
+### eap_tls
+
+EAP-TLS ਅਤੇ PEAP ਲਈ TLS ਸੰਰਚਨਾ।
+
+#### server_name, insecure
+
+ਅੰਦਰੂਨੀ TLS ਕਨੈਕਸ਼ਨ ਲਈ ਸਰਵਰ ਦਾ ਨਾਂ ਅਤੇ ਸਰਟੀਫਿਕੇਟ ਦੀ ਪੁਸ਼ਟੀ ਦੀਆਂ ਸੈਟਿੰਗਾਂ। [TLS](/configuration/shared/tls/#outbound) ਦੇਖੋ।
+
+#### certificate, certificate_path
+
+PEM ਫਾਰਮੈਟ ਵਿੱਚ ਭਰੋਸੇਯੋਗ CA ਸਰਟੀਫਿਕੇਟ ਜਾਂ PEM ਫਾਈਲਾਂ ਦੇ ਪਾਥ।
+
+#### client_certificate, client_certificate_path
+
+PEM ਫਾਰਮੈਟ ਵਿੱਚ ਕਲਾਇੰਟ ਦੇ ਸਰਟੀਫਿਕੇਟਾਂ ਦੀ ਲੜੀ ਜਾਂ ਲੜੀ ਦੀ ਫਾਈਲ ਦਾ ਪਾਥ। EAP-TLS ਲਈ ਲੋੜੀਂਦੀ ਹੈ।
+
+#### client_key, client_key_path
+
+PEM ਫਾਰਮੈਟ ਵਿੱਚ ਕਲਾਇੰਟ ਦੀ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀ ਜਾਂ ਕੁੰਜੀ ਦੀ ਫਾਈਲ ਦਾ ਪਾਥ। EAP-TLS ਲਈ ਲੋੜੀਂਦੀ ਹੈ।
+
+### mppe
+
+PPP ਗੱਲਬਾਤ ਦੌਰਾਨ Microsoft ਪੁਆਇੰਟ-ਟੂ-ਪੁਆਇੰਟ ਇਨਕ੍ਰਿਪਸ਼ਨ (MPPE) ਦੀ ਬੇਨਤੀ ਕਰੋ।
+
+### system
+
+ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਵਰਤੋ।
+
+ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੈ।
+
+### name
+
+ਸਿਸਟਮ ਇੰਟਰਫ਼ੇਸ ਲਈ ਕਸਟਮ ਇੰਟਰਫ਼ੇਸ ਨਾਮ।
+
+### mtu
+
+ਬਾਈਟਾਂ ਵਿੱਚ PPP ਪੇਲੋਡ ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਆਕਾਰ।
+
+### on_demand
+
+ਲੋੜ ਪੈਣ 'ਤੇ ਐਂਡਪੁਆਇੰਟ ਨੂੰ ਡਿਸਕਨੈਕਟ ਹੋਣ ਦੀ ਆਗਿਆ ਦਿਓ।
+
+## UDP NAT ਫ਼ੀਲਡ [#udp-nat-fields]
+
+ਵੇਰਵਿਆਂ ਲਈ [UDP NAT ਫ਼ੀਲਡ](/configuration/shared/udp-nat/) ਦੇਖੋ।
+
+## ਡਾਇਲ ਫ਼ੀਲਡ [#dial-fields]
+
+ਵੇਰਵਿਆਂ ਲਈ [ਡਾਇਲ ਫ਼ੀਲਡ](/configuration/shared/dial/) ਦੇਖੋ।

@@ -1,0 +1,129 @@
+---
+title: SSTP-server
+---
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Endepunktet `sstp-server` er en [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-server.
+
+## Struktur [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Listen-felt
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT-felt
+}
+```
+
+## Listen-felt [#listen-fields]
+
+Se [Listen-felt](/configuration/shared/listen/) for mer informasjon.
+
+`listen_port` er TCP-porten for SSTP, som standard `443`.
+
+## Felt [#fields]
+
+### tls
+
+**Påkrevd**
+
+TLS-konfigurasjon, se [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS og PEAP bruker det samme serversertifikatet som SSTP.
+
+### address
+
+**Påkrevd**
+
+Tunneladresser med prefikslengder. Serveren bruker hver angitte adresse og tildeler klientadresser fra resten av prefikset.
+
+### users
+
+Brukernavn og passord for PPP-autentisering. Det autentiserte brukernavnet er tilgjengelig for rutingsregelen [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+Liste over IP-prefikser innenfor [address](#address) som er reservert for brukeren.
+
+### auth_methods
+
+[PPP-autentiseringsmetoder](/configuration/endpoint/sstp-client/#auth_methods) i prioritert rekkefølge.
+
+Konfigurer [users](#users) eller [eap_tls](#eap_tls) for å kreve PPP-autentisering.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Klarerte CA-sertifikater for EAP-TLS-klientautentisering, i PEM-format eller baner til PEM-filer.
+
+Påkrevd når `eap_tls` er angitt.
+
+### mppe
+
+Be om Microsoft Point-to-Point Encryption (MPPE) under PPP-forhandlingen.
+
+### advertise_routes
+
+Liste over IP-prefikser som annonseres til klienter via klasseløse statiske DHCPv4-ruter og IPv6 Router Advertisements.
+
+### dns
+
+DNS-serveradresser som annonseres til klienter.
+
+### search_domains
+
+DNS-søkedomener som annonseres til klienter.
+
+### wins
+
+IPv4-adresser til WINS-servere (Windows Internet Name Service) som annonseres til klienter.
+
+### system
+
+Bruk et systemgrensesnitt.
+
+Krever rettigheter.
+
+### name
+
+Egendefinert navn på systemgrensesnittet.
+
+### mtu
+
+Maksimal størrelse på PPP-nyttelasten i byte.
+
+## UDP NAT-felt [#udp-nat-fields]
+
+Se [UDP NAT-felt](/configuration/shared/udp-nat/) for mer informasjon.

@@ -1,0 +1,129 @@
+---
+title: SSTP 서버
+---
+
+<Callout type="info" title="sing-box 1.15.0부터" />
+
+`sstp-server` 엔드포인트는 [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) 서버입니다.
+
+## 구조
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // 리슨 필드
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT 필드
+}
+```
+
+## 리슨 필드
+
+자세한 내용은 [리슨 필드](/configuration/shared/listen/)를 참조하십시오.
+
+`listen_port`는 SSTP용 TCP 포트이며 기본값은 `443`입니다.
+
+## 필드
+
+### tls
+
+**필수**
+
+TLS 구성입니다. [TLS](/configuration/shared/tls/#인바운드)를 참조하십시오.
+
+EAP-TLS와 PEAP는 SSTP와 동일한 서버 인증서를 사용합니다.
+
+### address
+
+**필수**
+
+접두사 길이를 포함한 터널 주소입니다. 서버는 지정된 각 주소를 사용하고, 접두사 내의 나머지 주소를 클라이언트에 할당합니다.
+
+### users
+
+PPP 인증에 사용할 사용자 이름과 비밀번호입니다. 인증된 사용자 이름은 [auth_user](/configuration/route/rule/#auth_user) 라우트 규칙에서 사용할 수 있습니다.
+
+### users.address
+
+사용자에게 예약된 [address](#address) 범위 내 IP 접두사 목록입니다.
+
+### auth_methods
+
+선호 순서대로 나열한 [PPP 인증 방식](/configuration/endpoint/sstp-client/#auth_methods)입니다.
+
+PPP 인증을 요구하려면 [users](#users) 또는 [eap_tls](#eap_tls)를 구성하십시오.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS 클라이언트 인증에 사용할 신뢰할 수 있는 CA 인증서(PEM 형식) 또는 PEM 파일 경로입니다.
+
+`eap_tls`를 설정한 경우 필수입니다.
+
+### mppe
+
+PPP 협상 중 Microsoft Point-to-Point Encryption(MPPE)을 요청합니다.
+
+### advertise_routes
+
+DHCPv4 클래스리스 정적 라우트 및 IPv6 라우터 알림을 통해 클라이언트에 알릴 IP 접두사 목록입니다.
+
+### dns
+
+클라이언트에 알릴 DNS 서버 주소입니다.
+
+### search_domains
+
+클라이언트에 알릴 DNS 검색 도메인입니다.
+
+### wins
+
+클라이언트에 알릴 Windows Internet Name Service(WINS) 서버의 IPv4 주소입니다.
+
+### system
+
+시스템 인터페이스를 사용합니다.
+
+권한이 필요합니다.
+
+### name
+
+시스템 인터페이스의 사용자 지정 인터페이스 이름입니다.
+
+### mtu
+
+PPP 페이로드의 최대 크기(바이트)입니다.
+
+## UDP NAT 필드
+
+자세한 내용은 [UDP NAT 필드](/configuration/shared/udp-nat/)를 참조하십시오.

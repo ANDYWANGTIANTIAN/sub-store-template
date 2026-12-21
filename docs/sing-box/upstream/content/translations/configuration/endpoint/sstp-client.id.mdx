@@ -1,0 +1,140 @@
+---
+title: Klien SSTP
+---
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Endpoint `sstp-client` adalah klien [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Struktur [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // Field UDP NAT
+  ... // Field Dial
+}
+```
+
+## Field [#fields]
+
+### server
+
+**Wajib**
+
+Alamat server SSTP.
+
+### server_port
+
+Port server SSTP.
+
+### host
+
+Header HTTP `Host`.
+
+### tls
+
+**Wajib**
+
+Konfigurasi TLS, lihat [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Kredensial untuk autentikasi PPP berbasis kata sandi. Nama pengguna dapat menyertakan domain Windows.
+
+### identity
+
+Identitas EAP bagian luar.
+
+### auth_methods
+
+Metode autentikasi PPP, diurutkan berdasarkan preferensi.
+
+| Nilai | Metode |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 dengan EAP-MSCHAPv2 atau EAP-TLS |
+
+### eap_tls
+
+Konfigurasi TLS untuk EAP-TLS dan PEAP.
+
+#### server_name, insecure
+
+Nama server dan pengaturan verifikasi sertifikat untuk koneksi TLS bagian dalam, lihat [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Sertifikat CA tepercaya dalam format PEM atau jalur ke berkas PEM.
+
+#### client_certificate, client_certificate_path
+
+Rantai sertifikat klien dalam format PEM atau jalur ke rantai tersebut. Wajib untuk EAP-TLS.
+
+#### client_key, client_key_path
+
+Kunci privat klien dalam format PEM atau jalur ke kunci tersebut. Wajib untuk EAP-TLS.
+
+### mppe
+
+Meminta Microsoft Point-to-Point Encryption (MPPE) selama negosiasi PPP.
+
+### system
+
+Menggunakan antarmuka sistem.
+
+Memerlukan hak akses.
+
+### name
+
+Nama antarmuka kustom untuk antarmuka sistem.
+
+### mtu
+
+Ukuran maksimum payload PPP dalam byte.
+
+### on_demand
+
+Mengizinkan endpoint diputus koneksinya saat diperlukan.
+
+## Field UDP NAT [#udp-nat-fields]
+
+Lihat [Field UDP NAT](/configuration/shared/udp-nat/) untuk detailnya.
+
+## Field Dial [#dial-fields]
+
+Lihat [Field Dial](/configuration/shared/dial/) untuk detailnya.

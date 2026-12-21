@@ -22,6 +22,7 @@ Končna točka `masque-client` je odjemalec za posredovanje IP prek HTTP ([RFC 9
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "http2_connect_mode": "extended",
   "capsule_include_context_id": true,
   "tls": {},
@@ -95,6 +96,10 @@ Privzeto se uporabi `3`.
 ### disable_version_fallback
 
 Onemogoči samodejni preklop na nižjo različico HTTP.
+
+### connection_rotation_interval
+
+Za kroženje povezav HTTP/2 in HTTP/3 glejte [Odjemalec HTTP](/configuration/shared/http-client/#connection_rotation_interval).
 
 ### http2_connect_mode
 

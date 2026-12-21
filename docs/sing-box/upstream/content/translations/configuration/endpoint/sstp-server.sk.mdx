@@ -1,0 +1,129 @@
+---
+title: Server SSTP
+---
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Koncový bod `sstp-server` je server [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Štruktúra [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Polia počúvania
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Polia UDP NAT
+}
+```
+
+## Polia počúvania [#listen-fields]
+
+Podrobnosti pozrite v [Poliach počúvania](/configuration/shared/listen/).
+
+`listen_port` je port TCP pre SSTP. Predvolená hodnota je `443`.
+
+## Polia [#fields]
+
+### tls
+
+**Povinné**
+
+Konfigurácia TLS, pozrite [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS a PEAP používajú rovnaký serverový certifikát ako SSTP.
+
+### address
+
+**Povinné**
+
+Adresy tunela s dĺžkami prefixov. Server používa každú zadanú adresu a klientom prideľuje zvyšné adresy z príslušného prefixu.
+
+### users
+
+Používateľské mená a heslá na overovanie PPP. Pravidlo smerovania [auth_user](/configuration/route/rule/#auth_user) môže používať meno overeného používateľa.
+
+### users.address
+
+Zoznam IP prefixov v rámci [address](#address) vyhradených pre používateľa.
+
+### auth_methods
+
+[Metódy overovania PPP](/configuration/endpoint/sstp-client/#auth_methods) v poradí podľa preferencie.
+
+Ak chcete vyžadovať overovanie PPP, nastavte [users](#users) alebo [eap_tls](#eap_tls).
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Dôveryhodné certifikáty CA na overovanie klientov pomocou EAP-TLS vo formáte PEM alebo cesty k súborom PEM.
+
+Povinné, ak je nastavené `eap_tls`.
+
+### mppe
+
+Počas vyjednávania PPP požiada o Microsoft Point-to-Point Encryption (MPPE).
+
+### advertise_routes
+
+Zoznam IP prefixov oznamovaných klientom pomocou beztriednych statických trás DHCPv4 a oznámení smerovača IPv6.
+
+### dns
+
+Adresy serverov DNS oznamované klientom.
+
+### search_domains
+
+Vyhľadávacie domény DNS oznamované klientom.
+
+### wins
+
+Adresy IPv4 serverov služby Windows Internet Name Service (WINS) oznamované klientom.
+
+### system
+
+Použije systémové rozhranie.
+
+Vyžaduje oprávnenia.
+
+### name
+
+Vlastný názov rozhrania pre systémové rozhranie.
+
+### mtu
+
+Maximálna veľkosť dátovej časti PPP v bajtoch.
+
+## Polia UDP NAT [#udp-nat-fields]
+
+Podrobnosti pozrite v [Poliach UDP NAT](/configuration/shared/udp-nat/).

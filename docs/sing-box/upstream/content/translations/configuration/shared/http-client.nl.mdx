@@ -17,6 +17,7 @@ Als het een object is:
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // HTTP2-velden
@@ -61,6 +62,7 @@ Niet-ondersteunde velden:
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * HTTP2-velden
 * QUIC-velden
 * `tls.engine`
@@ -69,7 +71,7 @@ Niet-ondersteunde velden:
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ Bij `3` worden de [HTTP2-velden](#http2-fields) vervangen door de [QUIC-velden](
 #### disable_version_fallback
 
 Schakel automatisch terugvallen op een lagere HTTP-versie uit.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Na dit interval gebruikt het volgende HTTP/2- of HTTP/3-verzoek een nieuwe verbinding.
+
+Standaard uitgeschakeld.
 
 #### headers
 

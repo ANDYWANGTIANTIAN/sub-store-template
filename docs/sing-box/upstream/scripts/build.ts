@@ -1,144 +1,71 @@
-import {
-  cpSync,
-  statSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { Worker } from "node:worker_threads";
+import { existsSync } from "node:fs";
+import { cp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import tailwind from "@tailwindcss/postcss";
+import postcss from "postcss";
 import { i18n } from "../lib/i18n";
+import { site } from "../lib/shared";
+import { renderLocale } from "./pages";
+import { writeRedirects } from "./redirects";
+import { schema } from "./content";
 
-type Pages = Record<string, string>;
-interface Cache {
-  key: string;
-  buildId: string;
-  pages: Pages;
-}
+const out = "build";
 
-async function preparePages() {
-  const pages: Pages = {};
-  mkdirSync(".source/pages", { recursive: true });
-  const count = Math.min(3, i18n.languages.length);
-  await Promise.all(
-    Array.from(
-      { length: count },
-      (_, i) =>
-        new Promise<void>((resolve, reject) => {
-          const languages = i18n.languages.filter((_, n) => n % count === i);
-          const worker = new Worker(new URL("./pages.tsx", import.meta.url), {
-            workerData: { out: ".source/static", languages },
-          });
-          let remaining = languages.length;
-          worker.on("message", (batch: Pages) => {
-            Object.assign(pages, batch);
-            remaining--;
-          });
-          worker.on("error", reject);
-          worker.on("exit", (code) => {
-            if (code || remaining)
-              reject(new Error("Failed to prepare documentation"));
-            else resolve();
-          });
-        }),
-    ),
+async function styles() {
+  const from = "app/global.css";
+  const result = await postcss([tailwind({ optimize: true })]).process(
+    await readFile(from, "utf8"),
+    { from },
   );
-  return pages;
+  await writeFile(out + "/assets/app.css", result.css);
 }
 
-// Reuse a compiled Next app only while its code, navigation and dependencies
-// are identical. Rendered articles are data and are hashed separately.
-function fingerprint() {
-  const hash = new Bun.CryptoHasher("sha256");
-  hash.update(Bun.version);
-  for (const pattern of [
-    "app/**",
-    "components/**",
-    "lib/**",
-    "scripts/**",
-    ".source/locales/**",
-    "public/**",
-    "*.mjs",
-    "package.json",
-    "bun.lock",
-    "tsconfig.json",
-  ]) {
-    const files = new Bun.Glob(pattern).scanSync({
-      dot: true,
-      onlyFiles: true,
-    });
-    for (const file of [...files].sort())
-      hash.update(file).update(readFileSync(file));
-  }
-  return hash.digest("hex");
-}
-
-const manifest = ".source/export.json";
-const buildId = ".next/BUILD_ID";
-const pages = await preparePages();
-const cached: Cache | undefined = existsSync(manifest)
-  ? JSON.parse(readFileSync(manifest, "utf8"))
-  : undefined;
-const key = fingerprint();
-const urls = Object.keys(pages).sort();
-const incremental =
-  cached?.key === key &&
-  existsSync(buildId) &&
-  readFileSync(buildId, "utf8") === cached.buildId &&
-  existsSync("out/_next") &&
-  existsSync("out/sitemap.xml") &&
-  existsSync(".next/server/app") &&
-  Object.keys(cached.pages).every((url) => url in pages);
-const changed = urls.filter(
-  (url) =>
-    !incremental ||
-    cached.pages[url] !== pages[url] ||
-    !existsSync("out" + url + "/index.html") ||
-    !existsSync("out" + url + "/index.txt"),
-);
-console.log("Rendering", changed.length, "of", urls.length, "pages");
-if (!changed.length) process.exit(0);
-
-const paths = changed.map((url) => {
-  const [, lang, , ...slug] = url.split("/");
-  return { lang, slug };
-});
-writeFileSync(".source/paths.json", JSON.stringify(paths));
-const command = ["node", "node_modules/next/dist/bin/next", "build"];
-if (incremental) {
-  // Next loads the previous route manifest before generateStaticParams
-  // runs. Let it recreate the manifest for just this export.
-  rmSync(".next/prerender-manifest.json", { force: true });
-  command.push("--experimental-build-mode", "generate");
-}
-const proc = Bun.spawn(command, {
-  stdout: "inherit",
-  stderr: "inherit",
-  env: { ...process.env, DOCS_STAGING: "1" },
-});
-if ((await proc.exited) !== 0) throw new Error("Documentation build failed");
-
-// Next exports to build/ so that a partial export never clears the site.
-rmSync(manifest, { force: true });
-if (incremental) {
-  cpSync("build", "out", {
-    recursive: true,
-    filter: (from, to) =>
-      !existsSync(to) ||
-      statSync(from).isDirectory() ||
-      !readFileSync(from).equals(readFileSync(to)),
+async function application() {
+  await Bun.build({
+    entrypoints: ["app/index.tsx"],
+    outdir: out + "/assets",
+    naming: { entry: "app.[ext]", chunk: "[name]-[hash].[ext]" },
+    target: "browser",
+    splitting: true,
+    minify: true,
+    define: {
+      "process.env.NODE_ENV": JSON.stringify("production"),
+      "process.env.GITHUB_SHA": JSON.stringify(process.env.GITHUB_SHA ?? ""),
+    },
   });
-  rmSync("build", { recursive: true });
-} else {
-  rmSync("out", { recursive: true, force: true });
-  renameSync("build", "out");
 }
-writeFileSync("out/.nojekyll", "");
-await import("./redirects");
 
-writeFileSync(
-  manifest,
-  JSON.stringify({ key, buildId: readFileSync(buildId, "utf8"), pages }),
-);
+async function documents() {
+  const urls: string[] = [];
+  for (const lang of i18n.languages)
+    urls.push(...(await renderLocale(out, lang)));
+  const entries = urls.map((url) => `<url><loc>${site}${url}</loc></url>`);
+  await writeFile(
+    out + "/sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join("\n")}
+</urlset>
+`,
+  );
+  await writeRedirects(out, new Set(urls));
+  console.log(
+    `Built ${urls.length} pages in ${i18n.languages.length} languages`,
+  );
+}
+
+await rm(out, { recursive: true, force: true });
+await mkdir(out + "/assets", { recursive: true });
+await Promise.all([
+  styles(),
+  application(),
+  documents(),
+  cp("assets/icon.svg", out + "/assets/icon.svg"),
+  cp("assets/icon.svg", out + "/icon.svg"),
+  cp(schema, out + "/schema.json"),
+  cp("installation/tools", out + "/installation/tools", { recursive: true }),
+]);
+const previous = ".source/previous";
+await rm(previous, { recursive: true, force: true });
+if (existsSync("out")) await rename("out", previous);
+await rename(out, "out");
+await rm(previous, { recursive: true, force: true });

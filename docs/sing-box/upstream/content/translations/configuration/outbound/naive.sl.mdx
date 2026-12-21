@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Spremembe v različici sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Struktura [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Polja za povezovanje
+
+  // Zastarelo
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Dodatne glave za pošiljanje v zahtevah HTTP.
 
 #### stream_receive_window
 
-Okno za nadzor pretoka.
+Začetno sprejemno okno za vsak tok.
 
-Kadar je omogočeno `quic`, določa začetno sprejemno okno toka QUIC; privzeto se uporablja `6 MB`.
+#### connection_receive_window
 
-Sicer določa sprejemno okno seje HTTP/2, sprejemno okno toka je nastavljeno na polovico te vrednosti, privzeto pa se uporablja `4 MB` v sistemu iOS in `128 MB` na drugih platformah.
+Začetno sprejemno okno, ki si ga delijo vsi tokovi v povezavi.
+
+Pri nadgradnji na različico sing-box 1.15.0 glejte [Selitev](/migration/#migrate-naive-receive-windows).
+
+#### connection_rotation_interval
+
+Po tem intervalu nove zahteve uporabijo novo povezavo HTTP/2 ali QUIC.
+
+Privzeto je `10m` v sistemu Android in `30m` na drugih platformah.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algoritem za nadzor prezasedenosti QUIC.
 
 Privzeto se uporablja `cubic` (privzeta izbira brskalnika Chromium, na katerem temelji NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Uporablja se samo, ko je omogočeno `quic`.
-
-</Callout>
-
-Začetno sprejemno okno seje QUIC.
-
-Privzeto se uporablja `15 MB`.
-
 #### tls
 
 **Obvezno**
@@ -136,3 +145,14 @@ Samopodpisana potrdila bistveno spremenijo vedenje prometa, kar izniči namen za
 ### Polja za povezovanje [#dial-fields]
 
 Podrobnosti so v [Polja za povezovanje](/configuration/shared/dial/).
+
+### Opuščena polja [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Opuščeno v različici sing-box 1.15.0">
+
+To polje ostane podprto do odstranitve v različici sing-box 1.17.0.
+Namesto tega uporabite [`connection_receive_window`](#connection_receive_window).
+
+</Callout>

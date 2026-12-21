@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+### Struktur
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Field
+
+#### endpoint
+
+**Wajib**
+
+Tag dari [Endpoint Klien SSTP](/configuration/endpoint/sstp-client/).
+
+Kueri DNS dikirim melalui endpoint ke server DNS yang diiklankan oleh server SSTP.
+
+#### accept_default_resolvers
+
+Gunakan server DNS VPN untuk kueri di luar domain pencarian yang diiklankan.
+
+#### accept_search_domain
+
+Coba setiap domain pencarian yang diiklankan secara berurutan saat me-resolve nama label tunggal.
+
+### Contoh
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

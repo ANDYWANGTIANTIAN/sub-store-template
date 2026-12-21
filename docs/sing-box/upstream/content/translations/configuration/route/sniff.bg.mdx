@@ -2,6 +2,12 @@
 title: Разпознаване на протокол
 ---
 
+<Callout type="info" title="Промени в sing-box 1.15.0">
+
+- ➕ [WireGuard и Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Промени в sing-box 1.10.0">
 
 ➕ Поддръжка за разпознаване на типа QUIC клиент за QUIC  
@@ -22,7 +28,9 @@ title: Разпознаване на протокол
 | TCP | `http` | Host | / |
 | TCP | `tls` | Име на сървър | / |
 | UDP | `quic` | Име на сървър | Тип QUIC клиент |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

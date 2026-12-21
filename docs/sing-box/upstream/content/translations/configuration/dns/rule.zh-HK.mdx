@@ -4,6 +4,7 @@ title: DNS 規則
 
 <Callout type="info" title="sing-box 1.15.0 中的更改">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS 規則
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -534,6 +538,12 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 匹配預設介面地址。
 
+#### gateway_mac_address
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+匹配預設閘道的 MAC 地址。
+
 #### source_mac_address
 
 <Callout type="info" title="自 sing-box 1.14.0 起" />
@@ -573,6 +583,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 | `openvpn`     | 匹配 VPN 伺服器推送的分割 DNS 及搜尋域名 |
 | `openconnect` | 匹配 VPN 伺服器推送的分割 DNS 及搜尋域名 |
 | `ikev2`       | 匹配 VPN 伺服器推送的分割 DNS 域名 |
+| `sstp`        | 匹配 VPN 伺服器通告的搜尋域名 |
 | `resolved`    | 匹配來自 systemd-resolved 鏈路的分割 DNS 及搜尋域名 |
 
 #### dns_server_address
@@ -590,6 +601,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 | `openvpn`     | 匹配 VPN 伺服器推送的 DNS 伺服器 |
 | `openconnect` | 匹配 VPN 伺服器推送的 DNS 伺服器 |
 | `ikev2`       | 匹配 VPN 伺服器推送的 DNS 伺服器 |
+| `sstp`        | 匹配透過 SSTP 協商的 DNS 伺服器 |
 
 #### dns_search_domain
 
@@ -606,6 +618,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 | `openvpn`     | 匹配 VPN 伺服器推送的搜尋域名 |
 | `openconnect` | 匹配 VPN 伺服器推送的搜尋域名 |
 | `ikev2`       | 匹配 VPN 伺服器推送的分割 DNS 域名 |
+| `sstp`        | 匹配 VPN 伺服器通告的搜尋域名 |
 
 #### wifi_ssid
 

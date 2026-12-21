@@ -4,6 +4,7 @@ title: 路由規則
 
 <Callout type="info" title="sing-box 1.15.0 中的變更">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: 路由規則
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 
 比對預設介面的位址。
 
+#### gateway_mac_address
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+比對預設閘道的 MAC 位址。
+
 #### wifi_ssid
 
 比對 Wi-Fi SSID。
@@ -512,7 +522,9 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 | `masque-client` | 比對伺服器通告的路由 |
 | `masque-server` | 比對指派給用戶端的位址與用戶端通告的路由 |
 | `ikev2-client` | 比對協商的路由與分割 DNS 網域 |
+| `sstp-client`  | 比對協商的路由、對端位址與 DNS 位址及搜尋網域 |
 | `ikev2-server` | 比對指派給用戶端的位址 |
+| `sstp-server`  | 比對指派給用戶端的位址 |
 | `bridge`    | 比對本機位址以外的所有位址，僅限於[預先比對](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -530,6 +542,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 | `openvpn`     | 比對 VPN 伺服器推送的 DNS 伺服器                             |
 | `openconnect` | 比對 VPN 伺服器推送的 DNS 伺服器                             |
 | `ikev2`       | 比對 VPN 伺服器推送的 DNS 伺服器                             |
+| `sstp`        | 比對透過 SSTP 協商的 DNS 伺服器 |
 
 #### dns_search_domain
 
@@ -546,6 +559,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 | `openvpn`     | 比對 VPN 伺服器推送的搜尋網域                                  |
 | `openconnect` | 比對 VPN 伺服器推送的搜尋網域                                  |
 | `ikev2`       | 比對 VPN 伺服器推送的分割 DNS 網域                               |
+| `sstp`        | 比對 VPN 伺服器通告的搜尋網域 |
 
 #### source_mac_address
 

@@ -1,0 +1,129 @@
+---
+title: Pelayan SSTP
+---
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Titik akhir `sstp-server` ialah pelayan [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Struktur [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Medan Dengar
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Medan UDP NAT
+}
+```
+
+## Medan Dengar [#listen-fields]
+
+Lihat [Medan Dengar](/configuration/shared/listen/) untuk butiran.
+
+`listen_port` ialah port TCP untuk SSTP, lalai ialah `443`.
+
+## Medan [#fields]
+
+### tls
+
+**Wajib**
+
+Konfigurasi TLS, lihat [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS dan PEAP menggunakan sijil pelayan yang sama dengan SSTP.
+
+### address
+
+**Wajib**
+
+Alamat terowong beserta panjang awalan. Pelayan menggunakan setiap alamat yang ditentukan dan memperuntukkan alamat klien daripada baki awalan.
+
+### users
+
+Nama pengguna dan kata laluan untuk pengesahan PPP. Nama pengguna yang disahkan tersedia untuk peraturan laluan [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+Senarai awalan IP dalam [address](#address) yang dikhaskan untuk pengguna.
+
+### auth_methods
+
+[Kaedah pengesahan PPP](/configuration/endpoint/sstp-client/#auth_methods) mengikut urutan keutamaan.
+
+Konfigurasikan [users](#users) atau [eap_tls](#eap_tls) untuk mewajibkan pengesahan PPP.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Sijil CA dipercayai untuk pengesahan klien EAP-TLS, dalam format PEM atau laluan ke fail PEM.
+
+Diperlukan apabila `eap_tls` ditetapkan.
+
+### mppe
+
+Minta Microsoft Point-to-Point Encryption (MPPE) semasa rundingan PPP.
+
+### advertise_routes
+
+Senarai awalan IP untuk diiklankan kepada klien melalui laluan statik tanpa kelas DHCPv4 dan IPv6 Router Advertisement.
+
+### dns
+
+Alamat pelayan DNS untuk diiklankan kepada klien.
+
+### search_domains
+
+Domain carian DNS untuk diiklankan kepada klien.
+
+### wins
+
+Alamat IPv4 pelayan Windows Internet Name Service (WINS) untuk diiklankan kepada klien.
+
+### system
+
+Gunakan antara muka sistem.
+
+Memerlukan keistimewaan.
+
+### name
+
+Nama antara muka tersuai untuk antara muka sistem.
+
+### mtu
+
+Saiz maksimum muatan PPP dalam bait.
+
+## Medan UDP NAT [#udp-nat-fields]
+
+Lihat [Medan UDP NAT](/configuration/shared/udp-nat/) untuk butiran.

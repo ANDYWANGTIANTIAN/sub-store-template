@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+### Структура [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Полета [#fields]
+
+#### endpoint
+
+**Задължително**
+
+Етикетът на [клиентската крайна точка SSTP](/configuration/endpoint/sstp-client/).
+
+DNS заявките се изпращат през крайната точка към DNS сървърите, обявени от SSTP сървъра.
+
+#### accept_default_resolvers
+
+Използва DNS сървърите на VPN за заявки извън обявените домейни за търсене.
+
+#### accept_search_domain
+
+При разрешаване на име с един етикет опитва последователно всеки обявен домейн за търсене.
+
+### Пример [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

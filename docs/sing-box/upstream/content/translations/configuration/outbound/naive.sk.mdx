@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Zmeny v sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Štruktúra [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Polia vytáčania
+
+  // Zastarané
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Dodatočné hlavičky odosielané v požiadavkách HTTP.
 
 #### stream_receive_window
 
-Okno riadenia toku.
+Počiatočné okno príjmu pre každý prúd.
 
-Ak je zapnuté `quic`, nastavuje počiatočné okno príjmu prúdu QUIC a predvolene sa používa `6 MB`.
+#### connection_receive_window
 
-Inak nastavuje okno príjmu relácie HTTP/2, okno príjmu prúdu sa nastaví na jeho polovicu a predvolene sa používa `4 MB` v iOS a `128 MB` na ostatných platformách.
+Počiatočné okno príjmu zdieľané všetkými prúdmi v spojení.
+
+Pri aktualizácii na sing-box 1.15.0 pozrite [Migrácia](/migration/#migrate-naive-receive-windows).
+
+#### connection_rotation_interval
+
+Po uplynutí tohto intervalu používajú nové požiadavky nové spojenie HTTP/2 alebo QUIC.
+
+Predvolene `10m` v systéme Android a `30m` na ostatných platformách.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algoritmus riadenia zahltenia QUIC.
 
 Predvolene sa používa `cubic` (predvolený v Chromiu, na ktorom je NaiveProxy založený).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Používa sa iba vtedy, keď je zapnuté `quic`.
-
-</Callout>
-
-Počiatočné okno príjmu relácie QUIC.
-
-Predvolene sa používa `15 MB`.
-
 #### tls
 
 **Povinné**
@@ -136,3 +145,14 @@ Certifikáty podpísané sebou samým výrazne menia správanie prevádzky, čo 
 ### Polia vytáčania [#dial-fields]
 
 Podrobnosti sú uvedené v časti [Polia vytáčania](/configuration/shared/dial/).
+
+### Zastarané polia [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Zastarané v sing-box 1.15.0">
+
+Toto pole zostáva podporované až do jeho odstránenia v sing-box 1.17.0.
+Namiesto neho použite [`connection_receive_window`](#connection_receive_window).
+
+</Callout>

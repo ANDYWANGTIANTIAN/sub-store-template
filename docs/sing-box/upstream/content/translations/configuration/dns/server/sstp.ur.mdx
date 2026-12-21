@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="sing-box 1.15.0 سے" />
+
+### ساخت [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### فیلڈز [#fields]
+
+#### endpoint
+
+**لازمی**
+
+[SSTP کلائنٹ اینڈ پوائنٹ](/configuration/endpoint/sstp-client/) کا ٹیگ۔
+
+DNS استفسارات اینڈ پوائنٹ کے ذریعے ان DNS سرورز کو بھیجے جاتے ہیں جن کا اعلان SSTP سرور کرتا ہے۔
+
+#### accept_default_resolvers
+
+اعلان کردہ تلاش کے ڈومینز سے باہر کے استفسارات کے لیے VPN کے DNS سرورز استعمال کریں۔
+
+#### accept_search_domain
+
+ایک لیبل والا نام حل کرتے وقت اعلان کردہ تلاش کے ہر ڈومین کو باری باری آزمائیں۔
+
+### مثال [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

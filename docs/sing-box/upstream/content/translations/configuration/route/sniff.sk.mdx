@@ -2,6 +2,12 @@
 title: Detekcia protokolu
 ---
 
+<Callout type="info" title="Zmeny v sing-box 1.15.0">
+
+- ➕ [WireGuard a Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Zmeny v sing-box 1.10.0">
 
 ➕ Podpora detekcie typu klienta QUIC pre QUIC  
@@ -22,7 +28,9 @@ Akcia pravidla smerovania [`sniff`](/configuration/route/rule_action/#sniff) det
 | TCP | `http` | Host | / |
 | TCP | `tls` | Názov servera | / |
 | UDP | `quic` | Názov servera | Typ klienta QUIC |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

@@ -4,6 +4,7 @@ title: DNS রুল
 
 <Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS রুল
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -543,6 +547,12 @@ Clash মোড ম্যাচ করে।
 
 ডিফল্ট ইন্টারফেস অ্যাড্রেস ম্যাচ করে।
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 থেকে" />
+
+ডিফল্ট গেটওয়ের MAC অ্যাড্রেস ম্যাচ করে।
+
 #### source_mac_address
 
 <Callout type="info" title="sing-box 1.14.0 থেকে" />
@@ -582,6 +592,7 @@ DHCP লিজ থেকে সোর্স ডিভাইসের হোস�
 | `openvpn`     | VPN সার্ভার থেকে পুশ করা split DNS ও সার্চ ডোমেইন ম্যাচ করে |
 | `openconnect` | VPN সার্ভার থেকে পুশ করা split DNS ও সার্চ ডোমেইন ম্যাচ করে |
 | `ikev2`       | VPN সার্ভার থেকে পুশ করা split DNS ডোমেইন ম্যাচ করে |
+| `sstp`        | VPN সার্ভার কর্তৃক বিজ্ঞাপিত সার্চ ডোমেইন ম্যাচ করে |
 | `resolved`    | systemd-resolved লিংক থেকে split DNS ও সার্চ ডোমেইন ম্যাচ করে |
 
 #### dns_server_address
@@ -599,6 +610,7 @@ DHCP লিজ থেকে সোর্স ডিভাইসের হোস�
 | `openvpn`     | VPN সার্ভার থেকে পুশ করা DNS সার্ভার ম্যাচ করে |
 | `openconnect` | VPN সার্ভার থেকে পুশ করা DNS সার্ভার ম্যাচ করে |
 | `ikev2`       | VPN সার্ভার থেকে পুশ করা DNS সার্ভার ম্যাচ করে |
+| `sstp`        | SSTP-এর মাধ্যমে নেগোশিয়েট করা DNS সার্ভার ম্যাচ করে |
 
 #### dns_search_domain
 
@@ -615,6 +627,7 @@ DHCP লিজ থেকে সোর্স ডিভাইসের হোস�
 | `openvpn`     | VPN সার্ভার থেকে পুশ করা সার্চ ডোমেইন ম্যাচ করে |
 | `openconnect` | VPN সার্ভার থেকে পুশ করা সার্চ ডোমেইন ম্যাচ করে |
 | `ikev2`       | VPN সার্ভার থেকে পুশ করা split DNS ডোমেইন ম্যাচ করে |
+| `sstp`        | VPN সার্ভার কর্তৃক বিজ্ঞাপিত সার্চ ডোমেইন ম্যাচ করে |
 
 #### wifi_ssid
 

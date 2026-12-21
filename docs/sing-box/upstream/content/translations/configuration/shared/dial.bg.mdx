@@ -2,6 +2,13 @@
 title: Полета за свързване
 ---
 
+<Callout type="info" title="Промени във версия sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Промени във версия sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: Полета за свързване
 
 #### inet4_bind_address
 
-IPv4 адресът, към който да се извърши обвързването.
+<Callout type="info" title="Промени във версия sing-box 1.15.0">
+
+Вече можете да зададете CIDR префикс, за да изберете съответстващ локален адрес.
+
+</Callout>
+
+IPv4 адресът или префиксът, към който да се извърши обвързването.
 
 #### inet6_bind_address
 
-IPv6 адресът, към който да се извърши обвързването.
+<Callout type="info" title="Промени във версия sing-box 1.15.0">
+
+Вече можете да зададете CIDR префикс, за да изберете съответстващ локален адрес.
+
+</Callout>
+
+IPv6 адресът или префиксът, към който да се извърши обвързването.
 
 #### bind_address_no_port
 

@@ -1,0 +1,129 @@
+---
+title: เซิร์ฟเวอร์ SSTP
+---
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+ปลายทาง `sstp-server` คือเซิร์ฟเวอร์ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)
+
+## โครงสร้าง [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // ฟิลด์ Listen
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // ฟิลด์ UDP NAT
+}
+```
+
+## ฟิลด์ Listen [#listen-fields]
+
+ดูรายละเอียดที่[ฟิลด์ Listen](/configuration/shared/listen/)
+
+`listen_port` คือพอร์ต TCP สำหรับ SSTP ค่าเริ่มต้นคือ `443`
+
+## ฟิลด์ [#fields]
+
+### tls
+
+**จำเป็น**
+
+การกำหนดค่า TLS ดูที่ [TLS](/configuration/shared/tls/#inbound)
+
+EAP-TLS และ PEAP ใช้ใบรับรองเซิร์ฟเวอร์เดียวกันกับ SSTP
+
+### address
+
+**จำเป็น**
+
+ที่อยู่อุโมงค์พร้อมความยาวคำนำหน้า เซิร์ฟเวอร์จะใช้แต่ละที่อยู่ที่ระบุ และกำหนดที่อยู่ให้ไคลเอนต์จากส่วนที่เหลือของคำนำหน้า
+
+### users
+
+ชื่อผู้ใช้และรหัสผ่านสำหรับการยืนยันตัวตน PPP ชื่อผู้ใช้ที่ยืนยันตัวตนแล้วจะใช้ได้กับกฎเส้นทาง [auth_user](/configuration/route/rule/#auth_user)
+
+### users.address
+
+รายการ IP prefix ภายใน [address](#address) ที่สงวนไว้สำหรับผู้ใช้
+
+### auth_methods
+
+[วิธีการยืนยันตัวตน PPP](/configuration/endpoint/sstp-client/#auth_methods) เรียงตามลำดับความต้องการ
+
+กำหนดค่า [users](#users) หรือ [eap_tls](#eap_tls) เพื่อบังคับใช้การยืนยันตัวตน PPP
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+ใบรับรอง CA ที่เชื่อถือได้สำหรับการยืนยันตัวตนไคลเอนต์ EAP-TLS ในรูปแบบ PEM หรือเส้นทางไปยังไฟล์ PEM
+
+จำเป็นเมื่อตั้งค่า `eap_tls`
+
+### mppe
+
+ขอใช้ Microsoft Point-to-Point Encryption (MPPE) ระหว่างการเจรจา PPP
+
+### advertise_routes
+
+รายการคำนำหน้า IP ที่จะประกาศให้ไคลเอนต์ทราบผ่านเส้นทางแบบคงที่ไร้คลาสของ DHCPv4 และ IPv6 Router Advertisement
+
+### dns
+
+ที่อยู่เซิร์ฟเวอร์ DNS ที่จะประกาศให้ไคลเอนต์ทราบ
+
+### search_domains
+
+โดเมนค้นหา DNS ที่จะประกาศให้ไคลเอนต์ทราบ
+
+### wins
+
+ที่อยู่ IPv4 ของเซิร์ฟเวอร์ Windows Internet Name Service (WINS) ที่จะประกาศให้ไคลเอนต์ทราบ
+
+### system
+
+ใช้อินเทอร์เฟซระบบ
+
+ต้องมีสิทธิ์ผู้ดูแลระบบ
+
+### name
+
+ชื่ออินเทอร์เฟซแบบกำหนดเองสำหรับอินเทอร์เฟซระบบ
+
+### mtu
+
+ขนาดเพย์โหลด PPP สูงสุดเป็นไบต์
+
+## ฟิลด์ UDP NAT [#udp-nat-fields]
+
+ดูรายละเอียดที่[ฟิลด์ UDP NAT](/configuration/shared/udp-nat/)

@@ -2,6 +2,88 @@
 title: Seznam sprememb
 ---
 
+#### 1.15.0-beta.4
+
+* Dodano [kroženje povezav](/configuration/shared/http-client/#connection_rotation_interval) za odjemalce HTTP/2 in HTTP/3 **1**
+* Poenotene nastavitve sprejemnih oken HTTP/2 in QUIC za odhodno povezavo NaiveProxy **2**
+* Dodano zaznavanje protokolov WireGuard in Tailscale
+* Dodana možnost `route_only` za dejanje pravila `resolve` **3**
+* Popravki in izboljšave
+
+**1**:
+
+Pri [odhodni povezavi NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval) je privzeta vrednost `connection_rotation_interval` `10m` v sistemu Android in `30m` na drugih platformah.
+
+**2**:
+
+Pri HTTP/2 `stream_receive_window` zdaj velja za vsak tok posebej. Za okno povezave uporabite `connection_receive_window`.
+
+Možnost `quic_session_receive_window` je opuščena in bo odstranjena v različici sing-box 1.17.0. Glejte [Selitev](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) omogoča, da sing-box usmerja promet glede na naslov IP, hkrati pa ciljno domeno posreduje proxyjem, ki to podpirajo.
+
+#### 1.15.0-beta.3
+
+* Popravki in izboljšave
+
+#### 1.15.0-beta.2
+
+* Predstavljamo naš novi izvorni odjemalec za Windows **1**
+* Dodana podpora za odjemalca in strežnik SSTP **2**
+* Dodana področja naslovov za posamezne uporabnike strežnikov VPN **3**
+* Dodana postavka pravil `gateway_mac_address` **4**
+* Dodan način fragmentacije TLS `disorder` **5**
+* Dodana podpora za predpone CIDR v naslovih za vezavo **6**
+* Popravki in izboljšave
+
+**1**:
+
+Naš novi izvorni [odjemalec za Windows](/clients/desktop/) se razvija v lastnem [repozitoriju](https://github.com/SagerNet/sing-box-for-windows) in je skupaj s sing-box na voljo na strani [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Glejte [Odjemalec SSTP](/configuration/endpoint/sstp-client/), [Strežnik SSTP](/configuration/endpoint/sstp-server/) in [Strežnik DNS za SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` posameznim uporabnikom rezervira predpone IP v področju naslovov strežnika.
+
+Glejte [Strežnik OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Strežnik IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Strežnik MASQUE](/configuration/endpoint/masque-server/#usersaddress) in [Strežnik SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Glejte [Pravilo usmerjanja](/configuration/route/rule/#gateway_mac_address) in [Pravilo DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` razdeli rokovanje TLS na več segmentov TCP, ki so dostavljeni v spremenjenem vrstnem redu.
+
+[`fragment`](/configuration/shared/tls/#fragment) in [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) zdaj sprejemata `segment`, `disorder` ali `record`.
+
+Logične vrednosti za `fragment` in `tls_fragment` ter možnosti `record_fragment` in `tls_record_fragment` so opuščene in bodo odstranjene v različici sing-box 1.17.0. Glejte [Selitev](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) in [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) zdaj sprejemata predpone CIDR za izbiro ustreznega lokalnega naslova.
+
+#### 1.14.10
+
+* Odstranjeni storitvi CCM in OCM **1**
+* Opuščene 32-bitne izdaje namiznih odjemalcev **2**
+* Popravki in izboljšave
+
+**1**:
+
+Ta uporaba nima vrednosti; namesto tega uporabite ADE. Obe storitvi že dolgo ne moreta pravilno delovati in prinašata tveganja.
+
+Glejte [Seznam opuščenih funkcij](/deprecated/#storitvi-ccm-in-ocm).
+
+**2**:
+
+Izdaje namiznega odjemalca za Windows x86 in Linux armv7l niso več na voljo, ker je Electron opustil podporo za obe platformi.
+
 #### 1.15.0-beta.1
 
 * Dodana podpora za odjemalca in strežnik IKEv2 **1**
@@ -1055,9 +1137,9 @@ Izvršljive datoteke za starejše različice macOS (s pripono `-legacy-macos-10.
 
 Glejte [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Popravki in izboljšave
+* Preneseni popravki iz novejših različic
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ To je posodobitev izvorne kode Chromium, ki jo vzdržuje Project S. Ne gre za ur
 
 * Popravki in izboljšave
 
-#### 1.12.14
+#### 1.12.24
 
 * Preneseni popravki iz novejših različic
 

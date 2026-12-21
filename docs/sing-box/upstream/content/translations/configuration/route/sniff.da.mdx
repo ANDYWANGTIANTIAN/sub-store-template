@@ -2,6 +2,12 @@
 title: Protokolaflytning
 ---
 
+<Callout type="info" title="Ændringer i sing-box 1.15.0">
+
+- ➕ [WireGuard og Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="Ændringer i sing-box 1.10.0">
 
 ➕ Understøttelse af registrering af QUIC-klienttype til QUIC  
@@ -18,11 +24,13 @@ Routingregelhandlingen [`sniff`](/configuration/route/rule_action/#sniff) aflytt
 #### Understøttede protokoller [#supported-protocols]
 
 | Netværk | Protokol | Domænenavn | Klient |
-|:-------:|:------------:|:-----------:|:----------------:|
+|:-------:|:-----------------:|:-----------:|:----------------:|
 | TCP | `http` | Host | / |
 | TCP | `tls` | Servernavn | / |
 | UDP | `quic` | Servernavn | QUIC-klienttype |
-| UDP | `stun` | / | / |
+| UDP | `stun` | / | `tailscale` |
+| UDP | `wireguard` | / | / |
+| UDP | `tailscale-disco` | / | `tailscale` |
 | TCP/UDP | `dns` | / | / |
 | TCP/UDP | `bittorrent` | / | / |
 | UDP | `dtls` | / | / |

@@ -1,0 +1,140 @@
+---
+title: SSTP क्लाइंट
+---
+
+<Callout type="info" title="sing-box 1.15.0 से" />
+
+`sstp-client` एंडपॉइंट एक [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) क्लाइंट है।
+
+## संरचना [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT फ़ील्ड
+  ... // डायल फ़ील्ड
+}
+```
+
+## फ़ील्ड [#fields]
+
+### server
+
+**ज़रूरी**
+
+SSTP सर्वर का एड्रेस।
+
+### server_port
+
+SSTP सर्वर पोर्ट।
+
+### host
+
+HTTP `Host` हेडर।
+
+### tls
+
+**ज़रूरी**
+
+TLS कॉन्फ़िगरेशन, [TLS](/configuration/shared/tls/#outbound) देखें।
+
+### username, password
+
+पासवर्ड-आधारित PPP प्रमाणीकरण के लिए क्रेडेंशियल। यूज़रनेम में Windows डोमेन शामिल हो सकता है।
+
+### identity
+
+बाहरी EAP पहचान।
+
+### auth_methods
+
+वरीयता क्रम में PPP प्रमाणीकरण विधियाँ।
+
+| मान | विधि |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | EAP-MSCHAPv2 या EAP-TLS के साथ PEAPv0 |
+
+### eap_tls
+
+EAP-TLS और PEAP के लिए TLS कॉन्फ़िगरेशन।
+
+#### server_name, insecure
+
+आंतरिक TLS कनेक्शन के लिए सर्वर नाम और सर्टिफ़िकेट सत्यापन सेटिंग्स, [TLS](/configuration/shared/tls/#outbound) देखें।
+
+#### certificate, certificate_path
+
+विश्वसनीय CA सर्टिफ़िकेट PEM फ़ॉर्मैट में, या PEM फ़ाइलों के पाथ।
+
+#### client_certificate, client_certificate_path
+
+क्लाइंट सर्टिफ़िकेट चेन PEM फ़ॉर्मैट में, या चेन का पाथ। EAP-TLS के लिए आवश्यक।
+
+#### client_key, client_key_path
+
+क्लाइंट प्राइवेट की PEM फ़ॉर्मैट में, या की का पाथ। EAP-TLS के लिए आवश्यक।
+
+### mppe
+
+PPP नेगोशिएशन के दौरान Microsoft Point-to-Point Encryption (MPPE) का अनुरोध करें।
+
+### system
+
+सिस्टम इंटरफ़ेस इस्तेमाल करें।
+
+विशेषाधिकार आवश्यक है।
+
+### name
+
+सिस्टम इंटरफ़ेस के लिए कस्टम इंटरफ़ेस नाम।
+
+### mtu
+
+बाइट में अधिकतम PPP पेलोड आकार।
+
+### on_demand
+
+आवश्यक होने पर एंडपॉइंट को डिस्कनेक्ट करने की अनुमति दें।
+
+## UDP NAT फ़ील्ड [#udp-nat-fields]
+
+विवरण के लिए [UDP NAT फ़ील्ड](/configuration/shared/udp-nat/) देखें।
+
+## डायल फ़ील्ड [#dial-fields]
+
+विवरण के लिए [डायल फ़ील्ड](/configuration/shared/dial/) देखें।

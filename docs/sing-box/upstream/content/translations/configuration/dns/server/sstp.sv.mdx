@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+### Struktur [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Fält [#fields]
+
+#### endpoint
+
+**Obligatoriskt**
+
+Taggen för [SSTP-klientendpointen](/configuration/endpoint/sstp-client/).
+
+DNS-frågor skickas via endpointen till de DNS-servrar som SSTP-servern annonserar.
+
+#### accept_default_resolvers
+
+Använd VPN:ets DNS-servrar för frågor utanför de annonserade sökdomänerna.
+
+#### accept_search_domain
+
+Prova varje annonserad sökdomän i tur och ordning vid uppslagning av ett namn med en enda etikett.
+
+### Exempel [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

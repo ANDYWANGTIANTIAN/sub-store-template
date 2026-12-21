@@ -2,6 +2,13 @@
 title: Поля підключення
 ---
 
+<Callout type="info" title="Зміни в sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Зміни в sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: Поля підключення
 
 #### inet4_bind_address
 
-IPv4-адреса для привʼязки.
+<Callout type="info" title="Зміни в sing-box 1.15.0">
+
+Тепер можна вказати префікс CIDR, щоб вибрати локальну адресу, яка йому відповідає.
+
+</Callout>
+
+IPv4-адреса або префікс для привʼязки.
 
 #### inet6_bind_address
 
-IPv6-адреса для привʼязки.
+<Callout type="info" title="Зміни в sing-box 1.15.0">
+
+Тепер можна вказати префікс CIDR, щоб вибрати локальну адресу, яка йому відповідає.
+
+</Callout>
+
+IPv6-адреса або префікс для привʼязки.
 
 #### bind_address_no_port
 

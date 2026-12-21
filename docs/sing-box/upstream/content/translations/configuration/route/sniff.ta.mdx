@@ -2,6 +2,12 @@
 title: நெறிமுறை கண்டறிதல்
 ---
 
+<Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
+
+- ➕ [WireGuard மற்றும் Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0 இல் மாற்றங்கள்">
 
 ➕ QUIC க்கான QUIC கிளையன்ட் வகை கண்டறிதல் ஆதரவு  
@@ -17,18 +23,20 @@ title: நெறிமுறை கண்டறிதல்
 
 #### ஆதரிக்கப்படும் நெறிமுறைகள் [#supported-protocols]
 
-| பிணையம்  | நெறிமுறை     | டொமைன் பெயர் | கிளையன்ட்             |
-|:--------:|:------------:|:------------:|:---------------------:|
-|   TCP    |    `http`    |     Host     |           /           |
-|   TCP    |    `tls`     | சேவையகப் பெயர்  |           /           |
-|   UDP    |    `quic`    | சேவையகப் பெயர்  | QUIC கிளையன்ட் வகை   |
-|   UDP    |    `stun`    |      /       |           /           |
-| TCP/UDP  |    `dns`     |      /       |           /           |
-| TCP/UDP  | `bittorrent` |      /       |           /           |
-|   UDP    |    `dtls`    |      /       |           /           |
-|   TCP    |    `ssh`     |      /       | SSH கிளையன்ட் பெயர்  |
-|   TCP    |    `rdp`     |      /       |           /           |
-|   UDP    |    `ntp`     |      /       |           /           |
+| பிணையம்  |   நெறிமுறை        | டொமைன் பெயர் | கிளையன்ட்             |
+|:--------:|:-----------------:|:------------:|:---------------------:|
+|   TCP    |      `http`       |     Host     |           /           |
+|   TCP    |       `tls`       | சேவையகப் பெயர்  |           /           |
+|   UDP    |      `quic`       | சேவையகப் பெயர்  | QUIC கிளையன்ட் வகை   |
+|   UDP    |      `stun`       |      /       |      `tailscale`      |
+|   UDP    |    `wireguard`    |      /       |           /           |
+|   UDP    | `tailscale-disco` |      /       |      `tailscale`      |
+| TCP/UDP  |       `dns`       |      /       |           /           |
+| TCP/UDP  |   `bittorrent`    |      /       |           /           |
+|   UDP    |      `dtls`       |      /       |           /           |
+|   TCP    |       `ssh`       |      /       | SSH கிளையன்ட் பெயர்  |
+|   TCP    |       `rdp`       |      /       |           /           |
+|   UDP    |       `ntp`       |      /       |           /           |
 
 |      QUIC கிளையன்ட்       |    வகை     |
 |:--------------------------:|:----------:|

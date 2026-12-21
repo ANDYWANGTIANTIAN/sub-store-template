@@ -1,0 +1,129 @@
+---
+title: Διακομιστής SSTP
+---
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Το τελικό σημείο `sstp-server` είναι ένας διακομιστής [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## Δομή [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Πεδία Listen
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // Πεδία UDP NAT
+}
+```
+
+## Πεδία Listen [#listen-fields]
+
+Για λεπτομέρειες, ανατρέξτε στα [Πεδία Listen](/configuration/shared/listen/).
+
+Το `listen_port` είναι η θύρα TCP για SSTP, από προεπιλογή `443`.
+
+## Πεδία [#fields]
+
+### tls
+
+**Υποχρεωτικό**
+
+Ρυθμίσεις TLS, δείτε το [TLS](/configuration/shared/tls/#inbound).
+
+Τα EAP-TLS και PEAP χρησιμοποιούν το ίδιο πιστοποιητικό διακομιστή με το SSTP.
+
+### address
+
+**Υποχρεωτικό**
+
+Διευθύνσεις σήραγγας με μήκη προθέματος. Ο διακομιστής χρησιμοποιεί κάθε καθορισμένη διεύθυνση και εκχωρεί διευθύνσεις στα προγράμματα-πελάτες από το υπόλοιπο του προθέματος.
+
+### users
+
+Ονόματα χρηστών και κωδικοί πρόσβασης για έλεγχο ταυτότητας PPP. Το όνομα του χρήστη που έχει ελεγχθεί είναι διαθέσιμο στον κανόνα δρομολόγησης [auth_user](/configuration/route/rule/#auth_user).
+
+### users.address
+
+Λίστα προθεμάτων IP εντός του [address](#address) που δεσμεύονται για τον χρήστη.
+
+### auth_methods
+
+[Μέθοδοι ελέγχου ταυτότητας PPP](/configuration/endpoint/sstp-client/#auth_methods) με σειρά προτίμησης.
+
+Διαμορφώστε τα [users](#users) ή [eap_tls](#eap_tls) για να απαιτείται έλεγχος ταυτότητας PPP.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+Αξιόπιστα πιστοποιητικά CA για έλεγχο ταυτότητας πελάτη EAP-TLS, σε μορφή PEM ή διαδρομές προς αρχεία PEM.
+
+Απαιτείται όταν έχει οριστεί το `eap_tls`.
+
+### mppe
+
+Αίτημα για Microsoft Point-to-Point Encryption (MPPE) κατά τη διαπραγμάτευση PPP.
+
+### advertise_routes
+
+Λίστα προθεμάτων IP που διαφημίζονται στα προγράμματα-πελάτες μέσω στατικών διαδρομών χωρίς κλάσεις DHCPv4 και IPv6 Router Advertisements.
+
+### dns
+
+Διευθύνσεις διακομιστών DNS που διαφημίζονται στα προγράμματα-πελάτες.
+
+### search_domains
+
+Τομείς αναζήτησης DNS που διαφημίζονται στα προγράμματα-πελάτες.
+
+### wins
+
+Διευθύνσεις IPv4 διακομιστών Windows Internet Name Service (WINS) που διαφημίζονται στα προγράμματα-πελάτες.
+
+### system
+
+Χρήση διεπαφής συστήματος.
+
+Απαιτεί αυξημένα δικαιώματα.
+
+### name
+
+Προσαρμοσμένο όνομα διεπαφής για τη διεπαφή συστήματος.
+
+### mtu
+
+Μέγιστο μέγεθος ωφέλιμου φορτίου PPP σε byte.
+
+## Πεδία UDP NAT [#udp-nat-fields]
+
+Για λεπτομέρειες, ανατρέξτε στα [Πεδία UDP NAT](/configuration/shared/udp-nat/).

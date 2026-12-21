@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="שינויים ב-sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### מבנה [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // שדות חיוג
+
+  // הוצא משימוש
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ title: Naive
 
 #### stream_receive_window
 
-חלון בקרת הזרימה.
+חלון הקבלה ההתחלתי של כל זרם.
 
-כאשר `quic` מופעל, הוא מגדיר את חלון הקבלה ההתחלתי של זרם QUIC, וכברירת מחדל נעשה שימוש ב-`6 MB`.
+#### connection_receive_window
 
-אחרת, הוא מגדיר את חלון הקבלה של סשן HTTP/2, חלון הקבלה של הזרם מוגדר למחצית ממנו, וכברירת מחדל נעשה שימוש ב-`4 MB` ב-iOS וב-`128 MB` בפלטפורמות אחרות.
+חלון הקבלה ההתחלתי המשותף לכל הזרמים בחיבור.
+
+בעת שדרוג ל-sing-box 1.15.0 ראו [הגירה](/migration/#migrate-naive-receive-windows).
+
+#### connection_rotation_interval
+
+לאחר מרווח זמן זה, בקשות חדשות משתמשות בחיבור HTTP/2 או QUIC חדש.
+
+ברירת המחדל היא `10m` ב-Android ו-`30m` בפלטפורמות אחרות.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ title: Naive
 
 כברירת מחדל נעשה שימוש ב-`cubic` (ברירת המחדל של Chromium, שעליו מבוסס NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-משמש רק כאשר `quic` מופעל.
-
-</Callout>
-
-חלון הקבלה ההתחלתי של סשן QUIC.
-
-כברירת מחדל נעשה שימוש ב-`15 MB`.
-
 #### tls
 
 **חובה**
@@ -136,3 +145,14 @@ title: Naive
 ### שדות חיוג [#dial-fields]
 
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/).
+
+### שדות שהוצאו משימוש [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="הוצא משימוש ב-sing-box 1.15.0">
+
+שדה זה ממשיך להיות נתמך עד להסרתו ב-sing-box 1.17.0.
+השתמשו ב-[`connection_receive_window`](#connection_receive_window) במקומו.
+
+</Callout>

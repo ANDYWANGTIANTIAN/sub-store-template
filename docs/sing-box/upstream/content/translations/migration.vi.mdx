@@ -47,6 +47,85 @@ cấu hình `gvisor` hoặc `mixed` khi không có nó sẽ kích hoạt cảnh 
 </Tab>
 </Tabs>
 
+### Di chuyển các tùy chọn phân mảnh TLS [#migrate-tls-fragmentation-options]
+
+Kể từ sing-box 1.15.0, phương thức phân mảnh TLS được chỉ định bằng [`fragment`](/configuration/shared/tls/#fragment)
+và [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
+
+<Tabs items={["Đã ngừng hỗ trợ", "Sau khi di chuyển"]}>
+<Tab value="Đã ngừng hỗ trợ">
+
+```json
+{
+  "tls": {
+    "fragment": true
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "record_fragment": true
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": true
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_record_fragment": true
+}
+```
+
+</Tab>
+<Tab value="Sau khi di chuyển">
+
+```json
+{
+  "tls": {
+    "fragment": "segment"
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "fragment": "record"
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "segment"
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "record"
+}
+```
+
+</Tab>
+</Tabs>
+
+### Di chuyển các cửa sổ nhận của Naive [#migrate-naive-receive-windows]
+
+- Với HTTP/2, sao chép giá trị của `stream_receive_window` sang `connection_receive_window`, sau đó giảm một nửa `stream_receive_window`.
+- Với QUIC, đổi tên `quic_session_receive_window` thành `connection_receive_window`.
+
 ## 1.14.0
 
 ### Di chuyển dữ liệu ứng dụng khách độc lập cho macOS [#migrate-the-macos-standalone-client-data]

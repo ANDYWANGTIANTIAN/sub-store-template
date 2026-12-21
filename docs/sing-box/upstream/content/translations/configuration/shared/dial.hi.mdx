@@ -2,6 +2,13 @@
 title: डायल फ़ील्ड
 ---
 
+<Callout type="info" title="sing-box 1.15.0 में बदलाव">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.14.0 में बदलाव">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: डायल फ़ील्ड
 
 #### inet4_bind_address
 
-बाइंड करने के लिए IPv4 एड्रेस।
+<Callout type="info" title="sing-box 1.15.0 में बदलाव">
+
+अब आप CIDR प्रीफ़िक्स तय करके उससे मेल खाने वाला लोकल एड्रेस चुन सकते हैं।
+
+</Callout>
+
+बाइंड करने के लिए IPv4 एड्रेस या प्रीफ़िक्स।
 
 #### inet6_bind_address
 
-बाइंड करने के लिए IPv6 एड्रेस।
+<Callout type="info" title="sing-box 1.15.0 में बदलाव">
+
+अब आप CIDR प्रीफ़िक्स तय करके उससे मेल खाने वाला लोकल एड्रेस चुन सकते हैं।
+
+</Callout>
+
+बाइंड करने के लिए IPv6 एड्रेस या प्रीफ़िक्स।
 
 #### bind_address_no_port
 

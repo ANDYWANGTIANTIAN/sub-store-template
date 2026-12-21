@@ -2,6 +2,88 @@
 title: יומן שינויים
 ---
 
+#### 1.15.0-beta.4
+
+* הוספת [רוטציית חיבורים](/configuration/shared/http-client/#connection_rotation_interval) ללקוחות HTTP/2 ו-HTTP/3 **1**
+* איחוד הגדרות חלון הקבלה של HTTP/2 ו-QUIC עבור NaiveProxy Outbound **2**
+* הוספת זיהוי לפרוטוקולים WireGuard ו-Tailscale
+* הוספת `route_only` לפעולת הכלל `resolve` **3**
+* תיקונים ושיפורים
+
+**1**:
+
+עבור [NaiveProxy Outbound](/configuration/outbound/naive/#connection_rotation_interval), ערך ברירת המחדל של `connection_rotation_interval` הוא `10m` ב-Android ו-`30m` בפלטפורמות אחרות.
+
+**2**:
+
+עבור HTTP/2, האפשרות `stream_receive_window` חלה כעת על כל זרם בנפרד. השתמשו ב-`connection_receive_window` עבור חלון החיבור.
+
+האפשרות `quic_session_receive_window` הוצאה משימוש ותוסר בגרסת sing-box 1.17.0. ראו [הגירה](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) מאפשר ל-sing-box לנתב לפי כתובת IP, תוך העברת דומיין היעד לפרוקסים שתומכים בכך.
+
+#### 1.15.0-beta.3
+
+* תיקונים ושיפורים
+
+#### 1.15.0-beta.2
+
+* הכירו את לקוח ה-Windows הנייטיב החדש שלנו **1**
+* הוספת תמיכה בלקוח ובשרת SSTP **2**
+* הוספת מאגרי כתובות לכל משתמש בשרתי VPN **3**
+* הוספת פריט הכלל `gateway_mac_address` **4**
+* הוספת שיטת פיצול ה-TLS `disorder` **5**
+* תמיכה בקידומות CIDR בכתובות קישור (bind) **6**
+* תיקונים ושיפורים
+
+**1**:
+
+[לקוח ה-Windows](/clients/desktop/) הנייטיב החדש שלנו מפותח ב[מאגר](https://github.com/SagerNet/sing-box-for-windows) משלו ומופץ לצד sing-box ב-[GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+ראו [לקוח SSTP](/configuration/endpoint/sstp-client/), [שרת SSTP](/configuration/endpoint/sstp-server/) ו[שרת DNS של SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` שומר עבור משתמשים בודדים קידומות IP בתוך מאגר הכתובות של השרת.
+
+ראו [שרת OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [שרת IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [שרת MASQUE](/configuration/endpoint/masque-server/#usersaddress) ו[שרת SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+ראו [כלל ניתוב](/configuration/route/rule/#gateway_mac_address) ו[כלל DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` מפצל את לחיצת היד של TLS למספר מקטעי TCP הנשלחים שלא לפי הסדר.
+
+[`fragment`](/configuration/shared/tls/#fragment) ו-[`tls_fragment`](/configuration/route/rule_action/#tls_fragment) מקבלים כעת את הערכים `segment`, `disorder` או `record`.
+
+ערכים בוליאניים עבור `fragment` ו-`tls_fragment`, וכן `record_fragment` ו-`tls_record_fragment`, הוצאו משימוש ויוסרו בגרסת sing-box 1.17.0. ראו [הגירה](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) ו-[`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) מקבלים כעת קידומות CIDR לבחירת כתובת מקומית תואמת.
+
+#### 1.14.10
+
+* הסרת שירותי CCM ו-OCM **1**
+* הפסקת גרסאות ה-32 ביט של הלקוחות השולחניים **2**
+* תיקונים ושיפורים
+
+**1**:
+
+לשימוש זה אין ערך; יש להשתמש ב-ADE במקום זאת. שני השירותים אינם מסוגלים לפעול כראוי מזה זמן רב וטומנים בחובם סיכונים.
+
+ראו [רשימת תכונות שהוצאו משימוש](/deprecated/#שירותי-ccm-ו-ocm).
+
+**2**:
+
+גרסאות הלקוח השולחני עבור Windows x86 ו-Linux armv7l אינן מסופקות עוד, משום ש-Electron הפסיקה את התמיכה בשתי הפלטפורמות.
+
 #### 1.15.0-beta.1
 
 * הוספת תמיכה בלקוח ובשרת IKEv2 **1**
@@ -1055,9 +1137,9 @@ Outbounds מסוג HTTP משתמשים כעת ב-HTTP/2 כברירת מחדל ע
 
 ראו [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* תיקונים ושיפורים
+* החלת תיקונים מגרסאות חדשות יותר
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Outbounds מסוג HTTP משתמשים כעת ב-HTTP/2 כברירת מחדל ע
 
 * תיקונים ושיפורים
 
-#### 1.12.14
+#### 1.12.24
 
 * החלת תיקונים מגרסאות חדשות יותר
 

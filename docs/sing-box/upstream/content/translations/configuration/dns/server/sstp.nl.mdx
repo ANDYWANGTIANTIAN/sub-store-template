@@ -1,0 +1,70 @@
+---
+title: SSTP
+---
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+### Structuur [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "sstp",
+        "tag": "",
+
+        "endpoint": "sstp-client",
+        "accept_default_resolvers": false,
+        "accept_search_domain": false
+      }
+    ]
+  }
+}
+```
+
+### Velden [#fields]
+
+#### endpoint
+
+**Vereist**
+
+De tag van het [SSTP-clientendpoint](/configuration/endpoint/sstp-client/).
+
+DNS-aanvragen worden via het endpoint verzonden naar de DNS-servers die door de SSTP-server worden aangekondigd.
+
+#### accept_default_resolvers
+
+Gebruik de DNS-servers van de VPN voor aanvragen buiten de aangekondigde zoekdomeinen.
+
+#### accept_search_domain
+
+Probeer bij het omzetten van een naam met één label elk aangekondigd zoekdomein in volgorde.
+
+### Voorbeeld [#example]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      },
+      {
+        "type": "sstp",
+        "tag": "sstp-dns",
+        "endpoint": "sstp-client"
+      }
+    ],
+    "rules": [
+      {
+        "preferred_by": "sstp-dns",
+        "action": "route",
+        "server": "sstp-dns"
+      }
+    ],
+    "final": "local"
+  }
+}
+```

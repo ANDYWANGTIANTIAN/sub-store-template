@@ -1,0 +1,129 @@
+---
+title: SSTP સર્વર
+---
+
+<Callout type="info" title="sing-box 1.15.0 થી" />
+
+`sstp-server` એન્ડપોઇન્ટ એ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) સર્વર છે.
+
+## માળખું [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // લિસન ફીલ્ડ
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT ફીલ્ડ
+}
+```
+
+## લિસન ફીલ્ડ [#listen-fields]
+
+વિગતો માટે [લિસન ફીલ્ડ](/configuration/shared/listen/) જુઓ.
+
+`listen_port` SSTP માટે TCP પોર્ટ છે, ડિફૉલ્ટ રૂપે `443`.
+
+## ફીલ્ડ [#fields]
+
+### tls
+
+**આવશ્યક**
+
+TLS કન્ફિગરેશન, [TLS](/configuration/shared/tls/#inbound) જુઓ.
+
+EAP-TLS અને PEAP, SSTP જેવું જ સર્વર પ્રમાણપત્ર વાપરે છે.
+
+### address
+
+**આવશ્યક**
+
+પ્રિફિક્સ લંબાઈ સાથેના ટનલ ઍડ્રેસ. સર્વર દરેક નિર્દિષ્ટ ઍડ્રેસ પોતે વાપરે છે અને પ્રિફિક્સના બાકીના ભાગમાંથી ક્લાયન્ટને ઍડ્રેસ સોંપે છે.
+
+### users
+
+PPP પ્રમાણીકરણ માટે યુઝરનેમ અને પાસવર્ડ. પ્રમાણિત યુઝરનેમ [auth_user](/configuration/route/rule/#auth_user) રૂટ નિયમ માટે ઉપલબ્ધ છે.
+
+### users.address
+
+વપરાશકર્તા માટે અનામત રાખેલા, [address](#address)ની અંદરના IP પ્રિફિક્સની યાદી.
+
+### auth_methods
+
+પસંદગીના ક્રમમાં [PPP પ્રમાણીકરણ પદ્ધતિઓ](/configuration/endpoint/sstp-client/#auth_methods).
+
+PPP પ્રમાણીકરણ આવશ્યક બનાવવા માટે [users](#users) અથવા [eap_tls](#eap_tls) કન્ફિગર કરો.
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS ક્લાયન્ટ પ્રમાણીકરણ માટે PEM ફૉર્મેટમાં વિશ્વસનીય CA પ્રમાણપત્રો, અથવા PEM ફાઇલોના પાથ.
+
+`eap_tls` સેટ હોય ત્યારે આવશ્યક.
+
+### mppe
+
+PPP નેગોશિએશન દરમિયાન Microsoft Point-to-Point Encryption (MPPE)ની વિનંતી કરો.
+
+### advertise_routes
+
+DHCPv4 ક્લાસલેસ સ્ટૅટિક રૂટ અને IPv6 રાઉટર ઍડવર્ટાઇઝમેન્ટ મારફતે ક્લાયન્ટને જાહેર કરવા માટેના IP પ્રિફિક્સની સૂચિ.
+
+### dns
+
+ક્લાયન્ટને જાહેર કરવા માટેના DNS સર્વર ઍડ્રેસ.
+
+### search_domains
+
+ક્લાયન્ટને જાહેર કરવા માટેના DNS સર્ચ ડોમેન.
+
+### wins
+
+ક્લાયન્ટને જાહેર કરવા માટેના Windows Internet Name Service (WINS) સર્વરના IPv4 ઍડ્રેસ.
+
+### system
+
+સિસ્ટમ ઇન્ટરફેસ વાપરો.
+
+વિશેષાધિકાર આવશ્યક છે.
+
+### name
+
+સિસ્ટમ ઇન્ટરફેસ માટે કસ્ટમ ઇન્ટરફેસ નામ.
+
+### mtu
+
+બાઇટમાં મહત્તમ PPP પેલોડ કદ.
+
+## UDP NAT ફીલ્ડ [#udp-nat-fields]
+
+વિગતો માટે [UDP NAT ફીલ્ડ](/configuration/shared/udp-nat/) જુઓ.

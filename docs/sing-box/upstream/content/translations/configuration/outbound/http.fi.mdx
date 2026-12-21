@@ -19,6 +19,7 @@ title: HTTP
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // HTTP2-kentät / QUIC-kentät
@@ -75,6 +76,12 @@ Kun arvo on `3`, [HTTP2-kentät](#http2-fields) korvataan [QUIC-kentillä](#quic
 <Callout type="info" title="sing-box 1.15.0:sta alkaen" />
 
 Poista käytöstä automaattinen paluu alempaan HTTP-versioon.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Katso HTTP/2- ja HTTP/3-yhteyksien kierrätyksestä kohdasta [HTTP-asiakas](/configuration/shared/http-client/#connection_rotation_interval).
 
 #### tls
 

@@ -4,6 +4,7 @@ title: 路由规则
 
 <Callout type="info" title="sing-box 1.15.0 中的更改">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: 路由规则
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ GeoIP 已废弃且可能在不久的将来移除，参阅 [迁移指南](/migrat
 
 匹配默认接口地址。
 
+#### gateway_mac_address
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+匹配默认网关 MAC 地址。
+
 #### wifi_ssid
 
 匹配 WiFi SSID。
@@ -513,7 +523,9 @@ GeoIP 已废弃且可能在不久的将来移除，参阅 [迁移指南](/migrat
 | `masque-client` | 匹配服务器通告的路由 |
 | `masque-server` | 匹配分配给客户端的地址和客户端通告的路由 |
 | `ikev2-client` | 匹配协商的路由和分流 DNS 域名 |
+| `sstp-client`  | 匹配协商的路由、对端地址与 DNS 地址以及搜索域 |
 | `ikev2-server` | 匹配分配给客户端的地址 |
+| `sstp-server`  | 匹配分配给客户端的地址 |
 | `bridge`    | 匹配除本机本地地址外的所有地址，仅在[预匹配](/configuration/shared/pre-match/)中 |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ GeoIP 已废弃且可能在不久的将来移除，参阅 [迁移指南](/migrat
 | `openvpn`     | 匹配 VPN 服务器推送的 DNS 服务器             |
 | `openconnect` | 匹配 VPN 服务器推送的 DNS 服务器             |
 | `ikev2`       | 匹配 VPN 服务器推送的 DNS 服务器             |
+| `sstp`        | 匹配通过 SSTP 协商的 DNS 服务器 |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ GeoIP 已废弃且可能在不久的将来移除，参阅 [迁移指南](/migrat
 | `openvpn`     | 匹配 VPN 服务器推送的搜索域              |
 | `openconnect` | 匹配 VPN 服务器推送的搜索域              |
 | `ikev2`       | 匹配 VPN 服务器推送的分流 DNS 域名          |
+| `sstp`        | 匹配 VPN 服务器通告的搜索域 |
 
 #### source_mac_address
 

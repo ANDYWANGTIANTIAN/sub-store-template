@@ -1,0 +1,129 @@
+---
+title: SSTP-palvelin
+---
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+`sstp-server`-päätepiste on [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-palvelin.
+
+## Rakenne [#structure]
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // Listen-kentät
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT -kentät
+}
+```
+
+## Listen-kentät [#listen-fields]
+
+Katso lisätietoja kohdasta [Listen-kentät](/configuration/shared/listen/).
+
+`listen_port` on SSTP:n TCP-portti. Oletusarvo on `443`.
+
+## Kentät [#fields]
+
+### tls
+
+**Pakollinen**
+
+TLS-määritykset, katso [TLS](/configuration/shared/tls/#inbound).
+
+EAP-TLS ja PEAP käyttävät samaa palvelinvarmennetta kuin SSTP.
+
+### address
+
+**Pakollinen**
+
+Tunnelin osoitteet ja etuliitteiden pituudet. Palvelin käyttää itse kutakin määritettyä osoitetta ja jakaa saman etuliitteen muista osoitteista osoitteet asiakkaille.
+
+### users
+
+Käyttäjänimet ja salasanat PPP-todennusta varten. Reitityssääntö [auth_user](/configuration/route/rule/#auth_user) voi käyttää todennettua käyttäjänimeä.
+
+### users.address
+
+Luettelo [address](#address)-alueeseen kuuluvista IP-etuliitteistä, jotka on varattu käyttäjälle.
+
+### auth_methods
+
+[PPP-todennusmenetelmät](/configuration/endpoint/sstp-client/#auth_methods) ensisijaisuusjärjestyksessä.
+
+Vaadi PPP-todennus määrittämällä [users](#users) tai [eap_tls](#eap_tls).
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS-asiakastodennuksen luotetut CA-varmenteet PEM-muodossa tai PEM-tiedostojen polut.
+
+Pakollinen, kun `eap_tls` on asetettu.
+
+### mppe
+
+Pyydä PPP-neuvottelun aikana Microsoftin pisteestä pisteeseen -salausta (MPPE).
+
+### advertise_routes
+
+Luettelo IP-etuliitteistä, jotka ilmoitetaan asiakkaille luokattomien staattisten DHCPv4-reittien ja IPv6-reititinilmoitusten avulla.
+
+### dns
+
+Asiakkaille ilmoitettavat DNS-palvelinten osoitteet.
+
+### search_domains
+
+Asiakkaille ilmoitettavat DNS-hakualueet.
+
+### wins
+
+Asiakkaille ilmoitettavat Windows Internet Name Service (WINS) -palvelinten IPv4-osoitteet.
+
+### system
+
+Käytä järjestelmän liitäntää.
+
+Edellyttää korotettuja oikeuksia.
+
+### name
+
+Järjestelmäliitännän mukautettu nimi.
+
+### mtu
+
+PPP-hyötykuorman enimmäiskoko tavuina.
+
+## UDP NAT -kentät [#udp-nat-fields]
+
+Katso lisätietoja kohdasta [UDP NAT -kentät](/configuration/shared/udp-nat/).

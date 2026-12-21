@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Cambios en sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Estructura
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Campos de marcación
+
+  // Obsoleto
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Encabezados adicionales que se envían en las solicitudes HTTP.
 
 #### stream_receive_window
 
-La ventana de control de flujo.
+Ventana de recepción inicial de cada flujo.
 
-Cuando `quic` está habilitado, establece la ventana de recepción inicial de los flujos QUIC; se usa `6 MB` de forma predeterminada.
+#### connection_receive_window
 
-En caso contrario, establece la ventana de recepción de la sesión HTTP/2; la ventana de recepción de los flujos se establece en la mitad, y se usa `4 MB` de forma predeterminada en iOS y `128 MB` en otras plataformas.
+Ventana de recepción inicial compartida por todos los flujos de una conexión.
+
+Consulta [Migración](/migration/#migrate-naive-receive-windows) al actualizar a sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Después de este intervalo, las solicitudes nuevas usan una conexión HTTP/2 o QUIC nueva.
+
+El valor predeterminado es `10m` en Android y `30m` en las demás plataformas.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algoritmo de control de congestión de QUIC.
 
 Se usa `cubic` de forma predeterminada (el valor predeterminado de Chromium, en el que se basa NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Solo se usa cuando `quic` está habilitado.
-
-</Callout>
-
-La ventana de recepción inicial de la sesión QUIC.
-
-Se usa `15 MB` de forma predeterminada.
-
 #### tls
 
 **Obligatorio**
@@ -136,3 +145,14 @@ Los certificados autofirmados cambian significativamente el comportamiento del t
 ### Campos de marcación
 
 Consulta [Campos de marcación](/configuration/shared/dial/) para más detalles.
+
+### Campos obsoletos
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Obsoleto en sing-box 1.15.0">
+
+Este campo sigue siendo compatible hasta su eliminación en sing-box 1.17.0.
+Usa [`connection_receive_window`](#connection_receive_window) en su lugar.
+
+</Callout>

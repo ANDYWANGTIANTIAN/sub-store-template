@@ -4,6 +4,7 @@ title: Routeregel
 
 <Callout type="info" title="Wijzigingen in sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Routeregel
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Alleen ondersteund op Linux, Windows en macOS.
 
 Komt overeen met het adres van de standaardinterface.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Komt overeen met het MAC-adres van de standaardgateway.
+
 #### wifi_ssid
 
 Komt overeen met wifi-SSID.
@@ -513,7 +523,9 @@ Komt overeen met de voorkeursroutes van opgegeven outbounds.
 | `masque-client` | Komt overeen met routes die de server aankondigt |
 | `masque-server` | Komt overeen met aan clients toegewezen adressen en routes die clients aankondigen |
 | `ikev2-client` | Komt overeen met onderhandelde routes en split-DNS-domeinen                                               |
+| `sstp-client`  | Komt overeen met onderhandelde routes, adressen van de peer en de DNS-servers en zoekdomeinen |
 | `ikev2-server` | Komt overeen met aan clients toegewezen adressen                                                          |
+| `sstp-server`  | Komt overeen met aan clients toegewezen adressen                                                          |
 | `bridge`       | Komt overeen met alle adressen behalve lokale adressen van de machine, alleen in [pre-match](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Komt overeen met de serveradressen van opgegeven DNS-servers.
 | `openvpn`     | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
 | `openconnect` | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
 | `ikev2`       | Komt overeen met DNS-servers die door de VPN-server zijn gepusht |
+| `sstp`        | Komt overeen met DNS-servers die via SSTP zijn overeengekomen |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Komt overeen met de zoekdomeinen van opgegeven DNS-servers.
 | `openvpn`     | Komt overeen met zoekdomeinen die door de VPN-server zijn gepusht |
 | `openconnect` | Komt overeen met zoekdomeinen die door de VPN-server zijn gepusht |
 | `ikev2`       | Komt overeen met split-DNS-domeinen die door de VPN-server zijn gepusht |
+| `sstp`        | Komt overeen met zoekdomeinen die de VPN-server aankondigt |
 
 #### source_mac_address
 

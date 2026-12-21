@@ -4,6 +4,7 @@ title: Yönlendirme Kuralı
 
 <Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Yönlendirme Kuralı
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -487,6 +491,12 @@ Yalnızca Linux, Windows ve macOS’te desteklenir.
 
 Varsayılan arabirim adresini eşleştirir.
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Varsayılan ağ geçidinin MAC adresini eşleştirir.
+
 #### wifi_ssid
 
 Wi-Fi SSID değerini eşleştirir.
@@ -512,7 +522,9 @@ Belirtilen giden bağlantıların tercih edilen rotalarını eşleştirir.
 | `masque-client` | Sunucunun duyurduğu rotaları eşleştirir |
 | `masque-server` | İstemcilere atanan adresleri ve istemcilerin duyurduğu rotaları eşleştirir |
 | `ikev2-client` | Anlaşılan rotaları ve bölünmüş DNS alan adlarını eşleştirir                                                 |
+| `sstp-client`  | Anlaşılan rotaları, eş ve DNS adreslerini ve arama alan adlarını eşleştirir |
 | `ikev2-server` | İstemcilere atanan adresleri eşleştirir                                                                     |
+| `sstp-server`  | İstemcilere atanan adresleri eşleştirir |
 | `bridge`       | Makinenin yerel adresleri dışındaki tüm adresleri yalnızca [ön eşleme](/configuration/shared/pre-match/) sırasında eşleştirir |
 
 #### dns_server_address
@@ -530,6 +542,7 @@ Belirtilen DNS sunucularının sunucu adreslerini eşleştirir.
 | `openvpn`     | VPN sunucusu tarafından iletilen DNS sunucularını eşleştirir |
 | `openconnect` | VPN sunucusu tarafından iletilen DNS sunucularını eşleştirir |
 | `ikev2`       | VPN sunucusu tarafından iletilen DNS sunucularını eşleştirir |
+| `sstp`        | SSTP üzerinden anlaşılan DNS sunucularını eşleştirir |
 
 #### dns_search_domain
 
@@ -546,6 +559,7 @@ Belirtilen DNS sunucularının arama alan adlarını eşleştirir.
 | `openvpn`     | VPN sunucusu tarafından iletilen arama alan adlarını eşleştirir |
 | `openconnect` | VPN sunucusu tarafından iletilen arama alan adlarını eşleştirir |
 | `ikev2`       | VPN sunucusu tarafından iletilen bölünmüş DNS alan adlarını eşleştirir |
+| `sstp`        | VPN sunucusunun duyurduğu arama alan adlarını eşleştirir |
 
 #### source_mac_address
 

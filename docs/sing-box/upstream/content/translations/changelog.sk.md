@@ -2,6 +2,88 @@
 title: Zoznam zmien
 ---
 
+#### 1.15.0-beta.4
+
+* Pridaná [rotácia spojení](/configuration/shared/http-client/#connection_rotation_interval) pre klientov HTTP/2 a HTTP/3 **1**
+* Zjednotené nastavenia okien príjmu HTTP/2 a QUIC pre odchádzajúce spojenie NaiveProxy **2**
+* Pridané rozpoznávanie protokolov WireGuard a Tailscale
+* Pridaná voľba `route_only` pre akciu pravidla `resolve` **3**
+* Opravy a vylepšenia
+
+**1**:
+
+Pri [odchádzajúcom spojení NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval) má `connection_rotation_interval` predvolenú hodnotu `10m` v systéme Android a `30m` na ostatných platformách.
+
+**2**:
+
+Pri HTTP/2 sa `stream_receive_window` teraz uplatňuje na každý prúd zvlášť. Pre okno celého spojenia použite `connection_receive_window`.
+
+Voľba `quic_session_receive_window` je zastaraná a v sing-box 1.17.0 bude odstránená. Pozrite si [Migráciu](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) umožňuje sing-boxu smerovať podľa IP adresy a zároveň odovzdávať cieľovú doménu proxy serverom, ktoré to podporujú.
+
+#### 1.15.0-beta.3
+
+* Opravy a vylepšenia
+
+#### 1.15.0-beta.2
+
+* Predstavujeme nového natívneho klienta pre Windows **1**
+* Pridaná podpora klienta a servera SSTP **2**
+* Pridané fondy adries pre jednotlivých používateľov na serveroch VPN **3**
+* Pridaná položka pravidiel `gateway_mac_address` **4**
+* Pridaná metóda fragmentácie TLS `disorder` **5**
+* Pridaná podpora prefixov CIDR v adresách na viazanie **6**
+* Opravy a vylepšenia
+
+**1**:
+
+Náš nový natívny [klient pre Windows](/clients/desktop/) sa vyvíja vo vlastnom [repozitári](https://github.com/SagerNet/sing-box-for-windows) a distribuuje sa spolu so sing-box na stránke [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Pozrite si [Klient SSTP](/configuration/endpoint/sstp-client/), [Server SSTP](/configuration/endpoint/sstp-server/) a [Server DNS pre SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` vyhradzuje prefixy IP vo fonde adries servera pre jednotlivých používateľov.
+
+Pozrite si [Server OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Server IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Server MASQUE](/configuration/endpoint/masque-server/#usersaddress) a [Server SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Pozrite si [Pravidlo smerovania](/configuration/route/rule/#gateway_mac_address) a [Pravidlo DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` rozdelí handshake TLS na viacero segmentov TCP doručovaných v zmenenom poradí.
+
+[`fragment`](/configuration/shared/tls/#fragment) a [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) teraz akceptujú `segment`, `disorder` alebo `record`.
+
+Logické hodnoty pre `fragment` a `tls_fragment`, ako aj `record_fragment` a `tls_record_fragment` sú zastarané a v sing-box 1.17.0 budú odstránené. Pozrite si [Migráciu](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) a [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) teraz akceptujú prefixy CIDR na výber zodpovedajúcej lokálnej adresy.
+
+#### 1.14.10
+
+* Odstránené služby CCM a OCM **1**
+* Ukončené 32-bitové zostavy počítačových klientov **2**
+* Opravy a vylepšenia
+
+**1**:
+
+Toto použitie nemá žiadnu hodnotu; namiesto neho použite ADE. Obe služby už dlhší čas nedokážu správne fungovať a prinášajú riziká.
+
+Pozrite si [Zoznam zastaraných funkcií](/deprecated/#služby-ccm-a-ocm).
+
+**2**:
+
+Zostavy počítačového klienta pre Windows x86 a Linux armv7l sa už neposkytujú, pretože Electron ukončil podporu oboch platforiem.
+
 #### 1.15.0-beta.1
 
 * Pridaná podpora klienta a servera IKEv2 **1**
@@ -1055,9 +1137,9 @@ Binárne súbory pre staršie verzie macOS (s príponou `-legacy-macos-10.13`) t
 
 Pozrite si [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Opravy a vylepšenia
+* Opravy prenesené z novšej verzie
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Ide o aktualizáciu zdrojového kódu Chromium, ktorú spravuje Project S. Nejde
 
 * Opravy a vylepšenia
 
-#### 1.12.14
+#### 1.12.24
 
 * Opravy prenesené z novšej verzie
 

@@ -1,0 +1,129 @@
+---
+title: SSTPサーバ
+---
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+`sstp-server`エンドポイントは、[SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)サーバです。
+
+## 構造
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // リッスンフィールド
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NATフィールド
+}
+```
+
+## リッスンフィールド
+
+詳細は[リッスンフィールド](/configuration/shared/listen/)を参照してください。
+
+`listen_port`はSSTP用のTCPポートで、デフォルトは`443`です。
+
+## フィールド
+
+### tls
+
+**必須**
+
+TLS設定。[TLS](/configuration/shared/tls/#インバウンド)を参照してください。
+
+EAP-TLSとPEAPは、SSTPと同じサーバ証明書を使用します。
+
+### address
+
+**必須**
+
+プレフィックス長付きのトンネルアドレス。サーバは指定された各アドレスを使用し、プレフィックス内の残りのアドレスをクライアントに割り当てます。
+
+### users
+
+PPP認証用のユーザ名とパスワード。認証されたユーザ名は、[auth_user](/configuration/route/rule/#auth_user)ルートルールで使用できます。
+
+### users.address
+
+このユーザ用に予約する[address](#address)内のIPプレフィックスのリスト。
+
+### auth_methods
+
+優先順に並べた[PPP認証方式](/configuration/endpoint/sstp-client/#auth_methods)。
+
+PPP認証を必須にするには、[users](#users)または[eap_tls](#eap_tls)を設定します。
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLSクライアント認証用の信頼されたCA証明書（PEM形式）、またはPEMファイルへのパス。
+
+`eap_tls`を設定する場合は必須です。
+
+### mppe
+
+PPPネゴシエーション中にMicrosoft Point-to-Point Encryption（MPPE）を要求します。
+
+### advertise_routes
+
+DHCPv4クラスレス静的ルートおよびIPv6ルータ広告を通じてクライアントにアドバタイズするIPプレフィックスのリスト。
+
+### dns
+
+クライアントにアドバタイズするDNSサーバのアドレス。
+
+### search_domains
+
+クライアントにアドバタイズするDNS検索ドメイン。
+
+### wins
+
+クライアントにアドバタイズするWindows Internet Name Service（WINS）サーバのIPv4アドレス。
+
+### system
+
+システムインターフェイスを使用します。
+
+特権が必要です。
+
+### name
+
+システムインターフェイスのカスタムインターフェイス名。
+
+### mtu
+
+PPPペイロードの最大サイズ（バイト）。
+
+## UDP NATフィールド
+
+詳細は[UDP NATフィールド](/configuration/shared/udp-nat/)を参照してください。

@@ -2,6 +2,13 @@
 title: Dial-fält
 ---
 
+<Callout type="info" title="Ändringar i sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Ändringar i sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Nätverksgränssnittet att binda till.
 
 #### inet4_bind_address
 
-IPv4-adressen att binda till.
+<Callout type="info" title="Ändringar i sing-box 1.15.0">
+
+Du kan nu ange ett CIDR-prefix för att välja en matchande lokal adress.
+
+</Callout>
+
+IPv4-adressen eller IPv4-prefixet att binda till.
 
 #### inet6_bind_address
 
-IPv6-adressen att binda till.
+<Callout type="info" title="Ändringar i sing-box 1.15.0">
+
+Du kan nu ange ett CIDR-prefix för att välja en matchande lokal adress.
+
+</Callout>
+
+IPv6-adressen eller IPv6-prefixet att binda till.
 
 #### bind_address_no_port
 

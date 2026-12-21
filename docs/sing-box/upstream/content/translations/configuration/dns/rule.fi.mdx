@@ -4,6 +4,7 @@ title: DNS-sääntö
 
 <Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS-sääntö
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
 
 Täsmää oletusliitännän osoitteeseen.
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Täsmää oletusyhdyskäytävän MAC-osoite.
+
 #### source_mac_address
 
 <Callout type="info" title="sing-box 1.14.0:sta alkaen" />
@@ -588,6 +598,7 @@ Täsmää määritettyjen DNS-palvelimien ensisijaisiin verkkotunnuksiin.
 | `openvpn`     | Täsmää VPN-palvelimen välittämiin split DNS- ja hakuverkkotunnuksiin |
 | `openconnect` | Täsmää VPN-palvelimen välittämiin split DNS- ja hakuverkkotunnuksiin |
 | `ikev2` | Täsmää VPN-palvelimen välittämiin split DNS -verkkotunnuksiin |
+| `sstp` | Täsmää VPN-palvelimen ilmoittamiin hakuverkkotunnuksiin |
 | `resolved` | Täsmää systemd-resolved-linkkien split DNS- ja hakuverkkotunnuksiin |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Täsmää määritettyjen DNS-palvelimien palvelinosoitteisiin.
 | `openvpn` | Täsmää VPN-palvelimen välittämiin DNS-palvelimiin |
 | `openconnect` | Täsmää VPN-palvelimen välittämiin DNS-palvelimiin |
 | `ikev2` | Täsmää VPN-palvelimen välittämiin DNS-palvelimiin |
+| `sstp` | Täsmää SSTP:n kautta neuvoteltuihin DNS-palvelimiin |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Täsmää määritettyjen DNS-palvelimien hakuverkkotunnuksiin.
 | `openvpn` | Täsmää VPN-palvelimen välittämiin hakuverkkotunnuksiin |
 | `openconnect` | Täsmää VPN-palvelimen välittämiin hakuverkkotunnuksiin |
 | `ikev2` | Täsmää VPN-palvelimen välittämiin split DNS -verkkotunnuksiin |
+| `sstp` | Täsmää VPN-palvelimen ilmoittamiin hakuverkkotunnuksiin |
 
 #### wifi_ssid
 

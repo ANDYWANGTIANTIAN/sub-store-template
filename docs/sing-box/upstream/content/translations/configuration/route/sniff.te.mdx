@@ -2,6 +2,12 @@
 title: ప్రోటోకాల్ స్నిఫ్
 ---
 
+<Callout type="info" title="sing-box 1.15.0 లో మార్పులు">
+
+- ➕ [WireGuard మరియు Tailscale](#supported-protocols)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.10.0 లో మార్పులు">
 
 ➕ QUIC కోసం QUIC క్లయెంట్ రకం గుర్తింపు మద్దతు  
@@ -17,18 +23,20 @@ title: ప్రోటోకాల్ స్నిఫ్
 
 #### మద్దతు ఉన్న ప్రోటోకాల్‌లు [#supported-protocols]
 
-| నెట్‌వర్క్ | ప్రోటోకాల్    | డొమైన్ పేరు | క్లయెంట్             |
-|:---------:|:------------:|:-----------:|:-------------------:|
-|   TCP     |    `http`    |    Host     |          /          |
-|   TCP     |    `tls`     | సర్వర్ పేరు |          /          |
-|   UDP     |    `quic`    | సర్వర్ పేరు | QUIC క్లయెంట్ రకం    |
-|   UDP     |    `stun`    |      /      |          /          |
-| TCP/UDP   |    `dns`     |      /      |          /          |
-| TCP/UDP   | `bittorrent` |      /      |          /          |
-|   UDP     |    `dtls`    |      /      |          /          |
-|   TCP     |    `ssh`     |      /      | SSH క్లయెంట్ పేరు    |
-|   TCP     |    `rdp`     |      /      |          /          |
-|   UDP     |    `ntp`     |      /      |          /          |
+| నెట్‌వర్క్ |   ప్రోటోకాల్       | డొమైన్ పేరు | క్లయెంట్             |
+|:---------:|:-----------------:|:-----------:|:-------------------:|
+|   TCP     |      `http`       |    Host     |          /          |
+|   TCP     |       `tls`       | సర్వర్ పేరు |          /          |
+|   UDP     |      `quic`       | సర్వర్ పేరు | QUIC క్లయెంట్ రకం    |
+|   UDP     |      `stun`       |      /      |     `tailscale`     |
+|   UDP     |    `wireguard`    |      /      |          /          |
+|   UDP     | `tailscale-disco` |      /      |     `tailscale`     |
+| TCP/UDP   |       `dns`       |      /      |          /          |
+| TCP/UDP   |   `bittorrent`    |      /      |          /          |
+|   UDP     |      `dtls`       |      /      |          /          |
+|   TCP     |       `ssh`       |      /      | SSH క్లయెంట్ పేరు    |
+|   TCP     |       `rdp`       |      /      |          /          |
+|   UDP     |       `ntp`       |      /      |          /          |
 
 |      QUIC క్లయెంట్       |    రకం     |
 |:------------------------:|:----------:|

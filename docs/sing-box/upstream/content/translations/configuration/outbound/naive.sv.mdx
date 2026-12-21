@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Ändringar i sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Struktur [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Dial-fält
+
+  // Föråldrat
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Extra huvuden att skicka i HTTP-begäranden.
 
 #### stream_receive_window
 
-Flödeskontrollfönstret.
+Initialt mottagningsfönster för varje ström.
 
-När `quic` är aktiverat anger det det initiala mottagningsfönstret för QUIC-strömmar, och `6 MB` används som standard.
+#### connection_receive_window
 
-Annars anger det mottagningsfönstret för HTTP/2-sessionen, strömmens mottagningsfönster sätts till hälften av detta, och `4 MB` används som standard på iOS och `128 MB` på andra plattformar.
+Initialt mottagningsfönster som delas av alla strömmar på en anslutning.
+
+Se [Migrering](/migration/#migrate-naive-receive-windows) vid uppgradering till sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Efter detta intervall använder nya begäranden en ny HTTP/2- eller QUIC-anslutning.
+
+Standardvärdet är `10m` på Android och `30m` på andra plattformar.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algoritm för QUIC-överbelastningskontroll.
 
 `cubic` används som standard (standardvärdet i Chromium, som NaiveProxy bygger på).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Används endast när `quic` är aktiverat.
-
-</Callout>
-
-Det initiala mottagningsfönstret för QUIC-sessioner.
-
-`15 MB` används som standard.
-
 #### tls
 
 **Obligatoriskt**
@@ -136,3 +145,14 @@ Självsignerade certifikat förändrar trafikbeteendet avsevärt, vilket motverk
 ### Dial-fält [#dial-fields]
 
 Se [Dial-fält](/configuration/shared/dial/) för mer information.
+
+### Föråldrade fält [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Föråldrat i sing-box 1.15.0">
+
+Detta fält stöds fortfarande tills det tas bort i sing-box 1.17.0.
+Använd [`connection_receive_window`](#connection_receive_window) istället.
+
+</Callout>

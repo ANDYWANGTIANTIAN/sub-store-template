@@ -2,6 +2,13 @@
 title: Dial-felt
 ---
 
+<Callout type="info" title="Endringer i sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Endringer i sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ Nettverksgrensesnittet det skal bindes til.
 
 #### inet4_bind_address
 
-IPv4-adressen det skal bindes til.
+<Callout type="info" title="Endringer i sing-box 1.15.0">
+
+Du kan nå angi et CIDR-prefiks for å velge en lokal adresse som samsvarer med prefikset.
+
+</Callout>
+
+IPv4-adressen eller IPv4-prefikset det skal bindes til.
 
 #### inet6_bind_address
 
-IPv6-adressen det skal bindes til.
+<Callout type="info" title="Endringer i sing-box 1.15.0">
+
+Du kan nå angi et CIDR-prefiks for å velge en lokal adresse som samsvarer med prefikset.
+
+</Callout>
+
+IPv6-adressen eller IPv6-prefikset det skal bindes til.
 
 #### bind_address_no_port
 

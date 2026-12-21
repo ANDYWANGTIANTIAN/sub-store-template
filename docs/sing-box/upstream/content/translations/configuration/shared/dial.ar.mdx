@@ -2,6 +2,13 @@
 title: حقول الاتصال
 ---
 
+<Callout type="info" title="التغييرات في sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="التغييرات في sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: حقول الاتصال
 
 #### inet4_bind_address
 
-عنوان IPv4 المراد الربط (bind) به.
+<Callout type="info" title="التغييرات في sing-box 1.15.0">
+
+يمكنك الآن تحديد بادئة CIDR لاختيار عنوان محلي يطابقها.
+
+</Callout>
+
+عنوان أو بادئة IPv4 للربط (bind).
 
 #### inet6_bind_address
 
-عنوان IPv6 المراد الربط (bind) به.
+<Callout type="info" title="التغييرات في sing-box 1.15.0">
+
+يمكنك الآن تحديد بادئة CIDR لاختيار عنوان محلي يطابقها.
+
+</Callout>
+
+عنوان أو بادئة IPv6 للربط (bind).
 
 #### bind_address_no_port
 

@@ -2,6 +2,13 @@
 title: ডায়াল ফিল্ড
 ---
 
+<Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.14.0-এ পরিবর্তন">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: ডায়াল ফিল্ড
 
 #### inet4_bind_address
 
-যে IPv4 অ্যাড্রেসে বাইন্ড করা হবে।
+<Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
+
+এখন আপনি CIDR প্রিফিক্স নির্দিষ্ট করে তার সঙ্গে মেলে এমন একটি লোকাল অ্যাড্রেস বেছে নিতে পারেন।
+
+</Callout>
+
+যে IPv4 অ্যাড্রেস বা প্রিফিক্সে বাইন্ড করা হবে।
 
 #### inet6_bind_address
 
-যে IPv6 অ্যাড্রেসে বাইন্ড করা হবে।
+<Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
+
+এখন আপনি CIDR প্রিফিক্স নির্দিষ্ট করে তার সঙ্গে মেলে এমন একটি লোকাল অ্যাড্রেস বেছে নিতে পারেন।
+
+</Callout>
+
+যে IPv6 অ্যাড্রেস বা প্রিফিক্সে বাইন্ড করা হবে।
 
 #### bind_address_no_port
 

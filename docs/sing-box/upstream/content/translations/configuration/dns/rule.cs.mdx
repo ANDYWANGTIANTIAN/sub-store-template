@@ -4,6 +4,7 @@ title: Pravidlo DNS
 
 <Callout type="info" title="Změny v sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: Pravidlo DNS
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -547,6 +551,12 @@ Podporováno pouze v Linuxu, Windows a macOS.
 
 Porovnává adresu výchozího rozhraní.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Porovnává MAC adresu výchozí brány.
+
 #### source_mac_address
 
 <Callout type="info" title="Od sing-box 1.14.0" />
@@ -586,6 +596,7 @@ Porovnává preferované domény zadaných DNS serverů.
 | `openvpn`     | Porovnává domény split DNS a vyhledávací domény předané VPN serverem |
 | `openconnect` | Porovnává domény split DNS a vyhledávací domény předané VPN serverem |
 | `ikev2` | Porovnává domény split DNS předané VPN serverem |
+| `sstp`  | Porovná vyhledávací domény oznamované VPN serverem |
 | `resolved` | Porovnává domény split DNS a vyhledávací domény z linek systemd-resolved |
 
 #### dns_server_address
@@ -603,6 +614,7 @@ Porovnává adresy serverů zadaných DNS serverů.
 | `openvpn` | Porovnává DNS servery předané VPN serverem |
 | `openconnect` | Porovnává DNS servery předané VPN serverem |
 | `ikev2` | Porovnává DNS servery předané VPN serverem |
+| `sstp`  | Porovná DNS servery dohodnuté přes SSTP |
 
 #### dns_search_domain
 
@@ -619,6 +631,7 @@ Porovnává vyhledávací domény zadaných DNS serverů.
 | `openvpn` | Porovnává vyhledávací domény předané VPN serverem |
 | `openconnect` | Porovnává vyhledávací domény předané VPN serverem |
 | `ikev2` | Porovnává domény split DNS předané VPN serverem |
+| `sstp`  | Porovná vyhledávací domény oznamované VPN serverem |
 
 #### wifi_ssid
 

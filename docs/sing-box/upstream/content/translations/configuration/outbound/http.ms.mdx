@@ -19,6 +19,7 @@ Outbound `http` ialah klien proksi HTTP CONNECT.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Medan HTTP2 / Medan QUIC
@@ -75,6 +76,12 @@ Apabila `3`, [Medan HTTP2](#http2-fields) digantikan oleh [Medan QUIC](#quic-fie
 <Callout type="info" title="Sejak sing-box 1.15.0" />
 
 Nyahaktifkan sandaran automatik kepada versi HTTP yang lebih rendah.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Lihat [Klien HTTP](/configuration/shared/http-client/#connection_rotation_interval) untuk penggiliran sambungan HTTP/2 dan HTTP/3.
 
 #### tls
 

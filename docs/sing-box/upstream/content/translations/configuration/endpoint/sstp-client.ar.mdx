@@ -1,0 +1,140 @@
+---
+title: عميل SSTP
+---
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+نقطة النهاية `sstp-client` هي عميل [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/).
+
+## الهيكل [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // حقول UDP NAT
+  ... // حقول الاتصال
+}
+```
+
+## الحقول [#fields]
+
+### server
+
+**مطلوب**
+
+عنوان خادم SSTP.
+
+### server_port
+
+منفذ خادم SSTP.
+
+### host
+
+ترويسة HTTP `Host`.
+
+### tls
+
+**مطلوب**
+
+إعدادات TLS، راجع [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+بيانات الاعتماد لمصادقة PPP المستندة إلى كلمة المرور. يمكن أن يتضمن اسم المستخدم نطاق Windows.
+
+### identity
+
+هوية EAP الخارجية.
+
+### auth_methods
+
+طرق مصادقة PPP بترتيب الأفضلية.
+
+| القيمة | الطريقة |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 مع EAP-MSCHAPv2 أو EAP-TLS |
+
+### eap_tls
+
+إعدادات TLS لـ EAP-TLS و PEAP.
+
+#### server_name, insecure
+
+اسم الخادم وإعدادات التحقق من الشهادة لاتصال TLS الداخلي، راجع [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+شهادات CA الموثوقة بتنسيق PEM أو مسارات ملفات PEM.
+
+#### client_certificate, client_certificate_path
+
+سلسلة شهادات العميل بتنسيق PEM أو مسار السلسلة. مطلوبة لـ EAP-TLS.
+
+#### client_key, client_key_path
+
+المفتاح الخاص للعميل بتنسيق PEM أو مسار المفتاح. مطلوب لـ EAP-TLS.
+
+### mppe
+
+طلب تشفير Microsoft Point-to-Point Encryption (MPPE) أثناء تفاوض PPP.
+
+### system
+
+استخدام واجهة النظام.
+
+يتطلب صلاحيات مرتفعة.
+
+### name
+
+اسم واجهة مخصص لواجهة النظام.
+
+### mtu
+
+الحد الأقصى لحجم حمولة PPP بالبايت.
+
+### on_demand
+
+السماح بفصل نقطة النهاية (endpoint) عند الضرورة.
+
+## حقول UDP NAT [#udp-nat-fields]
+
+راجع [حقول UDP NAT](/configuration/shared/udp-nat/) للتفاصيل.
+
+## حقول الاتصال [#dial-fields]
+
+راجع [حقول الاتصال](/configuration/shared/dial/) للتفاصيل.

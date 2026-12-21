@@ -4,6 +4,7 @@ title: DNS taisyklė
 
 <Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS taisyklė
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -549,6 +553,12 @@ Palaikoma tik Linux, Windows ir macOS.
 
 Tikrinti numatytosios sąsajos adresą.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Atitikti numatytojo tinklų sietuvo MAC adresą.
+
 #### source_mac_address
 
 <Callout type="info" title="Nuo sing-box 1.14.0" />
@@ -588,6 +598,7 @@ Tikrina nurodytų DNS serverių pageidaujamus domenus.
 | `openvpn`     | VPN serverio perduoti split DNS ir paieškos domenai                          |
 | `openconnect` | VPN serverio perduoti split DNS ir paieškos domenai                          |
 | `ikev2`       | VPN serverio perduoti split DNS domenai                                      |
+| `sstp`        | VPN serverio skelbiami paieškos domenai                                      |
 | `resolved`    | split DNS ir paieškos domenai iš systemd-resolved sąsajų                     |
 
 #### dns_server_address
@@ -605,6 +616,7 @@ Tikrina nurodytų DNS serverių serverių adresus.
 | `openvpn`     | VPN serverio perduoti DNS serveriai           |
 | `openconnect` | VPN serverio perduoti DNS serveriai           |
 | `ikev2`       | VPN serverio perduoti DNS serveriai           |
+| `sstp`        | Per SSTP suderinti DNS serveriai              |
 
 #### dns_search_domain
 
@@ -621,6 +633,7 @@ Tikrina nurodytų DNS serverių paieškos domenus.
 | `openvpn`     | VPN serverio perduoti paieškos domenai           |
 | `openconnect` | VPN serverio perduoti paieškos domenai           |
 | `ikev2`       | VPN serverio perduoti split DNS domenai          |
+| `sstp`        | VPN serverio skelbiami paieškos domenai          |
 
 #### wifi_ssid
 

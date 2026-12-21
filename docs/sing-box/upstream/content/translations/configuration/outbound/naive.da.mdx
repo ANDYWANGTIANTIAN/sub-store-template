@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Ændringer i sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Struktur [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Dial-felter
+
+  // Forældet
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Ekstra headere, der skal sendes i HTTP-anmodninger.
 
 #### stream_receive_window
 
-Flowkontrolvinduet.
+Indledende modtagevindue for hver stream.
 
-Når `quic` er aktiveret, angiver det det indledende modtagevindue for QUIC-strømme, og `6 MB` bruges som standard.
+#### connection_receive_window
 
-Ellers angiver det modtagevinduet for HTTP/2-sessionen, strømmens modtagevindue sættes til halvdelen af det, og `4 MB` bruges som standard på iOS og `128 MB` på andre platforme.
+Indledende modtagevindue, der deles af alle streams på en forbindelse.
+
+Se [Migrering](/migration/#migrate-naive-receive-windows) ved opgradering til sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+Efter dette interval bruger nye anmodninger en ny HTTP/2- eller QUIC-forbindelse.
+
+Standard er `10m` på Android og `30m` på andre platforme.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algoritme til QUIC-overbelastningskontrol.
 
 `cubic` bruges som standard (standarden i Chromium, som NaiveProxy er baseret på).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Bruges kun, når `quic` er aktiveret.
-
-</Callout>
-
-Det indledende modtagevindue for QUIC-sessioner.
-
-`15 MB` bruges som standard.
-
 #### tls
 
 **Påkrævet**
@@ -136,3 +145,14 @@ Selvsignerede certifikater ændrer trafikadfærden markant, hvilket modarbejder 
 ### Dial-felter [#dial-fields]
 
 Se [Dial-felter](/configuration/shared/dial/) for detaljer.
+
+### Forældede felter [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Forældet i sing-box 1.15.0">
+
+Dette felt understøttes fortsat, indtil det fjernes i sing-box 1.17.0.
+Brug [`connection_receive_window`](#connection_receive_window) i stedet.
+
+</Callout>

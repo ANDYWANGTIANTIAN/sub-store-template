@@ -47,6 +47,85 @@ sukonfigūravus `gvisor` arba `mixed` be jos, parodomas įspėjimas apie nenaudo
 </Tab>
 </Tabs>
 
+### TLS skaidymo parinkčių perkėlimas [#migrate-tls-fragmentation-options]
+
+Nuo sing-box 1.15.0 TLS skaidymo būdas nurodomas parinktimis [`fragment`](/configuration/shared/tls/#fragment)
+ir [`tls_fragment`](/configuration/route/rule_action/#tls_fragment).
+
+<Tabs items={["Nebenaudotina", "Perkelta"]}>
+<Tab value="Nebenaudotina">
+
+```json
+{
+  "tls": {
+    "fragment": true
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "record_fragment": true
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": true
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_record_fragment": true
+}
+```
+
+</Tab>
+<Tab value="Perkelta">
+
+```json
+{
+  "tls": {
+    "fragment": "segment"
+  }
+}
+```
+
+```json
+{
+  "tls": {
+    "fragment": "record"
+  }
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "segment"
+}
+```
+
+```json
+{
+  "action": "route-options",
+  "tls_fragment": "record"
+}
+```
+
+</Tab>
+</Tabs>
+
+### Naive priėmimo langų perkėlimas [#migrate-naive-receive-windows]
+
+- Naudojant HTTP/2, nukopijuokite `stream_receive_window` reikšmę į `connection_receive_window`, tada perpus sumažinkite `stream_receive_window`.
+- Naudojant QUIC, pervadinkite `quic_session_receive_window` į `connection_receive_window`.
+
 ## 1.14.0
 
 ### Savarankiško macOS kliento duomenų perkėlimas [#migrate-the-macos-standalone-client-data]

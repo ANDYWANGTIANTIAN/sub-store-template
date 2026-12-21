@@ -17,6 +17,7 @@ title: HTTP клиент
   "engine": "",
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "headers": {},
 
   ... // Полета за HTTP2
@@ -61,6 +62,7 @@ HTTP ядрото, което да се използва.
 
 * `version`
 * `disable_version_fallback`
+* `connection_rotation_interval`
 * Полета за HTTP2
 * Полета за QUIC
 * `tls.engine`
@@ -69,7 +71,7 @@ HTTP ядрото, което да се използва.
 * `tls.cipher_suites`
 * `tls.curve_preferences`
 * `tls.client_certificate` / `tls.client_certificate_path` / `tls.client_key` / `tls.client_key_path`
-* `tls.fragment` / `tls.record_fragment`
+* `tls.fragment`
 * `tls.kernel_tx` / `tls.kernel_rx`
 * `tls.ech`
 * `tls.utls`
@@ -88,6 +90,14 @@ HTTP ядрото, което да се използва.
 #### disable_version_fallback
 
 Деактивира автоматичното преминаване към по-ниска версия на HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+След изтичане на този интервал следващата HTTP/2 или HTTP/3 заявка използва нова връзка.
+
+Деактивирано по подразбиране.
 
 #### headers
 

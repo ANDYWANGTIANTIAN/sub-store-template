@@ -2,6 +2,88 @@
 title: 変更履歴
 ---
 
+#### 1.15.0-beta.4
+
+* HTTP/2およびHTTP/3クライアントに[接続ローテーション](/configuration/shared/http-client/#connection_rotation_interval)を追加 **1**
+* NaiveProxyアウトバウンドのHTTP/2とQUICの受信ウインドウ設定を統一 **2**
+* WireGuardとTailscaleのプロトコルスニッフィングを追加
+* `resolve`ルールアクションに`route_only`を追加 **3**
+* 不具合の修正と改善
+
+**1**:
+
+[NaiveProxyアウトバウンド](/configuration/outbound/naive/#connection_rotation_interval)では、`connection_rotation_interval`のデフォルト値はAndroidで`10m`、その他のプラットフォームで`30m`です。
+
+**2**:
+
+HTTP/2では、`stream_receive_window`がストリームごとに適用されるようになりました。接続全体のウインドウには`connection_receive_window`を使用してください。
+
+`quic_session_receive_window`は非推奨となり、sing-box 1.17.0で削除される予定です。[移行](/migration/#naive受信ウインドウの移行)を参照してください。
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only)を使用すると、sing-boxはIPアドレスでルーティングしつつ、対応するプロキシには宛先ドメインを転送します。
+
+#### 1.15.0-beta.3
+
+* 不具合の修正と改善
+
+#### 1.15.0-beta.2
+
+* 新しいネイティブWindowsクライアントを公開 **1**
+* SSTPクライアントとサーバに対応 **2**
+* VPNサーバでユーザーごとのアドレスプールに対応 **3**
+* ルール項目`gateway_mac_address`を追加 **4**
+* TLSフラグメント方式`disorder`を追加 **5**
+* バインドアドレスでCIDRプレフィックスに対応 **6**
+* 不具合の修正と改善
+
+**1**:
+
+新しいネイティブ[Windowsクライアント](/clients/desktop/)は専用の[リポジトリ](https://github.com/SagerNet/sing-box-for-windows)で開発され、sing-boxと同じく[GitHub Releases](https://github.com/SagerNet/sing-box/releases)で配布しています。
+
+**2**:
+
+[SSTPクライアント](/configuration/endpoint/sstp-client/)、[SSTPサーバ](/configuration/endpoint/sstp-server/)、[SSTP DNSサーバ](/configuration/dns/server/sstp/)を参照してください。
+
+**3**:
+
+`users.address`は、サーバのアドレスプール内のIPプレフィックスを個々のユーザー用に予約します。
+
+[OpenVPNサーバ](/configuration/endpoint/openvpn-server/#usersaddress)、[IKEv2サーバ](/configuration/endpoint/ikev2-server/#usersaddress)、[MASQUEサーバ](/configuration/endpoint/masque-server/#usersaddress)、[SSTPサーバ](/configuration/endpoint/sstp-server/#usersaddress)を参照してください。
+
+**4**:
+
+[ルーティングルール](/configuration/route/rule/#gateway_mac_address)と[DNSルール](/configuration/dns/rule/#gateway_mac_address)を参照してください。
+
+**5**:
+
+`disorder`はTLSハンドシェイクを複数のTCPセグメントに分割し、順不同で送信します。
+
+[`fragment`](/configuration/shared/tls/#fragment)と[`tls_fragment`](/configuration/route/rule_action/#tls_fragment)に`segment`、`disorder`、`record`を指定できるようになりました。
+
+`fragment`と`tls_fragment`の真偽値、および`record_fragment`と`tls_record_fragment`は非推奨となり、sing-box 1.17.0で削除される予定です。[移行](/migration/#tls断片化オプションの移行)を参照してください。
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address)と[`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address)にCIDRプレフィックスを指定して、一致するローカルアドレスを選択できるようになりました。
+
+#### 1.14.10
+
+* CCMおよびOCMサービスを削除 **1**
+* デスクトップクライアントの32ビット版ビルドを廃止 **2**
+* 不具合の修正と改善
+
+**1**:
+
+この用法には価値がないため、代わりにADEを使用してください。両サービスは長期間正常に動作しておらず、リスクを伴います。
+
+[非推奨機能一覧](/deprecated/#ccmおよびocmサービス)を参照してください。
+
+**2**:
+
+ElectronがWindows x86とLinux armv7lのサポートを終了したため、これらのプラットフォーム向けのデスクトップクライアントのビルドは提供されなくなりました。
+
 #### 1.15.0-beta.1
 
 * IKEv2クライアントとサーバに対応 **1**
@@ -1055,9 +1137,9 @@ AlpineのAPKファイルは、`linux`をファイル名に使用することで�
 
 [OCM](/configuration/service/ocm)を参照してください。
 
-#### 1.12.24
+#### 1.12.25
 
-* 不具合の修正と改善
+* 修正をバックポート
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ MACアドレスでTUNルーティングの対象デバイスを限定または�
 
 * 不具合の修正と改善
 
-#### 1.12.14
+#### 1.12.24
 
 * 修正をバックポート
 

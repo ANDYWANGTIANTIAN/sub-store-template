@@ -19,6 +19,7 @@ Połączenie wychodzące `http` to klient proxy HTTP CONNECT.
   "headers": {},
   "version": 0,
   "disable_version_fallback": false,
+  "connection_rotation_interval": "",
   "tls": {},
 
   ... // Pola HTTP2 / Pola QUIC
@@ -75,6 +76,12 @@ Przy `3` [pola HTTP2](#http2-fields) są zastępowane [polami QUIC](#quic-fields
 <Callout type="info" title="Od sing-box 1.15.0" />
 
 Wyłącza automatyczny powrót do niższej wersji HTTP.
+
+#### connection_rotation_interval
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Zobacz [Klient HTTP](/configuration/shared/http-client/#connection_rotation_interval), aby uzyskać informacje o rotacji połączeń HTTP/2 i HTTP/3.
 
 #### tls
 

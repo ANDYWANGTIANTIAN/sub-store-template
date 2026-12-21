@@ -1,0 +1,140 @@
+---
+title: SSTP క్లయెంట్
+---
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+`sstp-client` ఎండ్‌పాయింట్ అనేది [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) క్లయెంట్.
+
+## నిర్మాణం [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT ఫీల్డ్‌లు
+  ... // డయల్ ఫీల్డ్‌లు
+}
+```
+
+## ఫీల్డ్‌లు [#fields]
+
+### server
+
+**అవసరం**
+
+SSTP సర్వర్ అడ్రస్.
+
+### server_port
+
+SSTP సర్వర్ పోర్ట్.
+
+### host
+
+HTTP `Host` హెడర్.
+
+### tls
+
+**అవసరం**
+
+TLS కాన్ఫిగరేషన్, [TLS](/configuration/shared/tls/#outbound) చూడండి.
+
+### username, password
+
+పాస్‌వర్డ్ ఆధారిత PPP ప్రమాణీకరణ కోసం ఆధారాలు. వినియోగదారు పేరులో Windows డొమైన్‌ను చేర్చవచ్చు.
+
+### identity
+
+బాహ్య EAP గుర్తింపు.
+
+### auth_methods
+
+ప్రాధాన్యత క్రమంలో PPP ప్రమాణీకరణ పద్ధతులు.
+
+| విలువ | పద్ధతి |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | EAP-MSCHAPv2 లేదా EAP-TLS తో PEAPv0 |
+
+### eap_tls
+
+EAP-TLS మరియు PEAP కోసం TLS కాన్ఫిగరేషన్.
+
+#### server_name, insecure
+
+అంతర్గత TLS కనెక్షన్ కోసం సర్వర్ పేరు మరియు సర్టిఫికెట్ ధృవీకరణ సెట్టింగ్‌లు, [TLS](/configuration/shared/tls/#outbound) చూడండి.
+
+#### certificate, certificate_path
+
+PEM ఫార్మాట్‌లో విశ్వసనీయ CA సర్టిఫికెట్‌లు లేదా PEM ఫైల్‌ల మార్గాలు.
+
+#### client_certificate, client_certificate_path
+
+PEM ఫార్మాట్‌లో క్లయెంట్ సర్టిఫికెట్ చైన్ లేదా చైన్ మార్గం. EAP-TLS కోసం అవసరం.
+
+#### client_key, client_key_path
+
+PEM ఫార్మాట్‌లో క్లయెంట్ ప్రైవేట్ కీ లేదా కీ మార్గం. EAP-TLS కోసం అవసరం.
+
+### mppe
+
+PPP నెగోషియేషన్ సమయంలో Microsoft Point-to-Point Encryption (MPPE) ను అభ్యర్థించండి.
+
+### system
+
+సిస్టమ్ ఇంటర్‌ఫేస్ ఉపయోగించండి.
+
+ప్రత్యేక అనుమతులు అవసరం.
+
+### name
+
+సిస్టమ్ ఇంటర్‌ఫేస్ కోసం కస్టమ్ ఇంటర్‌ఫేస్ పేరు.
+
+### mtu
+
+బైట్‌లలో గరిష్ఠ PPP పేలోడ్ పరిమాణం.
+
+### on_demand
+
+అవసరమైనప్పుడు ఎండ్‌పాయింట్ డిస్‌కనెక్ట్ అవ్వడానికి అనుమతించండి.
+
+## UDP NAT ఫీల్డ్‌లు [#udp-nat-fields]
+
+వివరాల కోసం [UDP NAT ఫీల్డ్‌లు](/configuration/shared/udp-nat/) చూడండి.
+
+## డయల్ ఫీల్డ్‌లు [#dial-fields]
+
+వివరాల కోసం [డయల్ ఫీల్డ్‌లు](/configuration/shared/dial/) చూడండి.

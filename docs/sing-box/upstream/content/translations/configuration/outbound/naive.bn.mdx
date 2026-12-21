@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0-এ পরিবর্তন">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### গঠন [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // ডায়াল ফিল্ড
+
+  // অপ্রচলিত
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP রিকোয়েস্টে পাঠানোর জন্য অত
 
 #### stream_receive_window
 
-ফ্লো কন্ট্রোল উইন্ডো।
+প্রতিটি স্ট্রিমের প্রাথমিক রিসিভ উইন্ডো।
 
-`quic` চালু থাকলে এটি প্রাথমিক QUIC স্ট্রিম রিসিভ উইন্ডো সেট করে এবং ডিফল্টভাবে `6 MB` ব্যবহৃত হয়।
+#### connection_receive_window
 
-অন্যথায় এটি HTTP/2 সেশন রিসিভ উইন্ডো সেট করে, স্ট্রিম রিসিভ উইন্ডো এর অর্ধেক হিসেবে সেট হয় এবং ডিফল্টভাবে iOS-এ `4 MB` ও অন্যান্য প্ল্যাটফর্মে `128 MB` ব্যবহৃত হয়।
+একটি কানেকশনের সব স্ট্রিমের মধ্যে ভাগ করা প্রাথমিক রিসিভ উইন্ডো।
+
+sing-box 1.15.0-এ আপগ্রেড করার সময় [মাইগ্রেশন](/migration/#migrate-naive-receive-windows) দেখুন।
+
+#### connection_rotation_interval
+
+এই ব্যবধানের পরে, নতুন রিকোয়েস্টগুলি একটি নতুন HTTP/2 বা QUIC কানেকশন ব্যবহার করে।
+
+ডিফল্ট মান Android-এ `10m` এবং অন্যান্য প্ল্যাটফর্মে `30m`।
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC কনজেশন কন্ট্রোল অ্যালগরিদম�
 
 ডিফল্টভাবে `cubic` ব্যবহৃত হয় (Chromium-এর ডিফল্ট, যার ওপর NaiveProxy ভিত্তি করে নির্মিত)।
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-শুধুমাত্র `quic` চালু থাকলেই ব্যবহৃত হয়।
-
-</Callout>
-
-প্রাথমিক QUIC সেশন রিসিভ উইন্ডো।
-
-ডিফল্টভাবে `15 MB` ব্যবহৃত হয়।
-
 #### tls
 
 **আবশ্যক**
@@ -136,3 +145,14 @@ TLS কনফিগারেশন, দেখুন [TLS](/configuration/shared/
 ### ডায়াল ফিল্ড [#dial-fields]
 
 বিস্তারিত জানতে [ডায়াল ফিল্ড](/configuration/shared/dial/) দেখুন।
+
+### অপ্রচলিত ফিল্ড [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="sing-box 1.15.0-এ অপ্রচলিত">
+
+sing-box 1.17.0-এ সরানো না হওয়া পর্যন্ত এই ফিল্ডটি সমর্থিত থাকবে।
+এর পরিবর্তে [`connection_receive_window`](#connection_receive_window) ব্যবহার করুন।
+
+</Callout>

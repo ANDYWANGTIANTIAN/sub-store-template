@@ -2,6 +2,13 @@
 title: Dial-mezők
 ---
 
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Változások a sing-box 1.14.0 verziójában">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ A hálózati interfész, amelyhez a kapcsolat kötődik.
 
 #### inet4_bind_address
 
-Az IPv4-cím, amelyhez a kapcsolat kötődik.
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+Mostantól CIDR-előtagot is megadhat a megfelelő helyi cím kiválasztásához.
+
+</Callout>
+
+Az IPv4-cím vagy -előtag, amelyhez a kapcsolat kötődik.
 
 #### inet6_bind_address
 
-Az IPv6-cím, amelyhez a kapcsolat kötődik.
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+Mostantól CIDR-előtagot is megadhat a megfelelő helyi cím kiválasztásához.
+
+</Callout>
+
+Az IPv6-cím vagy -előtag, amelyhez a kapcsolat kötődik.
 
 #### bind_address_no_port
 

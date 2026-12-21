@@ -1,0 +1,140 @@
+---
+title: SSTP-client
+---
+
+<Callout type="info" title="Sinds sing-box 1.15.0" />
+
+Het `sstp-client`-eindpunt is een [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-client.
+
+## Structuur [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP-NAT-velden
+  ... // Verbindingsvelden
+}
+```
+
+## Velden [#fields]
+
+### server
+
+**Vereist**
+
+Het adres van de SSTP-server.
+
+### server_port
+
+De poort van de SSTP-server.
+
+### host
+
+HTTP-header `Host`.
+
+### tls
+
+**Vereist**
+
+TLS-configuratie, zie [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Inloggegevens voor PPP-authenticatie op basis van een wachtwoord. De gebruikersnaam kan een Windows-domein bevatten.
+
+### identity
+
+Buitenste EAP-identiteit.
+
+### auth_methods
+
+PPP-authenticatiemethoden in volgorde van voorkeur.
+
+| Waarde | Methode |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 met EAP-MSCHAPv2 of EAP-TLS |
+
+### eap_tls
+
+TLS-configuratie voor EAP-TLS en PEAP.
+
+#### server_name, insecure
+
+Servernaam en instellingen voor certificaatverificatie van de interne TLS-verbinding, zie [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Vertrouwde CA-certificaten in PEM-indeling of paden naar de PEM-bestanden.
+
+#### client_certificate, client_certificate_path
+
+Certificaatketen van de client in PEM-indeling of het pad naar de keten. Vereist voor EAP-TLS.
+
+#### client_key, client_key_path
+
+Privésleutel van de client in PEM-indeling of het pad naar de sleutel. Vereist voor EAP-TLS.
+
+### mppe
+
+Vraag Microsoft Point-to-Point Encryption (MPPE) aan tijdens de PPP-onderhandeling.
+
+### system
+
+Gebruik een systeeminterface.
+
+Vereist rechten.
+
+### name
+
+Aangepaste naam voor de systeeminterface.
+
+### mtu
+
+Maximale grootte van de PPP-payload in bytes.
+
+### on_demand
+
+Sta toe dat het eindpunt wordt losgekoppeld als dat nodig is.
+
+## UDP-NAT-velden [#udp-nat-fields]
+
+Zie [UDP-NAT-velden](/configuration/shared/udp-nat/) voor meer informatie.
+
+## Verbindingsvelden [#dial-fields]
+
+Zie [Verbindingsvelden](/configuration/shared/dial/) voor meer informatie.

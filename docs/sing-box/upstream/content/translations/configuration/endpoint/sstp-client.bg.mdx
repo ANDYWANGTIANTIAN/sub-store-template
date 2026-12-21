@@ -1,0 +1,140 @@
+---
+title: SSTP клиент
+---
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+Крайната точка `sstp-client` е [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) клиент.
+
+## Структура [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // Полета за UDP NAT
+  ... // Полета за свързване
+}
+```
+
+## Полета [#fields]
+
+### server
+
+**Задължително**
+
+Адресът на SSTP сървъра.
+
+### server_port
+
+Портът на SSTP сървъра.
+
+### host
+
+HTTP заглавката `Host`.
+
+### tls
+
+**Задължително**
+
+TLS конфигурация, вижте [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Идентификационни данни за PPP удостоверяване с парола. Потребителското име може да включва Windows домейн.
+
+### identity
+
+Външна EAP идентичност.
+
+### auth_methods
+
+Методи за PPP удостоверяване в реда на предпочитание.
+
+| Стойност | Метод |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 с EAP-MSCHAPv2 или EAP-TLS |
+
+### eap_tls
+
+TLS конфигурация за EAP-TLS и PEAP.
+
+#### server_name, insecure
+
+Име на сървъра и настройки за проверка на сертификата за вътрешната TLS връзка, вижте [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Доверени CA сертификати във формат PEM или пътища до PEM файловете.
+
+#### client_certificate, client_certificate_path
+
+Веригата на клиентския сертификат във формат PEM или пътят до веригата. Задължително за EAP-TLS.
+
+#### client_key, client_key_path
+
+Частният ключ на клиента във формат PEM или пътят до ключа. Задължително за EAP-TLS.
+
+### mppe
+
+Заявява Microsoft Point-to-Point Encryption (MPPE) по време на PPP договарянето.
+
+### system
+
+Използва системен интерфейс.
+
+Изисква привилегии.
+
+### name
+
+Персонализирано име на системния интерфейс.
+
+### mtu
+
+Максимален размер на PPP полезния товар в байтове.
+
+### on_demand
+
+Позволява крайната точка да бъде прекъсната, когато е необходимо.
+
+## Полета за UDP NAT [#udp-nat-fields]
+
+Вижте [Полета за UDP NAT](/configuration/shared/udp-nat/) за подробности.
+
+## Полета за свързване [#dial-fields]
+
+Вижте [Полета за свързване](/configuration/shared/dial/) за подробности.

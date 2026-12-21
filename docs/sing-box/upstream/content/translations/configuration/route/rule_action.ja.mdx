@@ -2,6 +2,14 @@
 title: ルールアクション
 ---
 
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+- ➕ [resolve.route_only](#route_only)
+- ⚠️ [tls_fragment](#tls_fragment)
+- ⏳ [tls_record_fragment](#tls_record_fragment)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.13.0での変更">
 
 - ➕ [bypass](#bypass)
@@ -150,11 +158,13 @@ ICMPエコーリクエストの場合:
   "udp_disable_domain_unmapping": false,
   "udp_connect": false,
   "udp_timeout": "",
-  "tls_fragment": false,
+  "tls_fragment": "",
   "tls_fragment_fallback_delay": "",
-  "tls_record_fragment": false,
   "tls_spoof": "",
-  "tls_spoof_method": ""
+  "tls_spoof_method": "",
+
+  // 非推奨
+  "tls_record_fragment": false
 }
 ```
 
@@ -214,23 +224,19 @@ UDP接続のタイムアウト。
 
 ファイアウォールを回避するためにTLSハンドシェイクをフラグメント化します。
 
-この機能は**平文パケットマッチング**に基づく単純なファイアウォールを回避するためのものであり、実際の検閲の回避に使用すべきではありません。
-
-パフォーマンスが低いため、まず`tls_record_fragment`を試し、ブロックされていることがわかっているサーバ名にのみ適用してください。
-
-Linux、Appleプラットフォーム、および（管理者権限が必要な）Windowsでは、待機時間を自動的に検出できます。それ以外の場合は、`tls_fragment_fallback_delay`で指定した固定時間の待機にフォールバックします。
-
-また、実際の待機時間が20ms未満の場合も、ターゲットがローカルまたは透過プロキシの背後にあるとみなされるため、固定時間の待機にフォールバックします。
+詳細については、アウトバウンドTLSの[`fragment`](/configuration/shared/tls/#fragment)を参照してください。
 
 #### tls_fragment_fallback_delay
 
-TLSフラグメント化で待機時間を自動的に判断できない場合に使用するフォールバック値。
-
-デフォルトでは`500ms`が使用されます。
+詳細については、アウトバウンドTLSの[`fragment_fallback_delay`](/configuration/shared/tls/#fragment_fallback_delay)を参照してください。
 
 #### tls_record_fragment
 
-ファイアウォールを回避するためにTLSハンドシェイクを複数のTLSレコードにフラグメント化します。
+<Callout type="error" title="sing-box 1.15.0 で非推奨">
+
+`tls_record_fragment` は非推奨となり、sing-box 1.17.0 で削除される予定です。[移行ガイド](/migration/#tls断片化オプションの移行)を参照してください。
+
+</Callout>
 
 #### tls_spoof
 
@@ -285,6 +291,7 @@ Linux、macOS、およびWindowsでのみサポートされ、昇格された権
   "action": "resolve",
   "server": "",
   "strategy": "",
+  "route_only": false,
   "disable_cache": false,
   "disable_optimistic_cache": false,
   "rewrite_ttl": null,
@@ -293,7 +300,7 @@ Linux、macOS、およびWindowsでのみサポートされ、昇格された権
 }
 ```
 
-`resolve`はリクエストの宛先をドメインからIPアドレスに解決します。
+宛先ドメインをIPアドレスに解決します。
 
 #### server
 
@@ -304,6 +311,14 @@ DNSルーティングで選択する代わりに使用するDNSサーバのタ�
 DNS解決戦略。使用可能な値: `prefer_ipv4`、`prefer_ipv6`、`ipv4_only`、`ipv6_only`。
 
 デフォルトでは`dns.strategy`が使用されます。
+
+#### route_only
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+解決されたIPアドレスをルーティングに使用し、対応するプロキシには宛先ドメインを送信します。
+
+プロキシはドメインを別のIPアドレスに解決する場合があります。
 
 #### disable_cache
 

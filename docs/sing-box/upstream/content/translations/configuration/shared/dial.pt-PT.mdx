@@ -2,6 +2,13 @@
 title: Campos de marcação
 ---
 
+<Callout type="info" title="Alterações no sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Alterações no sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ A interface de rede à qual associar.
 
 #### inet4_bind_address
 
-O endereço IPv4 ao qual associar.
+<Callout type="info" title="Alterações no sing-box 1.15.0">
+
+Agora pode especificar um prefixo CIDR para selecionar um endereço local correspondente.
+
+</Callout>
+
+O endereço ou prefixo IPv4 ao qual associar.
 
 #### inet6_bind_address
 
-O endereço IPv6 ao qual associar.
+<Callout type="info" title="Alterações no sing-box 1.15.0">
+
+Agora pode especificar um prefixo CIDR para selecionar um endereço local correspondente.
+
+</Callout>
+
+O endereço ou prefixo IPv6 ao qual associar.
 
 #### bind_address_no_port
 

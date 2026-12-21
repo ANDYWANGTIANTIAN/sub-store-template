@@ -2,6 +2,88 @@
 title: Αρχείο αλλαγών
 ---
 
+#### 1.15.0-beta.4
+
+* Προστέθηκε [εναλλαγή συνδέσεων](/configuration/shared/http-client/#connection_rotation_interval) για προγράμματα-πελάτες HTTP/2 και HTTP/3 **1**
+* Ενοποιήθηκαν οι ρυθμίσεις παραθύρου λήψης HTTP/2 και QUIC για το outbound NaiveProxy **2**
+* Προστέθηκε ανίχνευση των πρωτοκόλλων WireGuard και Tailscale
+* Προστέθηκε το `route_only` στην ενέργεια κανόνα `resolve` **3**
+* Διορθώσεις και βελτιώσεις
+
+**1**:
+
+Για το [outbound NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval), το `connection_rotation_interval` έχει προεπιλεγμένη τιμή `10m` στο Android και `30m` στις άλλες πλατφόρμες.
+
+**2**:
+
+Για το HTTP/2, το `stream_receive_window` εφαρμόζεται πλέον σε κάθε ροή ξεχωριστά. Χρησιμοποιήστε το `connection_receive_window` για το παράθυρο της σύνδεσης.
+
+Το `quic_session_receive_window` είναι παρωχημένο και θα αφαιρεθεί στο sing-box 1.17.0. Δείτε [Μετεγκατάσταση](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+Το [`route_only`](/configuration/route/rule_action/#route_only) επιτρέπει στο sing-box να δρομολογεί βάσει διεύθυνσης IP, ενώ προωθεί τον τομέα προορισμού στους διακομιστές μεσολάβησης που το υποστηρίζουν.
+
+#### 1.15.0-beta.3
+
+* Διορθώσεις και βελτιώσεις
+
+#### 1.15.0-beta.2
+
+* Παρουσιάζουμε το νέο μας εγγενές πρόγραμμα-πελάτη για Windows **1**
+* Προστέθηκε υποστήριξη για πρόγραμμα-πελάτη και διακομιστή SSTP **2**
+* Προστέθηκαν δεξαμενές διευθύνσεων ανά χρήστη για διακομιστές VPN **3**
+* Προστέθηκε το στοιχείο κανόνα `gateway_mac_address` **4**
+* Προστέθηκε η μέθοδος κατακερματισμού TLS `disorder` **5**
+* Προστέθηκε υποστήριξη προθεμάτων CIDR στις διευθύνσεις δέσμευσης **6**
+* Διορθώσεις και βελτιώσεις
+
+**1**:
+
+Το νέο μας εγγενές [πρόγραμμα-πελάτης για Windows](/clients/desktop/) αναπτύσσεται στο δικό του [αποθετήριο](https://github.com/SagerNet/sing-box-for-windows) και διανέμεται μαζί με το sing-box μέσω του [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Δείτε [Πρόγραμμα-πελάτης SSTP](/configuration/endpoint/sstp-client/), [Διακομιστής SSTP](/configuration/endpoint/sstp-server/) και [διακομιστής DNS SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+Το `users.address` δεσμεύει προθέματα IP μέσα στη δεξαμενή διευθύνσεων του διακομιστή για μεμονωμένους χρήστες.
+
+Δείτε [Διακομιστής OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Διακομιστής IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Διακομιστής MASQUE](/configuration/endpoint/masque-server/#usersaddress) και [Διακομιστής SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Δείτε [Κανόνας δρομολόγησης](/configuration/route/rule/#gateway_mac_address) και [Κανόνας DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+Το `disorder` κατακερματίζει τη χειραψία TLS σε πολλαπλά τμήματα TCP με παράδοση εκτός σειράς.
+
+Τα [`fragment`](/configuration/shared/tls/#fragment) και [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) δέχονται πλέον `segment`, `disorder` ή `record`.
+
+Οι τιμές boolean για τα `fragment` και `tls_fragment`, καθώς και τα `record_fragment` και `tls_record_fragment`, είναι παρωχημένα και θα αφαιρεθούν στο sing-box 1.17.0. Δείτε [Μετεγκατάσταση](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+Τα [`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) και [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) δέχονται πλέον προθέματα CIDR για επιλογή αντίστοιχης τοπικής διεύθυνσης.
+
+#### 1.14.10
+
+* Αφαιρέθηκαν οι υπηρεσίες CCM και OCM **1**
+* Καταργήθηκαν οι εκδόσεις 32 bit των εφαρμογών επιφάνειας εργασίας **2**
+* Διορθώσεις και βελτιώσεις
+
+**1**:
+
+Αυτή η χρήση δεν έχει καμία αξία· χρησιμοποιήστε αντ’ αυτού το ADE. Και οι δύο υπηρεσίες εδώ και καιρό δεν μπορούν να λειτουργήσουν σωστά και ενέχουν κινδύνους.
+
+Δείτε [Λίστα παρωχημένων λειτουργιών](/deprecated/#υπηρεσίες-ccm-και-ocm).
+
+**2**:
+
+Οι εκδόσεις της εφαρμογής επιφάνειας εργασίας για Windows x86 και Linux armv7l δεν παρέχονται πλέον, επειδή το Electron σταμάτησε την υποστήριξη και των δύο πλατφορμών.
+
 #### 1.15.0-beta.1
 
 * Προστέθηκε υποστήριξη για πρόγραμμα-πελάτη και διακομιστή IKEv2 **1**
@@ -1055,9 +1137,9 @@ title: Αρχείο αλλαγών
 
 Δείτε [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Διορθώσεις και βελτιώσεις
+* Μεταφέρθηκαν διορθώσεις από νεότερη έκδοση
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ title: Αρχείο αλλαγών
 
 * Διορθώσεις και βελτιώσεις
 
-#### 1.12.14
+#### 1.12.24
 
 * Μεταφέρθηκαν διορθώσεις από νεότερη έκδοση
 

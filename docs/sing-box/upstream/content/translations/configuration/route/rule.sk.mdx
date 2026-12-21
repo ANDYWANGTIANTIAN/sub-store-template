@@ -4,6 +4,7 @@ title: Pravidlo smerovania
 
 <Callout type="info" title="Zmeny v sing-box 1.15.0">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -174,6 +175,9 @@ title: Pravidlo smerovania
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "wifi_ssid": [
           "My WIFI"
@@ -488,6 +492,12 @@ Podporované iba v Linuxe, Windows a macOS.
 
 Porovnáva adresu predvoleného rozhrania.
 
+#### gateway_mac_address
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Porovnáva MAC adresu predvolenej brány.
+
 #### wifi_ssid
 
 Porovnáva SSID siete Wi‑Fi.
@@ -513,7 +523,9 @@ Porovnáva preferované trasy zadaných odchádzajúcich spojení.
 | `masque-client` | Porovnáva trasy ohlásené serverom |
 | `masque-server` | Porovnáva adresy pridelené klientom a trasy ohlásené klientmi |
 | `ikev2-client` | Porovnáva dohodnuté trasy a domény split DNS |
+| `sstp-client`  | Porovnáva dohodnuté trasy, adresy druhej strany a serverov DNS a vyhľadávacie domény |
 | `ikev2-server` | Porovnáva adresy pridelené klientom |
+| `sstp-server`  | Porovnáva adresy pridelené klientom |
 | `bridge` | Porovnáva všetky adresy okrem lokálnych adries zariadenia, iba v [predbežnej zhode](/configuration/shared/pre-match/) |
 
 #### dns_server_address
@@ -531,6 +543,7 @@ Porovnáva adresy serverov zadaných serverov DNS.
 | `openvpn` | Porovnáva servery DNS poskytnuté serverom VPN |
 | `openconnect` | Porovnáva servery DNS poskytnuté serverom VPN |
 | `ikev2` | Porovnáva servery DNS poskytnuté serverom VPN |
+| `sstp`  | Porovnáva servery DNS dohodnuté cez SSTP |
 
 #### dns_search_domain
 
@@ -547,6 +560,7 @@ Porovnáva vyhľadávacie domény zadaných serverov DNS.
 | `openvpn` | Porovnáva vyhľadávacie domény poskytnuté serverom VPN |
 | `openconnect` | Porovnáva vyhľadávacie domény poskytnuté serverom VPN |
 | `ikev2` | Porovnáva domény split DNS poskytnuté serverom VPN |
+| `sstp`  | Porovnáva vyhľadávacie domény oznamované serverom VPN |
 
 #### source_mac_address
 

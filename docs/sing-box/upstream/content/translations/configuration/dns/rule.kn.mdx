@@ -4,6 +4,7 @@ title: DNS ನಿಯಮ
 
 <Callout type="info" title="sing-box 1.15.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
 
+- ➕ [gateway_mac_address](#gateway_mac_address)
 - ➕ [dns_server_address](#dns_server_address)
 - ➕ [dns_search_domain](#dns_search_domain)
 
@@ -188,6 +189,9 @@ title: DNS ನಿಯಮ
         },
         "default_interface_address": [
           "2000::/3"
+        ],
+        "gateway_mac_address": [
+          "02:00:00:00:00:01"
         ],
         "source_mac_address": [
           "00:11:22:33:44:55"
@@ -530,6 +534,12 @@ Linux, Windows ಮತ್ತು macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂ�
 
 ಡೀಫಾಲ್ಟ್ ಇಂಟರ್‌ಫೇಸ್ ವಿಳಾಸ ಹೊಂದಿಸಿ.
 
+#### gateway_mac_address
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ MAC ವಿಳಾಸ ಹೊಂದಿಸಿ.
+
 #### source_mac_address
 
 <Callout type="info" title="sing-box 1.14.0 ರಿಂದ" />
@@ -569,6 +579,7 @@ DHCP ಲೀಸ್‌ಗಳಿಂದ ಮೂಲ ಸಾಧನದ ಹೋಸ್ಟ್
 | `openvpn`     | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಸ್ಪ್ಲಿಟ್ DNS ಮತ್ತು ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `openconnect` | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಸ್ಪ್ಲಿಟ್ DNS ಮತ್ತು ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `ikev2` | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಸ್ಪ್ಲಿಟ್ DNS ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
+| `sstp` | VPN ಸರ್ವರ್ ಪ್ರಕಟಿಸಿದ ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `resolved` | systemd-resolved ಲಿಂಕ್‌ಗಳಿಂದ ಸ್ಪ್ಲಿಟ್ DNS ಮತ್ತು ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 
 #### dns_server_address
@@ -586,6 +597,7 @@ DHCP ಲೀಸ್‌ಗಳಿಂದ ಮೂಲ ಸಾಧನದ ಹೋಸ್ಟ್
 | `openvpn` | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ DNS ಸರ್ವರ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `openconnect` | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ DNS ಸರ್ವರ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `ikev2` | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ DNS ಸರ್ವರ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
+| `sstp` | SSTP ಮೂಲಕ ನೆಗೋಶಿಯೇಟ್ ಮಾಡಿದ DNS ಸರ್ವರ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 
 #### dns_search_domain
 
@@ -602,6 +614,7 @@ DHCP ಲೀಸ್‌ಗಳಿಂದ ಮೂಲ ಸಾಧನದ ಹೋಸ್ಟ್
 | `openvpn` | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `openconnect` | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `ikev2` | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಸ್ಪ್ಲಿಟ್ DNS ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
+| `sstp` | VPN ಸರ್ವರ್ ಪ್ರಕಟಿಸಿದ ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 
 #### wifi_ssid
 

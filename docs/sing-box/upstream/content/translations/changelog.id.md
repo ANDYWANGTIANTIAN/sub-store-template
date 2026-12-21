@@ -2,6 +2,88 @@
 title: Log Perubahan
 ---
 
+#### 1.15.0-beta.4
+
+* Menambahkan [rotasi koneksi](/configuration/shared/http-client/#connection_rotation_interval) untuk klien HTTP/2 dan HTTP/3 **1**
+* Menyatukan pengaturan jendela terima HTTP/2 dan QUIC untuk outbound NaiveProxy **2**
+* Menambahkan pendeteksian protokol WireGuard dan Tailscale
+* Menambahkan `route_only` ke aksi aturan `resolve` **3**
+* Perbaikan dan penyempurnaan
+
+**1**:
+
+Untuk [outbound NaiveProxy](/configuration/outbound/naive/#connection_rotation_interval), `connection_rotation_interval` secara default bernilai `10m` di Android dan `30m` di platform lain.
+
+**2**:
+
+Untuk HTTP/2, `stream_receive_window` kini berlaku untuk setiap stream. Gunakan `connection_receive_window` untuk jendela koneksi.
+
+`quic_session_receive_window` sudah usang dan akan dihapus di sing-box 1.17.0. Lihat [Migrasi](/migration/#migrate-naive-receive-windows).
+
+**3**:
+
+[`route_only`](/configuration/route/rule_action/#route_only) memungkinkan sing-box merutekan berdasarkan alamat IP sambil meneruskan domain tujuan ke proksi yang mendukungnya.
+
+#### 1.15.0-beta.3
+
+* Perbaikan dan penyempurnaan
+
+#### 1.15.0-beta.2
+
+* Memperkenalkan klien Windows native baru kami **1**
+* Menambahkan dukungan untuk klien dan server SSTP **2**
+* Menambahkan pool alamat per pengguna untuk server VPN **3**
+* Menambahkan item aturan `gateway_mac_address` **4**
+* Menambahkan metode fragmentasi TLS `disorder` **5**
+* Mendukung prefiks CIDR pada alamat bind **6**
+* Perbaikan dan penyempurnaan
+
+**1**:
+
+[Klien Windows](/clients/desktop/) native baru kami dikembangkan di [repositori](https://github.com/SagerNet/sing-box-for-windows) tersendiri dan didistribusikan bersama sing-box melalui [GitHub Releases](https://github.com/SagerNet/sing-box/releases).
+
+**2**:
+
+Lihat [Klien SSTP](/configuration/endpoint/sstp-client/), [Server SSTP](/configuration/endpoint/sstp-server/), dan [Server DNS SSTP](/configuration/dns/server/sstp/).
+
+**3**:
+
+`users.address` mencadangkan prefiks IP di dalam pool alamat server untuk masing-masing pengguna.
+
+Lihat [Server OpenVPN](/configuration/endpoint/openvpn-server/#usersaddress), [Server IKEv2](/configuration/endpoint/ikev2-server/#usersaddress), [Server MASQUE](/configuration/endpoint/masque-server/#usersaddress), dan [Server SSTP](/configuration/endpoint/sstp-server/#usersaddress).
+
+**4**:
+
+Lihat [Aturan Rute](/configuration/route/rule/#gateway_mac_address) dan [Aturan DNS](/configuration/dns/rule/#gateway_mac_address).
+
+**5**:
+
+`disorder` memecah handshake TLS menjadi beberapa segmen TCP yang dikirim secara tidak berurutan.
+
+[`fragment`](/configuration/shared/tls/#fragment) dan [`tls_fragment`](/configuration/route/rule_action/#tls_fragment) kini menerima `segment`, `disorder`, atau `record`.
+
+Nilai boolean untuk `fragment` dan `tls_fragment`, serta `record_fragment` dan `tls_record_fragment`, sudah usang dan akan dihapus di sing-box 1.17.0. Lihat [Migrasi](/migration/#migrate-tls-fragmentation-options).
+
+**6**:
+
+[`inet4_bind_address`](/configuration/shared/dial/#inet4_bind_address) dan [`inet6_bind_address`](/configuration/shared/dial/#inet6_bind_address) kini menerima prefiks CIDR untuk memilih alamat lokal yang cocok.
+
+#### 1.14.10
+
+* Menghapus layanan CCM dan OCM **1**
+* Menghentikan build 32-bit untuk klien desktop **2**
+* Perbaikan dan penyempurnaan
+
+**1**:
+
+Penggunaan ini tidak bernilai; gunakan ADE sebagai gantinya. Kedua layanan sudah lama tidak dapat berfungsi dengan baik dan mengandung risiko.
+
+Lihat [Daftar Fitur Usang](/deprecated/#layanan-ccm-dan-ocm).
+
+**2**:
+
+Build klien desktop untuk Windows x86 dan Linux armv7l tidak lagi disediakan karena Electron telah menghentikan dukungan untuk kedua platform tersebut.
+
 #### 1.15.0-beta.1
 
 * Menambahkan dukungan untuk klien dan server IKEv2 **1**
@@ -1055,9 +1137,9 @@ Berkas biner untuk macOS lama (dengan akhiran `-legacy-macos-10.13`) kini menduk
 
 Lihat [OCM](/configuration/service/ocm).
 
-#### 1.12.24
+#### 1.12.25
 
-* Perbaikan dan penyempurnaan
+* Menerapkan perbaikan dari versi yang lebih baru
 
 #### 1.14.0-alpha.2
 
@@ -1112,7 +1194,7 @@ Pembaruan basis kode Chromium ini dikelola oleh Project S dan bukan pembaruan re
 
 * Perbaikan dan penyempurnaan
 
-#### 1.12.14
+#### 1.12.24
 
 * Menerapkan perbaikan dari versi yang lebih baru
 

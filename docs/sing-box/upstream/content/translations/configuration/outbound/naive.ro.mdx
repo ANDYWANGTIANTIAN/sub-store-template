@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### Structură [#structure]
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // Câmpuri de conectare
+
+  // Învechit
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ Antete suplimentare de trimis în cererile HTTP.
 
 #### stream_receive_window
 
-Fereastra de control al fluxului.
+Fereastra inițială de recepție pentru fiecare flux.
 
-Când `quic` este activat, setează fereastra inițială de recepție a fluxului QUIC, iar implicit se folosește `6 MB`.
+#### connection_receive_window
 
-În caz contrar, setează fereastra de recepție a sesiunii HTTP/2, fereastra de recepție a fluxului fiind jumătate din aceasta; implicit se folosește `4 MB` pe iOS și `128 MB` pe celelalte platforme.
+Fereastra inițială de recepție partajată de toate fluxurile unei conexiuni.
+
+Consultați [Migrare](/migration/#migrate-naive-receive-windows) la actualizarea la sing-box 1.15.0.
+
+#### connection_rotation_interval
+
+După acest interval, cererile noi folosesc o nouă conexiune HTTP/2 sau QUIC.
+
+Implicit este `10m` pe Android și `30m` pe celelalte platforme.
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ Algoritmul de control al congestiei QUIC.
 
 Implicit se folosește `cubic` (valoarea implicită a Chromium, pe care se bazează NaiveProxy).
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-Utilizat doar când `quic` este activat.
-
-</Callout>
-
-Fereastra inițială de recepție a sesiunii QUIC.
-
-Implicit se folosește `15 MB`.
-
 #### tls
 
 **Obligatoriu**
@@ -136,3 +145,14 @@ Certificatele autosemnate modifică semnificativ comportamentul traficului, anul
 ### Câmpuri de conectare [#dial-fields]
 
 Consultați [Câmpuri de conectare](/configuration/shared/dial/) pentru detalii.
+
+### Câmpuri învechite [#deprecated-fields]
+
+#### quic_session_receive_window
+
+<Callout type="error" title="Învechit în sing-box 1.15.0">
+
+Acest câmp rămâne acceptat până la eliminarea sa în sing-box 1.17.0.
+Folosiți în schimb [`connection_receive_window`](#connection_receive_window).
+
+</Callout>

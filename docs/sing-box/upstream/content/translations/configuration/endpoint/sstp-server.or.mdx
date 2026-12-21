@@ -1,0 +1,129 @@
+---
+title: SSTP ସର୍ଭର
+---
+
+<Callout type="info" title="sing-box 1.15.0 ଠାରୁ" />
+
+`sstp-server` ଏଣ୍ଡପଏଣ୍ଟ ହେଉଛି ଏକ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/) ସର୍ଭର।
+
+## ଗଠନ
+
+```json
+{
+  "type": "sstp-server",
+  "tag": "sstp-server",
+
+  ... // ଶୁଣିବା ଫିଲ୍ଡଗୁଡ଼ିକ
+
+  "tls": {
+    "enabled": true,
+    "certificate_path": "server.pem",
+    "key_path": "server.key"
+  },
+  "address": ["10.8.0.1/24", "fd08::1/64"],
+  "users": [
+    {
+      "username": "",
+      "password": "",
+      "address": []
+    }
+  ],
+  "auth_methods": [],
+  "eap_tls": {
+    "client_certificate": [],
+    "client_certificate_path": ["client-ca.pem"]
+  },
+  "mppe": false,
+  "advertise_routes": [],
+  "dns": [],
+  "search_domains": [],
+  "wins": [],
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+
+  ... // UDP NAT ଫିଲ୍ଡଗୁଡ଼ିକ
+}
+```
+
+## ଶୁଣିବା ଫିଲ୍ଡଗୁଡ଼ିକ
+
+ବିବରଣୀ ପାଇଁ [ଶୁଣିବା ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/listen/) ଦେଖନ୍ତୁ।
+
+`listen_port` ହେଉଛି SSTP ପାଇଁ TCP ପୋର୍ଟ, ଡିଫଲ୍ଟ ଭାବରେ `443`।
+
+## ଫିଲ୍ଡଗୁଡ଼ିକ
+
+### tls
+
+**ଆବଶ୍ୟକ**
+
+TLS କନଫିଗରେସନ୍, [TLS](/configuration/shared/tls/#ଇନବାଉଣ୍ଡ) ଦେଖନ୍ତୁ।
+
+EAP-TLS ଏବଂ PEAP, SSTP ପରି ସମାନ ସର୍ଭର ସାର୍ଟିଫିକେଟ୍ ବ୍ୟବହାର କରନ୍ତି।
+
+### address
+
+**ଆବଶ୍ୟକ**
+
+ପ୍ରିଫିକ୍ସ ଦୈର୍ଘ୍ୟ ସହ ଟନେଲ୍ ଠିକଣା। ସର୍ଭର ପ୍ରତ୍ୟେକ ନିର୍ଦ୍ଦିଷ୍ଟ ଠିକଣା ବ୍ୟବହାର କରେ ଏବଂ ପ୍ରିଫିକ୍ସର ବାକି ଅଂଶରୁ କ୍ଲାଏଣ୍ଟ ଠିକଣା ଆବଣ୍ଟନ କରେ।
+
+### users
+
+PPP ପ୍ରମାଣୀକରଣ ପାଇଁ ବ୍ୟବହାରକାରୀ ନାମ ଏବଂ ପାସୱାର୍ଡ। ପ୍ରମାଣୀକୃତ ବ୍ୟବହାରକାରୀ ନାମ [auth_user](/configuration/route/rule/#auth_user) ରୁଟ୍ ନିୟମ ପାଇଁ ଉପଲବ୍ଧ।
+
+### users.address
+
+ବ୍ୟବହାରକାରୀଙ୍କ ପାଇଁ ସଂରକ୍ଷିତ, [address](#address) ଭିତରେ ଥିବା IP ପ୍ରିଫିକ୍ସର ତାଲିକା।
+
+### auth_methods
+
+ପସନ୍ଦ କ୍ରମରେ [PPP ପ୍ରମାଣୀକରଣ ପଦ୍ଧତି](/configuration/endpoint/sstp-client/#auth_methods)।
+
+PPP ପ୍ରମାଣୀକରଣ ଆବଶ୍ୟକ କରିବାକୁ [users](#users) କିମ୍ବା [eap_tls](#eap_tls) କନଫିଗର୍ କରନ୍ତୁ।
+
+### eap_tls
+
+#### client_certificate, client_certificate_path
+
+EAP-TLS କ୍ଲାଏଣ୍ଟ ପ୍ରମାଣୀକରଣ ପାଇଁ ବିଶ୍ୱସ୍ତ CA ସାର୍ଟିଫିକେଟ୍, PEM ଫର୍ମାଟ୍‌ରେ କିମ୍ବା PEM ଫାଇଲଗୁଡ଼ିକର ପାଥ୍।
+
+`eap_tls` ସେଟ୍ ଥିଲେ ଆବଶ୍ୟକ।
+
+### mppe
+
+PPP ନେଗୋସିଏସନ୍ ସମୟରେ Microsoft Point-to-Point Encryption (MPPE) ଅନୁରୋଧ କରନ୍ତୁ।
+
+### advertise_routes
+
+DHCPv4 କ୍ଲାସଲେସ୍ ଷ୍ଟାଟିକ୍ ରୁଟ୍ ଏବଂ IPv6 Router Advertisement ମାଧ୍ୟମରେ କ୍ଲାଏଣ୍ଟଗୁଡ଼ିକୁ ବିଜ୍ଞାପିତ କରିବାକୁ ଥିବା IP ପ୍ରିଫିକ୍ସ ତାଲିକା।
+
+### dns
+
+କ୍ଲାଏଣ୍ଟଗୁଡ଼ିକୁ ବିଜ୍ଞାପିତ କରିବାକୁ ଥିବା DNS ସର୍ଭର ଠିକଣା।
+
+### search_domains
+
+କ୍ଲାଏଣ୍ଟଗୁଡ଼ିକୁ ବିଜ୍ଞାପିତ କରିବାକୁ ଥିବା DNS search domain।
+
+### wins
+
+କ୍ଲାଏଣ୍ଟଗୁଡ଼ିକୁ ବିଜ୍ଞାପିତ କରିବାକୁ ଥିବା Windows Internet Name Service (WINS) ସର୍ଭରଗୁଡ଼ିକର IPv4 ଠିକଣା।
+
+### system
+
+ସିଷ୍ଟମ୍ ଇଣ୍ଟରଫେସ୍ ବ୍ୟବହାର କରନ୍ତୁ।
+
+ବିଶେଷାଧିକାର ଆବଶ୍ୟକ।
+
+### name
+
+ସିଷ୍ଟମ୍ ଇଣ୍ଟରଫେସ୍ ପାଇଁ କଷ୍ଟମ୍ ଇଣ୍ଟରଫେସ୍ ନାମ।
+
+### mtu
+
+ବାଇଟ୍‌ରେ ସର୍ବାଧିକ PPP ପେଲୋଡ୍ ଆକାର।
+
+## UDP NAT ଫିଲ୍ଡଗୁଡ଼ିକ
+
+ବିବରଣୀ ପାଇଁ [UDP NAT ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/udp-nat/) ଦେଖନ୍ତୁ।

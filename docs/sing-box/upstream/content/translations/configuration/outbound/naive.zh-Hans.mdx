@@ -2,6 +2,15 @@
 title: Naive
 ---
 
+<Callout type="info" title="sing-box 1.15.0 中的更改">
+
+- ⚠️ [stream_receive_window](#stream_receive_window)
+- ➕ [connection_receive_window](#connection_receive_window)
+- ➕ [connection_rotation_interval](#connection_rotation_interval)
+- ⏳ [quic_session_receive_window](#quic_session_receive_window)
+
+</Callout>
+
 ### 结构
 
 ```json
@@ -16,13 +25,17 @@ title: Naive
   "insecure_concurrency": 0,
   "extra_headers": {},
   "stream_receive_window": "",
+  "connection_receive_window": "",
+  "connection_rotation_interval": "",
   "udp_over_tcp": false | {},
   "quic": false,
   "quic_congestion_control": "",
-  "quic_session_receive_window": "",
   "tls": {},
 
   ... // 拨号字段
+
+  // 废弃的
+  "quic_session_receive_window": ""
 }
 ```
 
@@ -82,11 +95,19 @@ HTTP 请求中发送的额外头部。
 
 #### stream_receive_window
 
-流量控制窗口。
+每个流的初始接收窗口。
 
-当 `quic` 启用时，它设置 QUIC 初始流接收窗口，默认使用 `6 MB`。
+#### connection_receive_window
 
-否则，它设置 HTTP/2 会话接收窗口，流接收窗口被设置为它的一半，在 iOS 上默认使用 `4 MB`，在其他平台上默认使用 `128 MB`。
+连接上所有流共享的初始接收窗口。
+
+升级到 sing-box 1.15.0 时，参阅[迁移指南](/migration/#迁移-naive-接收窗口)。
+
+#### connection_rotation_interval
+
+超过此间隔后，新请求将使用新的 HTTP/2 或 QUIC 连接。
+
+在 Android 上默认为 `10m`，在其他平台上默认为 `30m`。
 
 #### udp_over_tcp
 
@@ -111,18 +132,6 @@ QUIC 拥塞控制算法。
 
 默认使用 `cubic`（NaiveProxy 基于的 Chromium 的默认值）。
 
-#### quic_session_receive_window
-
-<Callout type="info">
-
-仅在 `quic` 启用时使用。
-
-</Callout>
-
-QUIC 初始会话接收窗口。
-
-默认使用 `15 MB`。
-
 #### tls
 
 **必填**
@@ -136,3 +145,14 @@ TLS 配置, 参阅 [TLS](/configuration/shared/tls/#出站)。
 ### 拨号字段
 
 参阅 [拨号字段](/configuration/shared/dial/)。
+
+### 废弃字段
+
+#### quic_session_receive_window
+
+<Callout type="error" title="已在 sing-box 1.15.0 废弃">
+
+此字段在 sing-box 1.17.0 中被移除前仍受支持。
+请使用 [`connection_receive_window`](#connection_receive_window) 代替。
+
+</Callout>

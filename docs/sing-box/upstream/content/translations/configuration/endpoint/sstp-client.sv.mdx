@@ -1,0 +1,140 @@
+---
+title: SSTP-klient
+---
+
+<Callout type="info" title="Sedan sing-box 1.15.0" />
+
+Slutpunkten `sstp-client` är en [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)-klient.
+
+## Struktur [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // UDP NAT-fält
+  ... // Dial-fält
+}
+```
+
+## Fält [#fields]
+
+### server
+
+**Obligatoriskt**
+
+SSTP-serverns adress.
+
+### server_port
+
+SSTP-serverns port.
+
+### host
+
+HTTP-huvudet `Host`.
+
+### tls
+
+**Obligatoriskt**
+
+TLS-konfiguration, se [TLS](/configuration/shared/tls/#outbound).
+
+### username, password
+
+Autentiseringsuppgifter för lösenordsbaserad PPP-autentisering. Användarnamnet kan innehålla en Windows-domän.
+
+### identity
+
+Yttre EAP-identitet.
+
+### auth_methods
+
+PPP-autentiseringsmetoder i prioritetsordning.
+
+| Värde | Metod |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 med EAP-MSCHAPv2 eller EAP-TLS |
+
+### eap_tls
+
+TLS-konfiguration för EAP-TLS och PEAP.
+
+#### server_name, insecure
+
+Servernamn och inställningar för certifikatverifiering för den inre TLS-anslutningen, se [TLS](/configuration/shared/tls/#outbound).
+
+#### certificate, certificate_path
+
+Betrodda CA-certifikat i PEM-format eller sökvägar till PEM-filerna.
+
+#### client_certificate, client_certificate_path
+
+Klientcertifikatkedjan i PEM-format eller sökvägen till kedjan. Krävs för EAP-TLS.
+
+#### client_key, client_key_path
+
+Klientens privata nyckel i PEM-format eller sökvägen till nyckeln. Krävs för EAP-TLS.
+
+### mppe
+
+Begär Microsoft Point-to-Point Encryption (MPPE) under PPP-förhandlingen.
+
+### system
+
+Använd ett systemgränssnitt.
+
+Kräver behörighet.
+
+### name
+
+Anpassat gränssnittsnamn för systemgränssnittet.
+
+### mtu
+
+Största storlek på PPP-nyttolasten i byte.
+
+### on_demand
+
+Tillåt att slutpunkten kopplas från vid behov.
+
+## UDP NAT-fält [#udp-nat-fields]
+
+Se [UDP NAT-fält](/configuration/shared/udp-nat/) för mer information.
+
+## Dial-fält [#dial-fields]
+
+Se [Dial-fält](/configuration/shared/dial/) för mer information.

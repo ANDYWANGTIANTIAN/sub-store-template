@@ -2,6 +2,13 @@
 title: 다이얼 필드
 ---
 
+<Callout type="info" title="sing-box 1.15.0의 변경 사항">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.14.0의 변경 사항">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ title: 다이얼 필드
 
 #### inet4_bind_address
 
-바인딩할 IPv4 주소입니다.
+<Callout type="info" title="sing-box 1.15.0의 변경 사항">
+
+이제 CIDR 접두사를 지정하여 일치하는 로컬 주소를 선택할 수 있습니다.
+
+</Callout>
+
+바인딩할 IPv4 주소 또는 접두사입니다.
 
 #### inet6_bind_address
 
-바인딩할 IPv6 주소입니다.
+<Callout type="info" title="sing-box 1.15.0의 변경 사항">
+
+이제 CIDR 접두사를 지정하여 일치하는 로컬 주소를 선택할 수 있습니다.
+
+</Callout>
+
+바인딩할 IPv6 주소 또는 접두사입니다.
 
 #### bind_address_no_port
 

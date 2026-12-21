@@ -2,6 +2,13 @@
 title: Camps de connexió
 ---
 
+<Callout type="info" title="Canvis a sing-box 1.15.0">
+
+- ⚠️ [inet4_bind_address](#inet4_bind_address)
+- ⚠️ [inet6_bind_address](#inet6_bind_address)
+
+</Callout>
+
 <Callout type="info" title="Canvis a sing-box 1.14.0">
 
 - ⚠️ [domain_resolver](#domain_resolver)
@@ -87,11 +94,23 @@ La interfície de xarxa a la qual s’enllaça.
 
 #### inet4_bind_address
 
-L’adreça IPv4 a la qual s’enllaça.
+<Callout type="info" title="Canvis a sing-box 1.15.0">
+
+Ara pots especificar un prefix CIDR per seleccionar una adreça local que hi coincideixi.
+
+</Callout>
+
+L’adreça o el prefix IPv4 a què s’enllaça.
 
 #### inet6_bind_address
 
-L’adreça IPv6 a la qual s’enllaça.
+<Callout type="info" title="Canvis a sing-box 1.15.0">
+
+Ara pots especificar un prefix CIDR per seleccionar una adreça local que hi coincideixi.
+
+</Callout>
+
+L’adreça o el prefix IPv6 a què s’enllaça.
 
 #### bind_address_no_port
 

@@ -1,0 +1,140 @@
+---
+title: ไคลเอนต์ SSTP
+---
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+ปลายทาง `sstp-client` คือไคลเอนต์ [SSTP](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp/)
+
+## โครงสร้าง [#structure]
+
+```json
+{
+  "type": "sstp-client",
+  "tag": "sstp-client",
+
+  "server": "vpn.example.com",
+  "server_port": 443,
+  "host": "",
+  "tls": {
+    "enabled": true
+  },
+  "username": "",
+  "password": "",
+  "identity": "",
+  "auth_methods": [],
+  "eap_tls": {
+    "server_name": "",
+    "insecure": false,
+    "certificate": [],
+    "certificate_path": "",
+    "client_certificate": [],
+    "client_certificate_path": "",
+    "client_key": [],
+    "client_key_path": ""
+  },
+  "mppe": false,
+  "system": false,
+  "name": "",
+  "mtu": 1500,
+  "on_demand": false,
+
+  ... // ฟิลด์ UDP NAT
+  ... // ฟิลด์ Dial
+}
+```
+
+## ฟิลด์ [#fields]
+
+### server
+
+**จำเป็น**
+
+ที่อยู่เซิร์ฟเวอร์ SSTP
+
+### server_port
+
+พอร์ตเซิร์ฟเวอร์ SSTP
+
+### host
+
+ส่วนหัว HTTP `Host`
+
+### tls
+
+**จำเป็น**
+
+การกำหนดค่า TLS ดูที่ [TLS](/configuration/shared/tls/#outbound)
+
+### username, password
+
+ข้อมูลประจำตัวสำหรับการยืนยันตัวตน PPP แบบใช้รหัสผ่าน ชื่อผู้ใช้สามารถมีโดเมน Windows รวมอยู่ด้วยได้
+
+### identity
+
+ตัวตน EAP ชั้นนอก
+
+### auth_methods
+
+วิธีการยืนยันตัวตน PPP เรียงตามลำดับความต้องการ
+
+| ค่า | วิธีการ |
+|-------|--------|
+| `mschapv2` | MS-CHAPv2 |
+| `mschap` | MS-CHAP |
+| `chap` | CHAP-MD5 |
+| `pap` | PAP |
+| `eap-mschapv2` | EAP-MSCHAPv2 |
+| `eap-md5` | EAP-MD5 |
+| `eap-tls` | EAP-TLS |
+| `peap` | PEAPv0 พร้อม EAP-MSCHAPv2 หรือ EAP-TLS |
+
+### eap_tls
+
+การกำหนดค่า TLS สำหรับ EAP-TLS และ PEAP
+
+#### server_name, insecure
+
+ชื่อเซิร์ฟเวอร์และการตั้งค่าการตรวจสอบใบรับรองสำหรับการเชื่อมต่อ TLS ชั้นใน ดูที่ [TLS](/configuration/shared/tls/#outbound)
+
+#### certificate, certificate_path
+
+ใบรับรอง CA ที่เชื่อถือได้ในรูปแบบ PEM หรือเส้นทางไปยังไฟล์ PEM
+
+#### client_certificate, client_certificate_path
+
+ห่วงโซ่ใบรับรองไคลเอนต์ในรูปแบบ PEM หรือเส้นทางไปยังห่วงโซ่ใบรับรอง จำเป็นสำหรับ EAP-TLS
+
+#### client_key, client_key_path
+
+คีย์ส่วนตัวของไคลเอนต์ในรูปแบบ PEM หรือเส้นทางไปยังคีย์ จำเป็นสำหรับ EAP-TLS
+
+### mppe
+
+ขอใช้ Microsoft Point-to-Point Encryption (MPPE) ระหว่างการเจรจา PPP
+
+### system
+
+ใช้อินเทอร์เฟซระบบ
+
+ต้องมีสิทธิ์ผู้ดูแลระบบ
+
+### name
+
+ชื่ออินเทอร์เฟซแบบกำหนดเองสำหรับอินเทอร์เฟซระบบ
+
+### mtu
+
+ขนาดเพย์โหลด PPP สูงสุดเป็นไบต์
+
+### on_demand
+
+อนุญาตให้ตัดการเชื่อมต่อปลายทางเมื่อจำเป็น
+
+## ฟิลด์ UDP NAT [#udp-nat-fields]
+
+ดูรายละเอียดที่[ฟิลด์ UDP NAT](/configuration/shared/udp-nat/)
+
+## ฟิลด์ Dial [#dial-fields]
+
+ดูรายละเอียดที่[ฟิลด์ Dial](/configuration/shared/dial/)
