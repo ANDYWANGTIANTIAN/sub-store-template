@@ -225,18 +225,38 @@ def audit_template(rel: str, minor_ver: str, name: str, data: dict[str, Any]) ->
 
     # Outbound integrity
     outbounds = data.get("outbounds", [])
-    out_tags = {o["tag"] for o in outbounds if isinstance(o, dict) and "tag" in o}
+    out_by_tag = {o["tag"]: o for o in outbounds if isinstance(o, dict) and "tag" in o}
+    out_tags = set(out_by_tag.keys())
     for o in outbounds:
         if isinstance(o.get("outbounds"), list):
             for target in o["outbounds"]:
                 if target not in out_tags:
                     errors.append(f"{rel}: outbound '{o.get('tag')}' references missing '{target}'")
+            default_target = o.get("default")
+            if default_target and default_target not in o["outbounds"]:
+                errors.append(f"{rel}: outbound '{o.get('tag')}' default '{default_target}' missing from its outbounds")
     route_final = data.get("route", {}).get("final")
     if route_final and route_final not in out_tags:
         errors.append(f"{rel}: route.final '{route_final}' missing from outbounds")
-    for target in sorted(collect_rule_outbounds(data.get("route", {}).get("rules", []))):
+    rule_outbounds = collect_rule_outbounds(data.get("route", {}).get("rules", []))
+    for target in sorted(rule_outbounds):
         if target not in out_tags:
             errors.append(f"{rel}: route rule references missing outbound '{target}'")
+    default_proxy_tag = next((t for t in ("🚀 默认代理", "proxy") if t in out_by_tag), None)
+    if default_proxy_tag:
+        routed_targets = set(rule_outbounds)
+        if route_final:
+            routed_targets.add(route_final)
+        for target in sorted(routed_targets):
+            if target in (default_proxy_tag, "GLOBAL"):
+                continue
+            obj = out_by_tag.get(target)
+            if isinstance(obj, dict) and obj.get("type") == "selector":
+                members = obj.get("outbounds", [])
+                if isinstance(members, list) and default_proxy_tag not in members:
+                    errors.append(
+                        f"{rel}: service selector '{target}' must include '{default_proxy_tag}' as a follow-default option"
+                    )
     empty_direct_tags = {
         o["tag"]
         for o in outbounds
